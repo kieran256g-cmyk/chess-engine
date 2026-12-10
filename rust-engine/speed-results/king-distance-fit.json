@@ -1,0 +1,33 @@
+{
+  "validation": {
+    "positions": 869,
+    "baseline_mae_cp": 309.92,
+    "candidate_mae_cp": 315.71,
+    "near_equal_positions": 123,
+    "near_equal_mae_cp": [
+      137.41,
+      143.27
+    ]
+  },
+  "historical_test": {
+    "positions": 850,
+    "baseline_mae_cp": 291.13,
+    "candidate_mae_cp": 291.37,
+    "near_equal_positions": 142,
+    "near_equal_mae_cp": [
+      122.05,
+      128.05
+    ]
+  },
+  "new_test": {
+    "positions": 232,
+    "baseline_mae_cp": 264.5,
+    "candidate_mae_cp": 269.4,
+    "near_equal_positions": 61,
+    "near_equal_mae_cp": [
+      90.77,
+      95.44
+    ]
+  },
+  "fresh_keys_sha256": "969cca5dda9823b219ac746bd303fabf2f577eab5de0d05826f9424ed5ce8af1"
+}

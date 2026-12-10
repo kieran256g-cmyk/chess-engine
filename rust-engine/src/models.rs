@@ -8,10 +8,10 @@ use serde::Deserialize;
 use std::{fs, path::Path};
 
 pub const VALUES: [i32; 6] = [100, 320, 330, 500, 900, 0];
-const PHASE: [usize; 6] = [0, 1, 1, 2, 4, 0];
 const N: usize = 385;
 const EXTRA: usize = 10;
 const ATTACK: usize = 14;
+const KING_DISTANCE: usize = 10;
 type Table = [[i16; N]; 25];
 
 #[cfg(feature = "teacher-default")]
@@ -44,6 +44,7 @@ pub struct Models {
     rank_table: Table,
     extra: Option<[[f64; EXTRA]; 25]>,
     attack: Option<[[f64; ATTACK]; 25]>,
+    king_distance: Option<[[f64; KING_DISTANCE]; 25]>,
     rank: Option<[f64; 9]>,
     tactics: Option<[f64; 13]>,
     threat_head: Option<ThreatHead>,
@@ -59,7 +60,7 @@ impl Models {
     pub fn new(position: Option<&Path>, moves: Option<&Path>, rank: bool) -> Result<Self, String> {
         let pos: PositionFile = serde_json::from_str(&source(position, DEFAULT_POSITION)?)
             .map_err(|e| e.to_string())?;
-        if !matches!(pos.version, 1..=3)
+        if !matches!(pos.version, 1..=4)
             || pos.middle.len() != N
             || pos.end.len() != N
             || pos
@@ -71,7 +72,12 @@ impl Models {
             return Err("invalid position model schema or weights".into());
         }
         let extra = if pos.version >= 2 {
-            let expected = EXTRA + if pos.version == 3 { ATTACK } else { 0 };
+            let expected = EXTRA
+                + match pos.version {
+                    3 => ATTACK,
+                    4 => KING_DISTANCE,
+                    _ => 0,
+                };
             if pos.extra_middle.len() != expected
                 || pos.extra_end.len() != expected
                 || pos
@@ -101,6 +107,15 @@ impl Models {
         } else {
             None
         };
+        let king_distance = (pos.version == 4).then(|| {
+            std::array::from_fn(|p| {
+                std::array::from_fn(|i| {
+                    (pos.extra_middle[EXTRA + i] * p as f64
+                        + pos.extra_end[EXTRA + i] * (24 - p) as f64)
+                        / 24.
+                })
+            })
+        });
         let rank = if rank {
             let m: MoveFile =
                 serde_json::from_str(&source(moves, include_str!("../model/move_order.json"))?)
@@ -123,6 +138,7 @@ impl Models {
             threat_head: None,
             activity_head: None,
             attack,
+            king_distance,
         })
     }
 
@@ -159,13 +175,25 @@ impl Models {
         };
         let white = structure(board, Color::White);
         let black = structure(board, Color::Black);
-        let mut positional = white
+        let structure_score = white
             .into_iter()
             .zip(black)
             .zip(weights[p])
             .map(|((a, b), w)| f64::from(a - b) * w)
-            .sum::<f64>()
+            .sum::<f64>();
+        let mut positional = structure_score.round() as i32;
+        if let Some(distance) = &self.king_distance {
+            let w = king_distances(board, Color::White);
+            let b = king_distances(board, Color::Black);
+            // Round the sum with the structure block, matching the training model.
+            positional = (structure_score
+                + w.into_iter()
+                    .zip(b)
+                    .zip(distance[p])
+                    .map(|((a, b), w)| f64::from(a - b) * w)
+                    .sum::<f64>())
             .round() as i32;
+        }
         if let Some(attack) = &self.attack {
             let a = attacks(board, Color::White);
             let b = attacks(board, Color::Black);
@@ -269,8 +297,24 @@ impl Models {
             7
         };
         let capture = victim.map_or(0, |v| VALUES[v.to_index()]);
+        let castle =
+            p == Piece::King && f.get_file().to_index().abs_diff(t.get_file().to_index()) == 2;
+        let delta = if !castle && victim.is_none() && m.get_promotion().is_none() {
+            // Same material phase and bishop pair, only one piece changes squares.
+            let row = &self.rank_table[phase(b)];
+            let base = p.to_index() * 64;
+            let orient = if b.side_to_move() == Color::White {
+                0
+            } else {
+                56
+            };
+            i32::from(row[base + (t.to_index() ^ orient)])
+                - i32::from(row[base + (f.to_index() ^ orient)])
+        } else {
+            -self.ordering_eval(after) - previous
+        };
         [
-            f64::from(-self.ordering_eval(after) - previous) / 200.,
+            f64::from(delta) / 200.,
             f64::from(capture) / 900.,
             if victim.is_some() {
                 f64::from(VALUES[p.to_index()]) / 900.
@@ -279,9 +323,7 @@ impl Models {
             },
             f64::from(m.get_promotion().map_or(0, |r| VALUES[r.to_index()])) / 900.,
             flag(after.checkers().popcnt() != 0),
-            flag(
-                p == Piece::King && f.get_file().to_index().abs_diff(t.get_file().to_index()) == 2,
-            ),
+            flag(castle),
             f64::from(center(t) - center(f)) / 14.,
             flag(matches!(p, Piece::Knight | Piece::Bishop) && f.get_rank().to_index() == home),
             flag(p == Piece::Pawn && t.to_index().abs_diff(f.to_index()) == 16),
@@ -290,10 +332,9 @@ impl Models {
 }
 
 fn phase(b: &Board) -> usize {
-    ALL_PIECES
-        .iter()
-        .map(|&p| PHASE[p.to_index()] * b.pieces(p).popcnt() as usize)
-        .sum::<usize>()
+    (((*b.pieces(Piece::Knight) | *b.pieces(Piece::Bishop)).popcnt()
+        + 2 * b.pieces(Piece::Rook).popcnt()
+        + 4 * b.pieces(Piece::Queen).popcnt()) as usize)
         .min(24)
 }
 fn make_table(pos: &PositionFile) -> Table {
@@ -460,6 +501,36 @@ fn structure(b: &Board, color: Color) -> [i32; EXTRA] {
     let minors = (*b.pieces(Piece::Knight) | *b.pieces(Piece::Bishop)) & ours;
     x[9] = (minors.0 & (0xff_u64 << (8 * home))).count_ones() as i32;
     x
+}
+
+// HalfKP-inspired king-relative inputs, heavily shared across squares.
+// This is an additive learned residual, not Stockfish's NNUE architecture.
+fn king_distances(b: &Board, color: Color) -> [i32; KING_DISTANCE] {
+    let ours = *b.color_combined(color);
+    let ours_king = b.king_square(color);
+    let enemy_king = b.king_square(!color);
+    let mut out = [0; KING_DISTANCE];
+    for p in [
+        Piece::Pawn,
+        Piece::Knight,
+        Piece::Bishop,
+        Piece::Rook,
+        Piece::Queen,
+    ] {
+        for s in *b.pieces(p) & ours {
+            let near = |k: Square| {
+                let d = s
+                    .get_file()
+                    .to_index()
+                    .abs_diff(k.get_file().to_index())
+                    .max(s.get_rank().to_index().abs_diff(k.get_rank().to_index()));
+                5_i32.saturating_sub(d as i32).max(0)
+            };
+            out[p.to_index()] += near(enemy_king);
+            out[5 + p.to_index()] += near(ours_king);
+        }
+    }
+    out
 }
 
 fn flag(x: bool) -> f64 {

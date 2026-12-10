@@ -489,10 +489,23 @@ impl<'a> Search<'a> {
         if drawn(b, clock, &self.history) {
             return Ok(0);
         }
-        self.ordering(b, &mut moves, self.cached_move(b), depth >= 3);
+        let hint = self
+            .cached_move(b)
+            .and_then(|m| moves.iter().position(|&candidate| candidate == m));
+        if let Some(index) = hint {
+            // Old ordering always put this move first. Delay scoring the
+            // others until it fails to cut off; preserve their tie order.
+            moves[..=index].rotate_right(1);
+        } else {
+            self.ordering(b, &mut moves, None, depth >= 3);
+        }
         let mut best_score = -INF;
         let mut best = moves[0];
-        for (i, m) in moves.into_iter().enumerate() {
+        for i in 0..moves.len() {
+            if i == 1 && hint.is_some() {
+                self.ordering(b, &mut moves[1..], None, depth >= 3);
+            }
+            let m = moves[i];
             let child = b.make_move_new(m);
             let next = next_clock(b, m, clock);
             self.push_path(child.get_hash(), next);
@@ -509,6 +522,15 @@ impl<'a> Search<'a> {
                     let trial =
                         -self.negamax(&child, next, depth - 2, ply + 1, -alpha - 1, -alpha)?;
                     if trial <= alpha {
+                        return Ok(trial);
+                    }
+                }
+                if self.config.pvs && i > 0 && depth >= 2 && alpha + 1 < beta {
+                    // Most later moves are worse than the current best. A
+                    // one-point window can establish that with less work.
+                    let trial =
+                        -self.negamax(&child, next, depth - 1, ply + 1, -alpha - 1, -alpha)?;
+                    if trial <= alpha || trial >= beta {
                         return Ok(trial);
                     }
                 }
@@ -554,11 +576,15 @@ impl<'a> Search<'a> {
         if drawn(b, clock, &self.history) {
             return Ok(0);
         }
-        let static_score = self.models.evaluate(b).clamp(-MATE + 100, MATE - 100);
         if remaining == 0 {
-            return Ok(static_score);
+            return Ok(self.models.evaluate(b).clamp(-MATE + 100, MATE - 100));
         }
-        let mut best = if checked { -INF } else { static_score };
+        // Static stand pat is illegal in check and the old result was discarded.
+        let mut best = if checked {
+            -INF
+        } else {
+            self.models.evaluate(b).clamp(-MATE + 100, MATE - 100)
+        };
         if best >= beta {
             if !self.config.compact_score_cache {
                 self.store_score(key, best, alpha_initial, beta);
@@ -571,7 +597,18 @@ impl<'a> Search<'a> {
             }
         }
         alpha = alpha.max(best);
-        let mut moves: Vec<_> = legal.filter(|&m| checked || is_tactical(b, m)).collect();
+        // Avoid one piece lookup per legal quiet move. The en-passant square
+        // in Board is the pawn's square, not the capture's landing square.
+        let ep = b.en_passant().and_then(|sq| sq.forward(b.side_to_move()));
+        let enemies = b.color_combined(!b.side_to_move()).0;
+        let mut moves: Vec<_> = legal
+            .filter(|&m| {
+                checked
+                    || m.get_promotion().is_some()
+                    || (enemies >> m.get_dest().to_index()) & 1 != 0
+                    || (ep == Some(m.get_dest()) && is_tactical(b, m))
+            })
+            .collect();
         // Look one non-capturing check farther only at the first quiet
         // frontier. Cap the added branching and leave the regular DFS intact.
         if self.config.horizon_checks

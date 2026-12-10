@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "before": {
+      "positions": 302,
+      "top1": 0.1887,
+      "top3": 0.3609,
+      "mean_rank": 9.89
+    },
+    "candidate": {
+      "positions": 302,
+      "top1": 0.1954,
+      "top3": 0.3742,
+      "mean_rank": 9.46
+    }
+  },
+  "unseen": {
+    "before": {
+      "positions": 221,
+      "top1": 0.1312,
+      "top3": 0.2398,
+      "mean_rank": 12.03
+    },
+    "candidate": {
+      "positions": 221,
+      "top1": 0.1629,
+      "top3": 0.276,
+      "mean_rank": 12.09
+    }
+  }
+}

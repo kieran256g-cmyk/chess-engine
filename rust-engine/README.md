@@ -48,3 +48,5 @@ Run `cargo run --release --locked -- --config tactics.json --play` or give a UCI
 See [OPENING-BOOK.md](OPENING-BOOK.md) for the optional catalogue-based opening lookup, aggressive style profile, and from-move-one Stockfish match setup.
 
 Optional forced-mate search: see [MATE-PROOF.md](MATE-PROOF.md).
+
+Search speed and model experiments: [SPEED-AND-MODELS.md](SPEED-AND-MODELS.md).
