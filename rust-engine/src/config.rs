@@ -27,6 +27,7 @@ pub struct Config {
     pub horizon_checks_probe_only: bool,
     pub threat_eval: Option<PathBuf>,
     pub activity_eval: Option<PathBuf>,
+    pub value_head: Option<PathBuf>,
     pub mate_detector: Option<PathBuf>,
     pub mate_time_ms: u64,
     pub eval_probe_min_drop: i32,
@@ -54,6 +55,7 @@ impl Default for Config {
             horizon_checks_probe_only: false,
             threat_eval: None,
             activity_eval: None,
+            value_head: None,
             mate_detector: None,
             mate_time_ms: 5000,
             eval_probe_min_drop: 0,
@@ -76,6 +78,7 @@ impl Config {
         c.tactical_model = c.tactical_model.map(|v| root.join(v));
         c.threat_eval = c.threat_eval.map(|v| root.join(v));
         c.activity_eval = c.activity_eval.map(|v| root.join(v));
+        c.value_head = c.value_head.map(|v| root.join(v));
         c.mate_detector = c.mate_detector.map(|v| root.join(v));
         if c.mate_time_ms > 5000 {
             return Err("mate_time_ms must be 0 (unlimited) or 1–5000".into());

@@ -1,10 +1,12 @@
 mod activity_eval;
 mod book;
 mod config;
+mod depth;
 mod mate;
 mod models;
 mod search;
 mod threat_eval;
+mod value_head;
 
 use book::Book;
 use chess::{Board, ChessMove, Color, MoveGen};
@@ -64,7 +66,7 @@ fn position(args: &[&str]) -> Result<Game, String> {
     Ok(g)
 }
 
-fn limits(args: &[&str], c: &Config, side: Color) -> Result<Limits, String> {
+fn limits(args: &[&str], c: &Config, side: Color, selected: Option<u8>) -> Result<Limits, String> {
     let value = |key| -> Result<Option<u64>, String> {
         args.iter()
             .position(|a| *a == key)
@@ -95,7 +97,11 @@ fn limits(args: &[&str], c: &Config, side: Color) -> Result<Limits, String> {
     });
     let infinite = args.contains(&"infinite");
     let nodes = value("nodes")?;
-    let d = value("depth")?.unwrap_or(if infinite || allocated.is_some() || nodes.is_some() {
+    let d = value("depth")?.unwrap_or(if infinite {
+        32
+    } else if let Some(depth) = selected {
+        u64::from(depth)
+    } else if allocated.is_some() || nodes.is_some() {
         32
     } else {
         u64::from(c.depth)
@@ -206,6 +212,7 @@ fn uci(
     models: Arc<Models>,
     book: Option<&Book>,
     detector: Option<Arc<activity_eval::ActivityHead>>,
+    mut selected_depth: Option<u8>,
 ) -> io::Result<()> {
     let mut g = Game::new(Board::default(), 0);
     let mut worker: Option<(Arc<AtomicBool>, thread::JoinHandle<()>)> = None;
@@ -226,7 +233,21 @@ fn uci(
             stop(&mut worker);
         }
         match command {
-            "uci" => println!("id name Kieran Chess Rust\nid author Kieran Greensmith\nuciok"),
+            "uci" => println!("id name Kieran Chess Rust\nid author Kieran Greensmith\noption name Search Depth type spin default {} min 0 max 32\nuciok", selected_depth.unwrap_or(0)),
+            "setoption" if tail.starts_with(&["name", "Search", "Depth", "value"]) => {
+                match tail.get(4).copied() {
+                    Some("0") => selected_depth = None,
+                    Some(s) => match depth::parse(s) {
+                        Ok(n) => selected_depth = Some(n),
+                        Err(e) => println!("info string {e}; use 0 for automatic"),
+                    },
+                    None => println!("info string missing search depth"),
+                }
+            }
+            "estimate" => match tail.first().map(|s| depth::parse(s)).transpose() {
+                Ok(n) => println!("info string {}", depth::expectation(n.or(selected_depth).unwrap_or(c.depth), None)),
+                Err(e) => println!("info string {e}"),
+            },
             "isready" => println!("readyok"),
             "eval" => println!("info string static_eval_cp {}", models.evaluate(&g.board)),
             "ucinewgame" => {
@@ -261,7 +282,7 @@ fn uci(
                 let ordinary_go = !tail
                     .iter()
                     .any(|arg| matches!(*arg, "nodes" | "depth" | "infinite" | "searchmoves"));
-                match limits(tail, &c, g.board.side_to_move()) {
+                match limits(tail, &c, g.board.side_to_move(), selected_depth) {
                     Ok(limits) => {
                         if let Some(book) = book.filter(|_| {
                             explicit.is_none()
@@ -281,6 +302,7 @@ fn uci(
                         let signal = halt.clone();
                         let detector = ordinary_go.then(|| detector.clone()).flatten();
                         let t = thread::spawn(move || {
+                            let started = Instant::now();
                             let report = |proof: &mate::Proof| {
                                 println!("info string forced mate proven");
                                 println!(
@@ -339,7 +361,8 @@ fn uci(
                                         } else {
                                             format!("cp {score}")
                                         };
-                                        println!("info depth {d} score {value} nodes {n} pv {m}");
+                                        let ms = started.elapsed().as_millis();
+                                        println!("info depth {d} score {value} nodes {n} time {ms} pv {m}");
                                     },
                                     report,
                                 )
@@ -373,7 +396,12 @@ fn terminal(
     let mut g = Game::new(Board::default(), 0);
     let stop = AtomicBool::new(false);
     let mut left_book = false;
-    println!("You play White. Enter e4 or e2e4, or quit.");
+    let mut chosen_depth = c.depth;
+    let mut last_times = [None; 32];
+    println!(
+        "You play White. Enter e4, depth 5 to choose a depth, depths to see tested tiers, or quit."
+    );
+    println!("{}", depth::expectation(chosen_depth, None));
     loop {
         println!("{}", g.board);
         if MoveGen::new_legal(&g.board).next().is_none() {
@@ -384,6 +412,37 @@ fn terminal(
         let mut s = String::new();
         if io::stdin().read_line(&mut s)? == 0 || s.trim() == "quit" {
             break;
+        }
+        let parts: Vec<_> = s.split_whitespace().collect();
+        if parts.first() == Some(&"depths") {
+            println!("Tested depth tiers: 1, 2, 3, 5, 6, 7. Depth 4 is available, but was slightly worse than 3 on the test set.");
+            for n in depth::RECOMMENDED {
+                println!("{}", depth::expectation(n, last_times[usize::from(n - 1)]));
+            }
+            continue;
+        }
+        if parts.first() == Some(&"depth") {
+            let requested = if parts.get(1) == Some(&"next") {
+                Ok(depth::next(chosen_depth))
+            } else {
+                parts.get(1).map(|value| depth::parse(value)).transpose()
+            };
+            if parts.get(1) == Some(&"next") && requested == Ok(None) {
+                println!("You're at or above the highest tested tier.");
+            }
+            match requested {
+                Ok(Some(n)) => chosen_depth = n,
+                Ok(None) => {}
+                Err(e) => {
+                    println!("{e}");
+                    continue;
+                }
+            }
+            println!(
+                "{}",
+                depth::expectation(chosen_depth, last_times[usize::from(chosen_depth - 1)])
+            );
+            continue;
         }
         let m = ChessMove::from_san(&g.board, s.trim()).or_else(|_| ChessMove::from_str(s.trim()));
         match m {
@@ -402,10 +461,13 @@ fn terminal(
             left_book = true;
         }
         let limits = Limits {
-            depth: c.depth,
+            depth: chosen_depth,
             deadline: None,
             nodes: None,
         };
+        let started = Instant::now();
+        let mut completed = 0;
+        let mut proof_found = false;
         let (best, _) = think(
             limits,
             c,
@@ -413,13 +475,21 @@ fn terminal(
             detector,
             &g,
             &stop,
-            |_, _, _, _| {},
+            |d, _, _, _| {
+                completed = d;
+                last_times[usize::from(d - 1)] = Some(started.elapsed());
+            },
             |proof| {
+                proof_found = true;
                 println!("Forced mate in {}.", proof.distance.div_ceil(2));
             },
         );
         if let Some(reply) = best {
-            println!("Engine: {reply}");
+            println!(
+                "Engine: {reply} (depth {completed}/{chosen_depth}, {:.3} s{})",
+                started.elapsed().as_secs_f64(),
+                if proof_found { ", mate verified" } else { "" }
+            );
             g.play(reply);
         } else {
             println!("Game over: {:?}", g.board.status());
@@ -432,19 +502,28 @@ fn terminal(
 fn run() -> Result<(), String> {
     let mut path: Option<PathBuf> = None;
     let mut play = false;
+    let mut selected_depth = None;
     let mut args = env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
             "--config" => path = Some(args.next().ok_or("expected a config path")?.into()),
             "--play" => play = true,
+            "--depth" => {
+                selected_depth = Some(depth::parse(
+                    &args.next().ok_or("expected a search depth")?,
+                )?)
+            }
             "-h" | "--help" => {
-                println!("kieran-chess [--config config.json] [--play]");
+                println!("kieran-chess [--config config.json] [--depth 1–32] [--play]");
                 return Ok(());
             }
             _ => return Err(format!("unknown argument: {a}")),
         }
     }
-    let c = Config::load(path.as_deref())?;
+    let mut c = Config::load(path.as_deref())?;
+    if let Some(n) = selected_depth {
+        c.depth = n;
+    }
     let m = Models::new(
         c.position_model.as_deref(),
         c.move_model.as_deref(),
@@ -452,7 +531,8 @@ fn run() -> Result<(), String> {
     )?
     .with_tactics(c.tactical_model.as_deref())?
     .with_threat_eval(c.threat_eval.as_deref())?
-    .with_activity_eval(c.activity_eval.as_deref())?;
+    .with_activity_eval(c.activity_eval.as_deref())?
+    .with_value_head(c.value_head.as_deref())?;
     let book = c
         .opening_book
         .as_deref()
@@ -471,6 +551,7 @@ fn run() -> Result<(), String> {
             Arc::new(m),
             book.as_ref(),
             detector.map(Arc::new),
+            selected_depth,
         )
     }
     .map_err(|e| e.to_string())

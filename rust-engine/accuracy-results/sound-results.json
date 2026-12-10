@@ -1,0 +1,60 @@
+{
+  "architecture": {
+    "phase": "tapered base; colour-symmetric clipped ReLU residual",
+    "positions": 5987,
+    "teacher": "Stockfish 19 offline",
+    "width": 16,
+    "penalty": 0.002,
+    "quiet_leaf_weight": 2.3,
+    "near_equal_weight": 2.0,
+    "sound_sample_weight": 14.0,
+    "epoch": 48
+  },
+  "rich": true,
+  "gain": 1.0,
+  "fresh_hash": "675d6fb69c37d8c53849958aa8996826239359df912c7ef6b3df0ab65014e0a3",
+  "validation": {
+    "positions": 869,
+    "baseline_mae_cp": 309.92,
+    "new_mae_cp": 174.19,
+    "near_equal_count": 123,
+    "near_equal_mae_cp": [
+      137.41,
+      156.6
+    ],
+    "mean_absolute_delta_cp": 189.29
+  },
+  "historical": {
+    "positions": 850,
+    "baseline_mae_cp": 291.13,
+    "new_mae_cp": 173.15,
+    "near_equal_count": 142,
+    "near_equal_mae_cp": [
+      122.05,
+      129.65
+    ],
+    "mean_absolute_delta_cp": 189.16
+  },
+  "sound_development": {
+    "positions": 156,
+    "baseline_mae_cp": 160.24,
+    "new_mae_cp": 145.1,
+    "near_equal_count": 112,
+    "near_equal_mae_cp": [
+      116.38,
+      106.38
+    ],
+    "mean_absolute_delta_cp": 104.04
+  },
+  "fresh": {
+    "positions": 400,
+    "baseline_mae_cp": 137.21,
+    "new_mae_cp": 119.93,
+    "near_equal_count": 317,
+    "near_equal_mae_cp": [
+      96.9,
+      90.72
+    ],
+    "mean_absolute_delta_cp": 93.6
+  }
+}

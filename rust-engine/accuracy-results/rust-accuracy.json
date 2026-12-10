@@ -1,0 +1,2416 @@
+{
+  "summary": {
+    "positions": 400,
+    "parity": 400,
+    "baseline_mae_cp": 252.84,
+    "candidate_mae_cp": 157.42,
+    "mean_improvement_95_pct_game_bootstrap_cp": [
+      70.09,
+      121.23
+    ],
+    "label_nodes": 80000,
+    "test_seed": 202612104117
+  },
+  "rows": [
+    {
+      "game": "accuracy-1-3",
+      "truth": 722,
+      "old": 227,
+      "candidate": 587
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -469,
+      "old": -143,
+      "candidate": -153
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -850,
+      "old": -412,
+      "candidate": -772
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": 12,
+      "old": -60,
+      "candidate": -280
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 675,
+      "candidate": 754
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 462,
+      "old": 116,
+      "candidate": 375
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": -115,
+      "old": -49,
+      "candidate": -409
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -659,
+      "candidate": -767
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 529,
+      "old": 293,
+      "candidate": 552
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -850,
+      "old": -691,
+      "candidate": -905
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": 850,
+      "old": 246,
+      "candidate": 606
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -850,
+      "old": -143,
+      "candidate": -235
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 333,
+      "old": 72,
+      "candidate": 284
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -813,
+      "candidate": -914
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": 141,
+      "old": 2,
+      "candidate": -166
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 850,
+      "old": 817,
+      "candidate": 759
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -68,
+      "old": 36,
+      "candidate": -20
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 11,
+      "old": 204,
+      "candidate": 326
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 817,
+      "old": 392,
+      "candidate": 551
+    },
+    {
+      "game": "accuracy-3-5",
+      "truth": -123,
+      "old": 69,
+      "candidate": -116
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -850,
+      "old": -526,
+      "candidate": -808
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 850,
+      "old": 171,
+      "candidate": 531
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 396,
+      "old": 273,
+      "candidate": 573
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 331,
+      "old": 128,
+      "candidate": 244
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 825,
+      "old": 383,
+      "candidate": 728
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": -362,
+      "old": -152,
+      "candidate": -114
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": -800,
+      "old": -423,
+      "candidate": -695
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 20,
+      "old": 81,
+      "candidate": 208
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -610,
+      "old": -246,
+      "candidate": -606
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 23,
+      "old": -44,
+      "candidate": -94
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 77,
+      "old": 196,
+      "candidate": 544
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 696,
+      "old": 389,
+      "candidate": 723
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -13,
+      "old": -19,
+      "candidate": -46
+    },
+    {
+      "game": "accuracy-0-0",
+      "truth": -341,
+      "old": -115,
+      "candidate": -165
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 620,
+      "old": 295,
+      "candidate": 655
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -177,
+      "old": -368,
+      "candidate": -432
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 634,
+      "old": -76,
+      "candidate": 176
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 305,
+      "old": 208,
+      "candidate": 418
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": -840,
+      "old": 55,
+      "candidate": 111
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 692,
+      "old": 284,
+      "candidate": 535
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": -52,
+      "old": -25,
+      "candidate": 24
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -6,
+      "old": 109,
+      "candidate": 161
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 309,
+      "old": 60,
+      "candidate": 315
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 850,
+      "old": 552,
+      "candidate": 644
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 374,
+      "old": 142,
+      "candidate": 212
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": 312,
+      "old": 121,
+      "candidate": 222
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -126,
+      "old": -37,
+      "candidate": -191
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -850,
+      "old": -905,
+      "candidate": -912
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 435,
+      "candidate": 795
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -850,
+      "old": -461,
+      "candidate": -821
+    },
+    {
+      "game": "accuracy-3-5",
+      "truth": 168,
+      "old": 490,
+      "candidate": 653
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -850,
+      "old": -541,
+      "candidate": -807
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 289,
+      "old": 188,
+      "candidate": 341
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 850,
+      "old": 619,
+      "candidate": 889
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -626,
+      "old": -29,
+      "candidate": -150
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -5,
+      "old": -173,
+      "candidate": -447
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -84,
+      "old": 130,
+      "candidate": 126
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 747,
+      "old": 510,
+      "candidate": 820
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 861,
+      "candidate": 816
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 441,
+      "old": 100,
+      "candidate": 243
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 75,
+      "old": 321,
+      "candidate": 537
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 537,
+      "old": 178,
+      "candidate": 377
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -125,
+      "old": 162,
+      "candidate": 28
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": 41,
+      "old": 83,
+      "candidate": 175
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 835,
+      "old": 472,
+      "candidate": 808
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": 5,
+      "old": 118,
+      "candidate": 229
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": -37,
+      "old": 86,
+      "candidate": 97
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -850,
+      "old": -373,
+      "candidate": -733
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": -684,
+      "old": -56,
+      "candidate": -217
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 850,
+      "old": 991,
+      "candidate": 838
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 464,
+      "old": 244,
+      "candidate": 562
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 166,
+      "old": 133,
+      "candidate": 440
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -842,
+      "old": -334,
+      "candidate": -694
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 488,
+      "old": 147,
+      "candidate": 397
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": -107,
+      "old": -177,
+      "candidate": -269
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": 273,
+      "old": 47,
+      "candidate": 245
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 156,
+      "old": -91,
+      "candidate": -210
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -850,
+      "old": -627,
+      "candidate": -809
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -850,
+      "old": -263,
+      "candidate": -623
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -404,
+      "old": -194,
+      "candidate": -357
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": 33,
+      "old": 129,
+      "candidate": 309
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 850,
+      "old": 806,
+      "candidate": 886
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": -643,
+      "old": -457,
+      "candidate": -688
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -850,
+      "old": -623,
+      "candidate": -898
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 728,
+      "old": 471,
+      "candidate": 665
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 612,
+      "old": 396,
+      "candidate": 715
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 26,
+      "old": 91,
+      "candidate": 282
+    },
+    {
+      "game": "accuracy-3-5",
+      "truth": 139,
+      "old": 309,
+      "candidate": 472
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": -28,
+      "old": -80,
+      "candidate": -158
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": 79,
+      "old": -195,
+      "candidate": -357
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -555,
+      "old": -405,
+      "candidate": -765
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 32,
+      "old": -350,
+      "candidate": -210
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": 20,
+      "old": 137,
+      "candidate": 401
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -850,
+      "old": 215,
+      "candidate": 575
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 557,
+      "old": 174,
+      "candidate": 381
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 356,
+      "old": 206,
+      "candidate": 484
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -39,
+      "old": -230,
+      "candidate": -439
+    },
+    {
+      "game": "accuracy-0-0",
+      "truth": -850,
+      "old": -728,
+      "candidate": -875
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 720,
+      "candidate": 889
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 726,
+      "old": 221,
+      "candidate": 581
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 357,
+      "old": 364,
+      "candidate": 663
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 636,
+      "old": 253,
+      "candidate": 613
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 687,
+      "old": 177,
+      "candidate": 537
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 850,
+      "old": 996,
+      "candidate": 891
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 850,
+      "old": 577,
+      "candidate": 794
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 850,
+      "old": 585,
+      "candidate": 820
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": -512,
+      "old": -218,
+      "candidate": -578
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": 21,
+      "old": -25,
+      "candidate": -220
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -769,
+      "old": -321,
+      "candidate": -681
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -120,
+      "old": -7,
+      "candidate": -39
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": -17,
+      "old": -197,
+      "candidate": -305
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -850,
+      "old": -342,
+      "candidate": -702
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 850,
+      "old": 320,
+      "candidate": 680
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -53,
+      "old": -193,
+      "candidate": -394
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -693,
+      "old": -119,
+      "candidate": -479
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -850,
+      "old": -506,
+      "candidate": -866
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 797,
+      "old": 461,
+      "candidate": 811
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": -605,
+      "old": -736,
+      "candidate": -856
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": -329,
+      "old": -30,
+      "candidate": -36
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": 4,
+      "old": 219,
+      "candidate": 127
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": 197,
+      "old": 17,
+      "candidate": 96
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -40,
+      "old": -83,
+      "candidate": -93
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": 266,
+      "old": 158,
+      "candidate": 348
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -835,
+      "old": -216,
+      "candidate": -576
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": 185,
+      "old": 40,
+      "candidate": 87
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": 850,
+      "old": 382,
+      "candidate": 742
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -850,
+      "old": -828,
+      "candidate": -906
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 467,
+      "old": 229,
+      "candidate": 426
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -789,
+      "old": 292,
+      "candidate": 64
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 584,
+      "candidate": 794
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 751,
+      "old": 462,
+      "candidate": 636
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 850,
+      "old": 1369,
+      "candidate": 1009
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -947,
+      "candidate": -883
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -16,
+      "old": 108,
+      "candidate": 198
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": 850,
+      "old": 128,
+      "candidate": 488
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 810,
+      "old": 401,
+      "candidate": 761
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 338,
+      "old": 58,
+      "candidate": 251
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -850,
+      "old": -1025,
+      "candidate": -840
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 682,
+      "old": 355,
+      "candidate": 703
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -711,
+      "old": -414,
+      "candidate": -745
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 572,
+      "old": 141,
+      "candidate": 238
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -698,
+      "old": 321,
+      "candidate": 501
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": 5,
+      "old": -207,
+      "candidate": -190
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 809,
+      "old": 203,
+      "candidate": 507
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 9,
+      "old": 39,
+      "candidate": -62
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -706,
+      "candidate": -877
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -850,
+      "old": -673,
+      "candidate": -872
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -497,
+      "old": -307,
+      "candidate": -581
+    },
+    {
+      "game": "accuracy-5-3",
+      "truth": -695,
+      "old": -184,
+      "candidate": -544
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 850,
+      "old": 131,
+      "candidate": 491
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 775,
+      "old": 409,
+      "candidate": 769
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -869,
+      "candidate": -920
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -850,
+      "old": -218,
+      "candidate": -578
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 850,
+      "old": 767,
+      "candidate": 865
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 487,
+      "old": 116,
+      "candidate": 467
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -766,
+      "candidate": -864
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 661,
+      "old": 420,
+      "candidate": 772
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 652,
+      "old": 263,
+      "candidate": 623
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -1029,
+      "candidate": -913
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 401,
+      "old": 30,
+      "candidate": 220
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": 135,
+      "old": 103,
+      "candidate": 181
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 850,
+      "old": 535,
+      "candidate": 621
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 28,
+      "old": -17,
+      "candidate": 150
+    },
+    {
+      "game": "accuracy-3-5",
+      "truth": 295,
+      "old": 63,
+      "candidate": 122
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": 376,
+      "old": -31,
+      "candidate": 29
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -198,
+      "old": -30,
+      "candidate": -136
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 850,
+      "old": 803,
+      "candidate": 813
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -736,
+      "old": -389,
+      "candidate": -712
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 607,
+      "old": 684,
+      "candidate": 772
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -503,
+      "old": -278,
+      "candidate": -546
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": -631,
+      "old": -219,
+      "candidate": -579
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 83,
+      "old": 292,
+      "candidate": 506
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": 558,
+      "old": 236,
+      "candidate": 596
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 633,
+      "old": 95,
+      "candidate": 353
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -820,
+      "old": -569,
+      "candidate": -772
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": 591,
+      "old": 431,
+      "candidate": 791
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -911,
+      "candidate": -874
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 408,
+      "old": 54,
+      "candidate": 259
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -139,
+      "old": -43,
+      "candidate": -79
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 850,
+      "old": 607,
+      "candidate": 892
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -702,
+      "candidate": -804
+    },
+    {
+      "game": "accuracy-0-0",
+      "truth": -850,
+      "old": -1066,
+      "candidate": -842
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 7,
+      "old": 47,
+      "candidate": 32
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -850,
+      "old": -625,
+      "candidate": -852
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": 714,
+      "old": 253,
+      "candidate": 613
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 850,
+      "old": 502,
+      "candidate": 725
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -892,
+      "candidate": -906
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": -8,
+      "old": 100,
+      "candidate": 98
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -644,
+      "old": -41,
+      "candidate": -170
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -303,
+      "old": -32,
+      "candidate": -73
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 629,
+      "old": 362,
+      "candidate": 559
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": -197,
+      "old": -59,
+      "candidate": -233
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": -850,
+      "old": -1040,
+      "candidate": -898
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 850,
+      "old": 585,
+      "candidate": 836
+    },
+    {
+      "game": "accuracy-0-0",
+      "truth": -850,
+      "old": -1229,
+      "candidate": -869
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -515,
+      "candidate": -753
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": -850,
+      "old": -1012,
+      "candidate": -907
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": -850,
+      "old": -610,
+      "candidate": -803
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 637,
+      "old": 342,
+      "candidate": 659
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 850,
+      "old": 619,
+      "candidate": 806
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": 157,
+      "old": 56,
+      "candidate": -5
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -843,
+      "candidate": -944
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 850,
+      "old": 882,
+      "candidate": 946
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 539,
+      "old": 241,
+      "candidate": 439
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": 237,
+      "old": 110,
+      "candidate": 317
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -728,
+      "candidate": -882
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -814,
+      "old": -147,
+      "candidate": -507
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -850,
+      "old": -1065,
+      "candidate": -841
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": 42,
+      "old": -309,
+      "candidate": -614
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 20,
+      "old": -76,
+      "candidate": 44
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 600,
+      "old": 289,
+      "candidate": 601
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": 458,
+      "old": 90,
+      "candidate": -48
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 12,
+      "old": -171,
+      "candidate": -366
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 22,
+      "old": -4,
+      "candidate": -79
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -767,
+      "candidate": -829
+    },
+    {
+      "game": "accuracy-3-1",
+      "truth": -850,
+      "old": -546,
+      "candidate": -801
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -850,
+      "old": -707,
+      "candidate": -845
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -742,
+      "old": -573,
+      "candidate": -773
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -114,
+      "candidate": -162
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 550,
+      "candidate": 883
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 21,
+      "old": -66,
+      "candidate": 125
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 43,
+      "old": -84,
+      "candidate": 42
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 850,
+      "old": 554,
+      "candidate": 910
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -760,
+      "candidate": -826
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 9,
+      "old": 148,
+      "candidate": -90
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 940,
+      "candidate": 830
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": -222,
+      "old": 4,
+      "candidate": 90
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": -91,
+      "old": -248,
+      "candidate": -441
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 365,
+      "old": 234,
+      "candidate": 368
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 406,
+      "old": 291,
+      "candidate": 605
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 850,
+      "old": 727,
+      "candidate": 855
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 564,
+      "old": 410,
+      "candidate": 726
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 850,
+      "old": 570,
+      "candidate": 841
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 850,
+      "old": 1075,
+      "candidate": 850
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 810,
+      "old": 615,
+      "candidate": 717
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 520,
+      "old": 126,
+      "candidate": 349
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -620,
+      "old": -262,
+      "candidate": -545
+    },
+    {
+      "game": "accuracy-0-0",
+      "truth": -850,
+      "old": -880,
+      "candidate": -850
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -678,
+      "candidate": -809
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -681,
+      "candidate": -823
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 26,
+      "old": 156,
+      "candidate": 131
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": 68,
+      "old": 158,
+      "candidate": 31
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 850,
+      "old": 525,
+      "candidate": 811
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 762,
+      "old": 318,
+      "candidate": 631
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -850,
+      "old": -376,
+      "candidate": -736
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": 486,
+      "old": 232,
+      "candidate": 592
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 91,
+      "old": 179,
+      "candidate": 176
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": -27,
+      "old": 75,
+      "candidate": 125
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 798,
+      "old": 614,
+      "candidate": 837
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 845,
+      "old": 418,
+      "candidate": 778
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -58,
+      "old": 71,
+      "candidate": 52
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": 34,
+      "old": -229,
+      "candidate": -294
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": 28,
+      "old": 85,
+      "candidate": 61
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": 391,
+      "old": -58,
+      "candidate": -5
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -1124,
+      "candidate": -855
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -459,
+      "old": -313,
+      "candidate": -673
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -850,
+      "old": -927,
+      "candidate": -915
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": -114,
+      "old": -160,
+      "candidate": -258
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 483,
+      "old": 211,
+      "candidate": 432
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 573,
+      "old": 254,
+      "candidate": 459
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 684,
+      "old": 464,
+      "candidate": 820
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": 40,
+      "old": 88,
+      "candidate": 250
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 682,
+      "old": 244,
+      "candidate": 604
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": 603,
+      "old": 205,
+      "candidate": 550
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -850,
+      "old": -1029,
+      "candidate": -872
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -719,
+      "candidate": -891
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": 24,
+      "old": -171,
+      "candidate": -459
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 52,
+      "old": -111,
+      "candidate": -28
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 0,
+      "old": -54,
+      "candidate": -199
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 644,
+      "old": 47,
+      "candidate": 257
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -850,
+      "old": -705,
+      "candidate": -891
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -5,
+      "old": 45,
+      "candidate": 27
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": -850,
+      "old": -569,
+      "candidate": -779
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -810,
+      "candidate": -871
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": 276,
+      "old": -86,
+      "candidate": -446
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 228,
+      "old": 192,
+      "candidate": 330
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 496,
+      "old": 176,
+      "candidate": 505
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": -700,
+      "old": -337,
+      "candidate": -697
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 717,
+      "old": 398,
+      "candidate": 623
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": 850,
+      "old": 625,
+      "candidate": 821
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 742,
+      "old": 183,
+      "candidate": 543
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": -640,
+      "old": -296,
+      "candidate": -550
+    },
+    {
+      "game": "accuracy-0-0",
+      "truth": -850,
+      "old": -804,
+      "candidate": -833
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": 81,
+      "old": 253,
+      "candidate": 189
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -82,
+      "old": 77,
+      "candidate": -34
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 879,
+      "candidate": 863
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 705,
+      "old": 339,
+      "candidate": 699
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 610,
+      "candidate": 800
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": 83,
+      "old": -41,
+      "candidate": -175
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 84,
+      "old": 207,
+      "candidate": 469
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 747,
+      "old": 236,
+      "candidate": 596
+    },
+    {
+      "game": "accuracy-4-0",
+      "truth": -419,
+      "old": -213,
+      "candidate": -439
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": 616,
+      "old": 115,
+      "candidate": 368
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": 191,
+      "old": 114,
+      "candidate": 191
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": -111,
+      "old": -157,
+      "candidate": -230
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -677,
+      "candidate": -816
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 850,
+      "old": 489,
+      "candidate": 825
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 853,
+      "candidate": 842
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 697,
+      "old": 377,
+      "candidate": 728
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 622,
+      "old": -467,
+      "candidate": -615
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 496,
+      "old": 68,
+      "candidate": 174
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": -91,
+      "old": 116,
+      "candidate": 89
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": -28,
+      "old": -275,
+      "candidate": -544
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -168,
+      "old": -93,
+      "candidate": -173
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": 41,
+      "old": 262,
+      "candidate": 423
+    },
+    {
+      "game": "accuracy-5-0",
+      "truth": 740,
+      "old": 280,
+      "candidate": 640
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 24,
+      "old": 213,
+      "candidate": 342
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 967,
+      "candidate": 844
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -850,
+      "old": -523,
+      "candidate": -883
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -850,
+      "old": -831,
+      "candidate": -840
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 770,
+      "old": 301,
+      "candidate": 661
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 74,
+      "old": 244,
+      "candidate": 549
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 850,
+      "old": 915,
+      "candidate": 925
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -585,
+      "candidate": -751
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": -667,
+      "old": -451,
+      "candidate": -811
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 446,
+      "old": 592,
+      "candidate": 683
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 850,
+      "old": 442,
+      "candidate": 789
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": 12,
+      "old": -39,
+      "candidate": -68
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -833,
+      "old": 12,
+      "candidate": -348
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 831,
+      "old": 517,
+      "candidate": 623
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -721,
+      "candidate": -829
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 213,
+      "old": 166,
+      "candidate": 392
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -828,
+      "old": -601,
+      "candidate": -814
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 850,
+      "old": 737,
+      "candidate": 787
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 164,
+      "old": 0,
+      "candidate": -218
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": 850,
+      "old": 338,
+      "candidate": 698
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -1027,
+      "candidate": -898
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -564,
+      "old": 397,
+      "candidate": 757
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": 36,
+      "old": -40,
+      "candidate": -236
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 297,
+      "old": 135,
+      "candidate": 284
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": -321,
+      "old": -574,
+      "candidate": -733
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -850,
+      "old": -498,
+      "candidate": -836
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 74,
+      "old": -700,
+      "candidate": -677
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 656,
+      "candidate": 808
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -850,
+      "old": -506,
+      "candidate": -771
+    },
+    {
+      "game": "accuracy-3-5",
+      "truth": 113,
+      "old": 435,
+      "candidate": 588
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": 457,
+      "old": 206,
+      "candidate": 324
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 905,
+      "candidate": 818
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 444,
+      "candidate": 804
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": -573,
+      "old": -304,
+      "candidate": -664
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": 51,
+      "old": -61,
+      "candidate": -115
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": -328,
+      "old": -178,
+      "candidate": -161
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -850,
+      "old": -1108,
+      "candidate": -912
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -850,
+      "old": -621,
+      "candidate": -914
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": 42,
+      "old": -96,
+      "candidate": -172
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": 257,
+      "old": -15,
+      "candidate": 95
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 318,
+      "old": 120,
+      "candidate": 391
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 37,
+      "old": 259,
+      "candidate": 427
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": -648,
+      "old": -562,
+      "candidate": -802
+    },
+    {
+      "game": "accuracy-3-2",
+      "truth": 62,
+      "old": 75,
+      "candidate": 270
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": -50,
+      "old": -377,
+      "candidate": -531
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": -686,
+      "old": -484,
+      "candidate": -820
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": -850,
+      "old": -816,
+      "candidate": -821
+    },
+    {
+      "game": "accuracy-3-4",
+      "truth": 12,
+      "old": 26,
+      "candidate": -27
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 544,
+      "old": 343,
+      "candidate": 573
+    },
+    {
+      "game": "accuracy-4-4",
+      "truth": 335,
+      "old": -95,
+      "candidate": 38
+    },
+    {
+      "game": "accuracy-1-1",
+      "truth": 850,
+      "old": 633,
+      "candidate": 893
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": 461,
+      "old": 148,
+      "candidate": 314
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 597,
+      "old": 193,
+      "candidate": 536
+    },
+    {
+      "game": "accuracy-0-5",
+      "truth": 850,
+      "old": 917,
+      "candidate": 886
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": -61,
+      "old": -20,
+      "candidate": 77
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -405,
+      "old": -75,
+      "candidate": -157
+    },
+    {
+      "game": "accuracy-3-6",
+      "truth": 197,
+      "old": 61,
+      "candidate": 239
+    },
+    {
+      "game": "accuracy-1-2",
+      "truth": -850,
+      "old": -870,
+      "candidate": -888
+    },
+    {
+      "game": "accuracy-1-6",
+      "truth": -850,
+      "old": -1112,
+      "candidate": -818
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -878,
+      "candidate": -930
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": 656,
+      "old": 92,
+      "candidate": 452
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -960,
+      "candidate": -939
+    },
+    {
+      "game": "accuracy-3-0",
+      "truth": 850,
+      "old": 845,
+      "candidate": 826
+    },
+    {
+      "game": "accuracy-2-6",
+      "truth": 278,
+      "old": 95,
+      "candidate": 206
+    },
+    {
+      "game": "accuracy-4-5",
+      "truth": -850,
+      "old": -651,
+      "candidate": -881
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": 37,
+      "old": -1,
+      "candidate": -15
+    },
+    {
+      "game": "accuracy-1-5",
+      "truth": 850,
+      "old": 1029,
+      "candidate": 819
+    },
+    {
+      "game": "accuracy-5-4",
+      "truth": 850,
+      "old": 703,
+      "candidate": 903
+    },
+    {
+      "game": "accuracy-2-3",
+      "truth": -32,
+      "old": -248,
+      "candidate": -344
+    },
+    {
+      "game": "accuracy-0-1",
+      "truth": -819,
+      "old": -114,
+      "candidate": -474
+    },
+    {
+      "game": "accuracy-5-6",
+      "truth": 272,
+      "old": 125,
+      "candidate": 167
+    },
+    {
+      "game": "accuracy-3-5",
+      "truth": -103,
+      "old": 48,
+      "candidate": 73
+    },
+    {
+      "game": "accuracy-3-3",
+      "truth": -850,
+      "old": -59,
+      "candidate": -419
+    },
+    {
+      "game": "accuracy-2-5",
+      "truth": 599,
+      "old": 158,
+      "candidate": 431
+    },
+    {
+      "game": "accuracy-2-2",
+      "truth": 4,
+      "old": 116,
+      "candidate": 125
+    },
+    {
+      "game": "accuracy-1-0",
+      "truth": -850,
+      "old": -874,
+      "candidate": -931
+    },
+    {
+      "game": "accuracy-5-1",
+      "truth": -1,
+      "old": 67,
+      "candidate": 126
+    },
+    {
+      "game": "accuracy-4-1",
+      "truth": -850,
+      "old": -523,
+      "candidate": -759
+    },
+    {
+      "game": "accuracy-4-6",
+      "truth": -184,
+      "old": -857,
+      "candidate": -771
+    },
+    {
+      "game": "accuracy-5-5",
+      "truth": -10,
+      "old": -77,
+      "candidate": -305
+    },
+    {
+      "game": "accuracy-2-4",
+      "truth": 580,
+      "old": 376,
+      "candidate": 734
+    },
+    {
+      "game": "accuracy-0-6",
+      "truth": 38,
+      "old": 54,
+      "candidate": 231
+    },
+    {
+      "game": "accuracy-2-1",
+      "truth": -850,
+      "old": -135,
+      "candidate": -147
+    },
+    {
+      "game": "accuracy-0-4",
+      "truth": 259,
+      "old": 26,
+      "candidate": 118
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -771,
+      "candidate": -851
+    },
+    {
+      "game": "accuracy-5-2",
+      "truth": 850,
+      "old": 665,
+      "candidate": 761
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -590,
+      "old": -590,
+      "candidate": -714
+    },
+    {
+      "game": "accuracy-4-2",
+      "truth": -45,
+      "old": -24,
+      "candidate": 86
+    },
+    {
+      "game": "accuracy-1-3",
+      "truth": 661,
+      "old": 138,
+      "candidate": 437
+    },
+    {
+      "game": "accuracy-0-3",
+      "truth": -850,
+      "old": -989,
+      "candidate": -925
+    },
+    {
+      "game": "accuracy-2-0",
+      "truth": 53,
+      "old": -144,
+      "candidate": -76
+    },
+    {
+      "game": "accuracy-4-3",
+      "truth": 740,
+      "old": 332,
+      "candidate": 692
+    },
+    {
+      "game": "accuracy-0-2",
+      "truth": -850,
+      "old": -850,
+      "candidate": -923
+    },
+    {
+      "game": "accuracy-1-4",
+      "truth": -639,
+      "old": -441,
+      "candidate": -601
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import json
 import pathlib
 import subprocess
+import re
 import time
 import tempfile
 
@@ -61,9 +62,9 @@ if __name__ == "__main__":
     assert "no forced mate proven" in lines, lines
     lines, _ = run("startpos", "go")
     assert "opening-book" in lines, lines
-    base, _ = run("fen " + QUIET, "eval\ngo depth 1", config="config.json")
+    base, _ = run("fen " + QUIET, "eval\ngo depth 1", config="classic-value.json")
     proof, _ = run("fen " + QUIET, "eval\ngo depth 1")
-    assert base == proof, (base, proof)
+    assert re.sub(r" time \d+", "", base) == re.sub(r" time \d+", "", proof), (base, proof)
     lines, elapsed = run("startpos", "go mate", stop_after=0.10)
     assert "no forced mate proven" in lines and elapsed < 1, (lines, elapsed)
     print(f"Stopped mate proof in {elapsed:.3f}s")

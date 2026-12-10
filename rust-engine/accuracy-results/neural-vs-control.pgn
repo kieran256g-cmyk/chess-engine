@@ -1,0 +1,279 @@
+[Event "Teacher evaluator pair 1; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. b3 h6 2. Nf3 Na6 3. Nd4 g5 4. e3 e5 5. Ne2 d6 6. Ng3 Nf6 7. d4 Be6 8. Nc3 Nb4 9. Be2 Bg7 10. dxe5 dxe5 11. Ba3 Qe7 12. O-O Rd8 13. Bd3 O-O 14. Nh5 Nxh5 15. Qxh5 c5 16. Be4 Rd2 17. Rad1 Rxc2 18. Bxb4 cxb4 19. Nd5 Bxd5 20. Bxc2 Bc6 21. h4 gxh4 22. Bf5 Bb5 23. Bd3 Bc6 24. Qf5 e4 25. Bc4 h3 26. gxh3 b6 27. Bd5 Bb7 28. Bxb7 Qxb7 29. Rd6 Qc7 30. Qd7 Qb8 31. Rfd1 b5 32. R1d5 a6 33. Rxa6 Rc8 34. Rxb5 Rc1+ 35. Kg2 Qf8 36. Rb7 Rc5 37. Raa7 Rg5+ 38. Kh1 Rh5 39. Rb8 Rxh3+ 40. Kg2 Rf3 41. Rxf8+ Bxf8 42. Qg4+ Kh8 43. Ra8 h5 44. Rxf8+ Kh7 45. Qxh5+ Kg7 46. Rd8 Rf6 47. Qe5 Kg6 48. Qxe4+ Kg7 49. Qxb4 Rg6+ 50. Kf1 Rc6 51. Qd4+ Kh7 52. Rh8+ Kg6 53. Qe4+ Kg7 54. Qh7+ Kf6 55. Qh6+ Ke5 56. Qxc6 Kf5 57. Ke2 Kg5 58. Rh6 Kg4 59. Qa4+ Kf5 60. Qf4# 1-0
+
+[Event "Teacher evaluator pair 1; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. b3 h6 2. Nf3 Na6 3. Nd4 g5 4. e3 e5 5. Ne2 d6 6. Ng3 Nf6 7. d4 Bg7 8. Nd2 exd4 9. exd4 Qe7+ 10. Qe2 Nb4 11. Qxe7+ Kxe7 12. Kd1 Ng4 13. Nde4 f5 14. h3 fxe4 15. hxg4 Bxd4 16. c3 Bxc3 17. Rb1 Bxg4+ 18. Be2 Bxe2+ 19. Kxe2 Nxa2 20. Nxe4 d5 21. Ba3+ Kf7 22. Ng3 Rae8+ 23. Kd3 b5 24. Rhg1 Kg8 25. Bc5 Rh7 26. Bxa7 Rf7 27. Rbf1 Bb4 28. Be3 c5 29. Kc2 Ref8 30. Nh1 d4 31. Bd2 Nc3 32. Kd3 Rf5 33. Ng3 Rxf2 34. Rxf2 Rxf2 35. Ne4 Nxe4 36. Bxb4 Rf4 37. Ba3 Nf2+ 38. Kd2 d3 39. Ke1 Ne4 40. Kd1 Rf2 41. Bc1 Rc2 42. Be3 Nc3+ 43. Ke1 Re2+ 44. Kf1 Rxe3 45. Kf2 Re2+ 46. Kg3 d2 47. Ra1 d1=Q 48. Rxd1 Nxd1 49. Kh2 Ne3 50. Kg3 Nxg2 51. Kh3 Nf4+ 52. Kg3 c4 53. bxc4 bxc4 54. Kf3 c3 55. Kg4 Re3 56. Kf5 Kh7 57. Kf6 c2 58. Kf5 Nd5 59. Kg4 c1=Q 60. Kh5 Qd1# 0-1
+
+[Event "Teacher evaluator pair 2; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1/2-1/2"]
+
+1. g4 d5 2. Nh3 Qd7 3. b3 f5 4. gxf5 b5 5. Bb2 Nf6 6. Ba3 Qxf5 7. Nc3 e5 8. Nxb5 Qd7 9. Bxf8 Rxf8 10. e3 Qe7 11. Nc3 Bg4 12. Ne2 Ne4 13. d3 Nc3 14. Qd2 Nxe2 15. Bxe2 Bxh3 16. d4 e4 17. Qa5 Be6 18. Rg1 Qf6 19. Rf1 Qe7 20. Qc5 Qd8 21. c4 dxc4 22. Qe5 Qd5 23. Qxd5 Bxd5 24. bxc4 Bc6 25. Rg1 Kf7 26. c5 Kg8 27. Bc4+ Kh8 28. d5 Ba4 29. d6 Nd7 30. Bb3 Bxb3 31. axb3 Nxc5 32. dxc7 Nxb3 33. Ra3 Nc5 34. Kd1 Rfc8 35. Ke2 Rxc7 36. Rc3 Rb8 37. Rc2 Rf8 38. Rg5 Rxf2+ 39. Kxf2 Nd3+ 40. Kg3 Rxc2 41. Ra5 Rc7 42. Ra4 Nc5 43. Ra1 Rf7 44. Rc1 Rf3+ 45. Kg4 Nd7 46. Rc8+ Rf8 47. Rxf8+ Nxf8 48. Kf4 h6 49. Kxe4 Kh7 50. Kd5 Nd7 51. Kd4 a5 52. Kc4 Ne5+ 53. Kb5 Ng4 54. h3 Nxe3 55. Kxa5 Nd5 56. h4 Kg6 57. Kb5 Kf5 58. Kc5 Ke5 59. Kb5 Kd4 60. Ka5 Kc5 61. Ka4 Ne3 62. Kb3 Kd4 63. h5 Kd3 64. Kb4 Kd4 65. Kb3 Nd5 66. Kc2 Ke3 67. Kb3 Kd3 68. Ka4 Kc4 69. Ka3 Kc3 70. Ka4 Kc4 71. Ka3 Kc3 72. Ka4 1/2-1/2
+
+[Event "Teacher evaluator pair 2; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. g4 d5 2. Nh3 Qd7 3. b3 f5 4. gxf5 b5 5. Bb2 Nf6 6. Ba3 Qxf5 7. Nc3 b4 8. Bxb4 d4 9. e4 Nxe4 10. Nb5 Na6 11. Ba5 c6 12. Nc7+ Nxc7 13. Bxc7 e5 14. Qe2 Bb4 15. Rd1 Kd7 16. a3 Nc3 17. dxc3 Bxc3+ 18. Rd2 Bxd2+ 19. Kxd2 Kxc7 20. Ke1 Be6 21. Bg2 Bd5 22. Bxd5 cxd5 23. Rg1 Rhg8 24. Rg5 Qxh3 25. Qxe5+ Kc8 26. Qxd4 Qd7 27. Rxd5 Qe7+ 28. Kd1 Rf8 29. Qc5+ Qxc5 30. Rxc5+ Kd7 31. Rg5 Rf7 32. Rg1 Kd6 33. a4 Raf8 34. Ke2 Rxf2+ 35. Kd3 R8f3+ 36. Ke4 Rf7 37. c4 R2f3 38. c5+ Ke6 39. Rg4 a5 40. b4 Rb3 41. h3 Rxb4+ 42. Kd3 Rxg4 43. hxg4 Rf4 44. g5 Kd5 45. c6 Kxc6 46. Kc2 Rxa4 47. Kb3 Rg4 48. Kc2 Rg2+ 49. Kd3 a4 50. g6 h5 51. Ke4 a3 52. Kf3 Rg4 53. Ke2 a2 54. Kd3 Rg3+ 55. Ke4 a1=Q 56. Kf4 Qg1 57. Ke5 Qe3+ 58. Kf5 Rf3# 0-1
+
+[Event "Teacher evaluator pair 3; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1/2-1/2"]
+
+1. Nh3 e6 2. Rg1 Be7 3. e3 f6 4. d4 a6 5. c4 Nh6 6. Nc3 O-O 7. Rh1 Nf7 8. Bd3 Nc6 9. a3 d6 10. Qf3 f5 11. Qe2 e5 12. d5 Na7 13. Bd2 f4 14. Qf3 Bxh3 15. Qxh3 Ng5 16. Qg4 f3 17. g3 Nc8 18. h4 e4 19. Bc2 h5 20. Qxh5 Nh7 21. Bxe4 Nf6 22. Qxf3 Nxe4 23. Qxe4 Nb6 24. h5 Qd7 25. h6 Bd8 26. hxg7 Qxg7 27. Rd1 Ra7 28. Rh5 Rf7 29. Bc1 Rf8 30. Bd2 Rf7 31. Bc1 Rf8 1/2-1/2
+
+[Event "Teacher evaluator pair 3; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. Nh3 e6 2. Rg1 Be7 3. e3 f6 4. d4 a6 5. c4 Nh6 6. Nc3 O-O 7. d5 Nf7 8. Qb3 c6 9. Rh1 Bc5 10. Na4 Ba7 11. c5 cxd5 12. Nb6 Bxb6 13. cxb6 Nc6 14. Nf4 a5 15. a4 Nb4 16. e4 Qxb6 17. Ra3 Qc6 18. Kd1 dxe4 19. Bb5 Qd6+ 20. Bd2 f5 21. Ke1 g5 22. Nh5 Nd3+ 23. Kf1 Nxf2 24. Qc3 e5 25. Kxf2 f4 26. Ke1 Qg6 27. g4 e3 28. Bc1 d5 29. Be2 Bd7 30. Qb3 Rac8 31. Kd1 Qc6 32. Ra1 d4 33. Rf1 Rc7 34. Ke1 Be6 35. Nf6+ Kh8 36. Qa3 Qd6 37. Qxd6 Nxd6 38. Nh5 Rfc8 39. Bd2 exd2+ 40. Kxd2 Rc2+ 41. Kd1 d3 42. Bf3 e4 43. h3 Bb3 44. Ke1 d2+ 45. Ke2 Bc4+ 46. Kd1 Bxf1 47. Nxf4 exf3 48. Ra3 f2 49. Rf3 Ne4 50. Ng6+ hxg6 51. Rf8+ Kg7 52. Rf7+ Kxf7 53. b3 Rc1# 0-1
+
+[Event "Teacher evaluator pair 4; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1/2-1/2"]
+
+1. e3 Nc6 2. c4 Nf6 3. Qb3 b6 4. Nf3 e5 5. d4 Na5 6. Qc2 exd4 7. exd4 Qe7+ 8. Be2 Bb7 9. d5 c6 10. Bd2 cxd5 11. Bxa5 bxa5 12. Qb3 Ba6 13. Nbd2 Ne4 14. Rd1 a4 15. Qe3 Nxd2 16. Rxd2 dxc4 17. Ne5 d5 18. Rxd5 Qb4+ 19. Kd1 Qb6 20. Nxc4+ Qxe3 21. Nxe3 Bxe2+ 22. Kxe2 Rb8 23. Nc4 Rb4 24. Re1 Be7 25. Kd3 a3 26. Rde5 O-O 27. bxa3 Rxc4 28. Kxc4 Bxa3 29. h3 Bd6 30. Re8 h6 31. a4 a5 32. Kd4 Rxe8 33. Rxe8+ Kh7 34. Rc8 Bb4 35. Rc7 f6 36. Rc1 Bd6 37. Rc8 Bb4 38. Re8 Bd2 39. Kd3 Bb4 40. Kd4 Bd2 41. Kd3 Bb4 1/2-1/2
+
+[Event "Teacher evaluator pair 4; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. e3 Nc6 2. c4 Nf6 3. Qb3 b6 4. Nf3 e5 5. d4 Na5 6. Qc2 exd4 7. exd4 Qe7+ 8. Be2 d5 9. cxd5 Nxd5 10. Bg5 f6 11. Bd2 Bg4 12. Bxa5 O-O-O 13. Bd2 c5 14. Nc3 Re8 15. Ne5 Bxe2 16. Qf5+ Qe6 17. Qxe6+ Rxe6 18. Nxd5 Ba6 19. Bf4 fxe5 20. dxe5 Bd6 21. O-O-O Bxe5 22. Kc2 Bxf4 23. Nxf4 Re4 24. Nd5 Re2+ 25. Kb3 Rxf2 26. Rhg1 Re8 27. Nc3 Re3 28. Rd5 h6 29. Rh5 Bf1 30. g4 Ba6 31. Rf5 Rxh2 32. Rf7 Rd2 33. Rxg7 Bb7 34. a4 Bd5+ 35. Ka3 Rxc3+ 36. bxc3 Ra2# 0-1
+
+[Event "Teacher evaluator pair 5; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "0-1"]
+
+1. c4 a5 2. g3 e5 3. b4 d6 4. b5 Be6 5. Bb2 Bxc4 6. b6 d5 7. d3 Ba6 8. Bxe5 cxb6 9. Nd2 a4 10. e3 Nd7 11. Bc3 Rc8 12. Rc1 Nc5 13. Qc2 a3 14. Nh3 b5 15. d4 Na4 16. Nb1 Nxc3 17. Nxc3 Bb4 18. Qb3 Qa5 19. Kd2 Nf6 20. Be2 Ne4+ 21. Kd3 Rxc3+ 22. Rxc3 Nxc3 23. Rc1 O-O 24. Bf3 Be7 25. Rxc3 b4+ 26. Kc2 Bc4 27. Rxc4 dxc4 28. Qxc4 Qf5+ 29. Kd2 Qxf3 30. Qc7 Bd8 31. Qe5 Qg2 32. Qf5 b3 33. Qc5 b2 34. Qb4 Qf1 35. Qxb7 Ba5+ 36. Kc2 Qc4+ 37. Kb1 Qd3# 0-1
+
+[Event "Teacher evaluator pair 5; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1/2-1/2"]
+
+1. c4 a5 2. g3 e5 3. b4 d6 4. b5 Be6 5. Bb2 Bxc4 6. b6 d5 7. d3 Ba6 8. Nc3 c6 9. e4 d4 10. Qh5 Nd7 11. Na4 Bb5 12. Qd1 Bb4+ 13. Ke2 Bxa4 14. Qxa4 Qxb6 15. Kd1 Bc3 16. Rb1 Bxb2 17. Qc2 Qc7 18. Qxb2 b5 19. Rc1 a4 20. Qxb5 Ne7 21. Bh3 Nb6 22. Nf3 f6 23. Rc5 Nd7 24. Bxd7+ Qxd7 25. Qc4 Qg4 26. Ke2 Qd7 27. Kf1 a3 28. Kg1 Qb7 29. Nd2 Qb2 30. Nf3 Rb8 31. h3 Rb5 32. Rxc6 Nxc6 33. Qxc6+ Kd8 34. Qd6+ Kc8 35. Qc6+ Kb8 36. Qd6+ Ka8 37. Qa6+ Kb8 38. Qd6+ Ka7 39. Qd7+ Rb7 40. Qa4+ Kb8 41. Qc6 Rc7 42. Qe6 Qb1+ 43. Kg2 Qxd3 44. Rf1 Rb7 45. Qc6 Rd8 46. Ne1 Qc3 47. Qxc3 dxc3 48. Nc2 Rd2 49. Nxa3 Rxa2 50. Nb1 Rb3 51. Nxc3 Rxc3 52. Kh1 Kc7 53. Kg1 f5 54. exf5 Rf3 55. f6 Rxf6 56. g4 e4 57. Rc1+ Kd8 58. Rd1+ Ke7 59. Rf1 Rf3 60. Re1 Rf4 61. Rf1 Rb2 62. Ra1 Rfxf2 63. Ra7+ Kf8 64. Ra8+ Kf7 65. Ra7+ Kf8 66. Ra8+ Kf7 67. Ra7+ 1/2-1/2
+
+[Event "Teacher evaluator pair 6; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. a3 Na6 2. c3 h5 3. f3 Rh6 4. g4 e5 5. f4 c6 6. Nh3 Qb6 7. g5 Re6 8. f5 Rd6 9. Nf2 Nc5 10. b4 Na6 11. h4 Be7 12. e4 Bd8 13. Qxh5 c5 14. Qh8 Kf8 15. d3 cxb4 16. axb4 Rc6 17. b5 Qxb5 18. f6 gxf6 19. gxf6 Bxf6 20. Bh6+ Ke7 21. Qxg8 d5 22. Qf8+ Kd7 23. d4 Qb2 24. Qxf7+ Kd8 25. Qxd5+ Ke8 26. Qg8+ Kd7 27. Bh3+ Kc7 28. Qf7+ Kb8 29. Bxc8 Kxc8 30. Qf8+ Kc7 31. Qxa8 Qxa1 32. O-O Bxh4 33. Ng4 Be7 34. Qe8 Re6 35. Bf8 exd4 36. Bxe7 Qa2 37. cxd4 Nb4 38. Qd8+ Kc6 39. d5+ Kb5 40. dxe6 Qxe6 41. Rf5+ Qxf5 42. exf5 Nc6 43. Na3+ Ka4 44. Qe8 Kb3 45. Qf7+ Kb2 46. Qg7+ Kb3 47. f6 Nd4 48. f7 Nf5 49. Qe5 Nxe7 50. Qxe7 a5 51. f8=Q b5 52. Qc5 b4 53. Qc2+ Kxa3 54. Qf3+ b3 55. Qfxb3# 1-0
+
+[Event "Teacher evaluator pair 6; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1-0"]
+
+1. a3 Na6 2. c3 h5 3. f3 Rh6 4. g4 e5 5. f4 c6 6. Nh3 Qb6 7. g5 Rh8 8. e4 d5 9. fxe5 Bg4 10. Qc2 Bf3 11. Rg1 Nc5 12. b4 Nxe4 13. d3 Bg4 14. Rh1 Bf3 15. Bg2 Bxg2 16. Qxg2 Nxc3 17. Nxc3 Qd4 18. Kd2 Qg4 19. Qg3 d4 20. Ne2 Qd7 21. Ke1 O-O-O 22. Bb2 Qd5 23. Nf2 c5 24. Rc1 h4 25. Qf4 Re8 26. Bxd4 Kd8 27. bxc5 h3 28. Rc3 g6 29. e6 Qxe6 30. Qb8+ Kd7 31. Qxb7+ Kd8 32. Qb8+ Qc8 33. Qxc8+ Kxc8 34. Bxh8 f6 35. gxf6 Nxf6 36. Bxf6 Be7 37. Bxe7 Rxe7 38. Rg1 Re3 39. Ne4 Kd8 40. Kf2 Rxe2+ 41. Kxe2 a6 42. Rxg6 Kc8 43. Rxa6 Kd8 44. Ra7 Kc8 45. Rb3 Kd8 46. Rb8# 1-0
+
+[Event "Teacher evaluator pair 7; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. Nf3 Na6 2. Ne5 b5 3. b4 c6 4. c3 Nc7 5. a4 Bb7 6. Ra2 Nf6 7. e3 d6 8. Nf3 e5 9. axb5 e4 10. bxc6 Bxc6 11. Nd4 Bb7 12. d3 exd3 13. Bb2 Be4 14. Nd2 Bg6 15. N2b3 d5 16. Bxd3 Bxd3 17. Qxd3 a6 18. O-O Bd6 19. Nf5 O-O 20. h3 Ne4 21. Qd4 Ne6 22. Qd3 Be5 23. Rxa6 Rxa6 24. Qxa6 Bxc3 25. Bxc3 Nxc3 26. Nfd4 Qe7 27. b5 Nxd4 28. Nxd4 Qe4 29. b6 h6 30. Rc1 Nb1 31. Qa2 Na3 32. Qxa3 Qg6 33. Nc6 Re8 34. b7 Kh7 35. g4 h5 36. b8=Q Rxb8 37. Nxb8 hxg4 38. h4 g3 39. Qb3 gxf2+ 40. Kxf2 Qf5+ 41. Kg3 Qe5+ 42. Kf2 Qh2+ 43. Kf3 Qh3+ 44. Kf2 d4 45. Qb1+ Kg8 46. exd4 Qxh4+ 47. Ke2 Qg4+ 48. Kd3 Qf5+ 49. Ke2 Qg4+ 50. Ke3 Qg3+ 51. Ke4 Qg4+ 52. Ke5 Qg5+ 53. Kd6 Qf6+ 54. Kc5 Qe7+ 55. Kb6 Qd8+ 56. Kb7 Qd5+ 57. Nc6 Qd6 58. Rc4 Qd5 59. Qb4 Qf3 60. Ka7 Qg2 61. Ne5 Qd5 62. Rc8+ Kh7 63. Qb2 Qa5+ 64. Kb8 Qa6 65. Qc2+ Kh6 66. Rc6+ Qxc6 67. Nxf7+ Kh5 68. Qxc6 g6 69. d5 g5 70. Qh6+ Kg4 71. d6 Kf5 72. d7 g4 73. d8=Q Ke4 74. Qdd2 g3 75. Qhf4# 1-0
+
+[Event "Teacher evaluator pair 7; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. Nf3 Na6 2. Ne5 b5 3. b4 c6 4. c3 Nc7 5. a4 Bb7 6. Ra2 Nf6 7. d4 d6 8. Nd3 a5 9. e3 axb4 10. a5 bxc3 11. Nxc3 Ne6 12. Qb3 Rxa5 13. Rc2 c5 14. Nxb5 Bd5 15. Qb2 c4 16. e4 cxd3 17. exd5 dxc2 18. dxe6 Qc8 19. exf7+ Kxf7 20. Na3 Ra7 21. Be3 Rc7 22. Bc1 Kg8 23. Nb5 Qg4 24. f3 Qe6+ 25. Be2 Rb7 26. Rf1 Nd5 27. Kf2 Qc8 28. Kg1 h6 29. Qb3 e6 30. Bc4 Nc7 31. Bf4 Qd7 32. g3 d5 33. Nxc7 Rxb3 34. Bxb3 Bd6 35. Nxd5 exd5 36. Bxd5+ Kf8 37. Be3 Bb4 38. Be4 Qc8 39. Bc1 Qc3 40. Rf2 Qe1+ 41. Kg2 Qxc1 42. Rxc2 Qe3 43. Rc8+ Ke7 44. Rxh8 Qxd4 45. Ra8 Qe3 46. Kh3 Qf2 47. Rb8 Qf1+ 48. Kh4 Bc5 49. Rb7+ Kf6 50. Bc6 g5+ 51. Kg4 h5+ 52. Kxh5 Qh3# 0-1
+
+[Event "Teacher evaluator pair 8; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1/2-1/2"]
+
+1. Na3 Nc6 2. h4 b6 3. Rh3 Ne5 4. d4 Ng4 5. e4 h5 6. Bd3 c6 7. Rh1 e5 8. f3 N4h6 9. dxe5 d6 10. Bg5 Qc7 11. Nb5 cxb5 12. Bxb5+ Bd7 13. Qd5 Rc8 14. e6 Bxb5 15. Qxb5+ Qc6 16. Qb3 Rc7 17. O-O-O fxe6 18. Qxe6+ Ne7 19. Qb3 Nf7 20. Bf4 Ng6 21. Ne2 Qb7 22. Qb5+ Rd7 23. Bg3 Be7 24. Nf4 Nxf4 25. Bxf4 O-O 26. c3 Bf6 27. Kc2 Bd8 28. Qxh5 Qa6 29. a3 Qa4+ 30. Kb1 Qa6 31. Qd5 Rb7 32. Bxd6 Re8 33. Bf4 Rf8 34. e5 Bc7 35. Rd4 Rd8 36. Qb3 Rxd4 37. cxd4 b5 38. h5 Qb6 39. Be3 Bb8 40. e6 Nd6 41. h6 Nc4 42. Rh5 Qxe6 43. h7+ Kh8 44. Rxb5 Rb6 45. a4 Qxe3 46. Qxc4 Qe1+ 47. Ka2 Qe8 48. Qd3 Rxb5 49. axb5 Qf7+ 50. d5 Qe7 51. Qc2 Qc7 52. Qe4 Qa5+ 53. Kb3 Qxb5+ 54. Ka3 Bd6+ 55. Ka2 Qa6+ 56. Kb3 Qb6+ 57. Ka2 Bb4 58. Kb1 a5 59. Ka2 Qh6 60. Kb3 Qh1 61. d6 Qd1+ 62. Ka2 Qxd6 63. Qb1 Qh2 64. Qc2 Qxh7 65. Qc6 Qd3 66. Qe8+ Kh7 67. Qh5+ Kg8 68. Qe8+ Bf8 69. Qe6+ Kh7 70. Qh3+ Kg8 71. Qe6+ Kh8 72. Qh3+ Qh7 73. Qc8 Qg8+ 74. b3 Be7 75. Qh3+ Qh7 76. Qc8+ Qg8 77. Qh3+ Qh7 78. Qc8+ 1/2-1/2
+
+[Event "Teacher evaluator pair 8; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. Na3 Nc6 2. h4 b6 3. Rh3 Ne5 4. d4 Ng4 5. e4 h5 6. Bd3 c6 7. Rh1 d5 8. e5 g6 9. Nh3 Bg7 10. Qe2 e6 11. Bf4 Bb7 12. O-O-O Qe7 13. Nb1 O-O-O 14. Nc3 c5 15. Bg5 Bh6 16. dxc5 d4 17. Ne4 Bxg5+ 18. hxg5 Kb8 19. cxb6 axb6 20. Bb5 Nxe5 21. Nd2 Ng4 22. Rdg1 Rd5 23. Qc4 Qc5 24. a4 Ne7 25. Nb3 Qd6 26. a5 Nxf2 27. Nxf2 Qf4+ 28. Kd1 Qxf2 29. axb6 Qg3 30. Qc7+ Qxc7 31. bxc7+ Kxc7 32. Be2 Rxg5 33. Nxd4 Rd8 34. Rh4 Nf5 35. Rf4 e5 36. Rf2 Rxd4+ 37. Kc1 Rh4 38. b3 e4 39. Rff1 e3 40. Bf3 Ng3 41. Bxb7 Nxf1 42. Rxf1 Kxb7 43. Rxf7+ Kc6 44. Re7 Rxg2 45. Rxe3 Kd6 46. Kb1 Rd2 47. Re8 Rd1+ 48. Kb2 Kc7 49. Ra8 g5 50. Ra1 Rxa1 51. Kxa1 g4 52. Kb1 g3 53. Kc1 g2 54. Kb1 Rb4 55. Ka2 Kd8 56. Ka3 Rb8 57. Ka2 Ke8 58. Ka3 g1=Q 59. Kb2 Qg5 60. Kc3 Rc8+ 61. Kb2 Qd2 62. Ka3 Qc3 63. Ka4 Rb8 64. Ka3 Ra8# 0-1
+
+[Event "Teacher evaluator pair 9; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1/2-1/2"]
+
+1. Na3 g6 2. Nh3 d6 3. Nc4 b6 4. d4 Nf6 5. e4 Bxh3 6. gxh3 Nxe4 7. d5 Nc5 8. Qd4 Rg8 9. Qh4 e6 10. Qxd8+ Kxd8 11. dxe6 Nxe6 12. Rg1 Nd4 13. Bg5+ Be7 14. Bxe7+ Kxe7 15. O-O-O Nbc6 16. Rg4 Raf8 17. Rdxd4 Nxd4 18. Rxd4 c5 19. Rd2 Rd8 20. Ne3 Kf6 21. Bc4 h6 22. Kd1 Rde8 23. Rxd6+ Ke5 24. Rd2 Rd8 25. Ng4+ Kf4 26. Bd5 Rg7 27. Bc4 Rxd2+ 28. Kxd2 f5 29. Ne3 Kf3 30. Ke1 g5 31. Nxf5 Rd7 32. Ne3 a5 33. Be6 Rd6 34. Bc4 Rd4 35. Be2+ Ke4 36. Nc4 b5 37. Nxa5 Ra4 38. Nb3 Kd5 39. Nc1 Re4 40. b3 c4 41. bxc4+ bxc4 42. a4 Kd4 43. Na2 Rh4 44. Bg4 h5 45. Bd7 Re4+ 46. Kf1 g4 47. Kg2 Re1 48. hxg4 hxg4 49. c3+ Kd3 50. Bxg4 Ra1 51. Bf5+ Kd2 52. Nb4 Kxc3 53. Nd5+ Kd4 54. Ne3 Rxa4 55. Bg4 c3 56. Bd1 Ra2 57. Bc2 Ra6 58. Bd1 Ra2 59. Bb3 Rb2 60. Bc2 Ra2 61. Kf3 Ke5 62. Ke2 Ra8 63. h3 Rh8 64. Bf5 Re8 65. Kd3 Ra8 66. Bg4 Ra2 67. Bd1 Kd6 68. Bc2 Ra8 69. Kxc3 Rf8 70. Be4 Rxf2 71. Bg2 Ra2 72. Kd3 Ra3+ 73. Kd4 Ra4+ 74. Kd3 Ra3+ 75. Kd4 Ra4+ 76. Nc4+ Kc7 77. Bf3 Ra6 78. Kd3 Rh6 79. Bg2 Rh5 80. Ke2 Rc5 81. Ne3 Kd6 82. Bf3 Rc7 83. Bg2 Rc3 84. Bf3 Rb3 85. Be4 Rb5 86. Bf3 Ke5 87. Kf2 Kd4 88. Nc2+ Kc5 89. Ne3 Rb2+ 90. Kg3 Rd2 91. Be4 Re2 92. Kf3 Rh2 93. Bf5 Kd4 94. Be6 Rd2 95. Bc4 Rh2 96. Be6 Rd2 97. Bc4 Rh2 1/2-1/2
+
+[Event "Teacher evaluator pair 9; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "0-1"]
+
+1. Na3 g6 2. Nh3 d6 3. Nc4 b6 4. d4 Nf6 5. e4 Bxh3 6. gxh3 Nxe4 7. d5 Bg7 8. Bf4 Nc5 9. Bg2 b5 10. Ne3 Bxb2 11. Rb1 Bc3+ 12. Kf1 a6 13. Kg1 Nbd7 14. Qe2 Bg7 15. Rf1 O-O 16. h4 e5 17. Bg3 Nf6 18. c4 Nh5 19. Bf3 Nf4 20. Qc2 b4 21. Bd1 Nh3+ 22. Kg2 Nf4+ 23. Kg1 Ra7 24. h3 h5 25. a3 b3 26. Qc3 Rb7 27. Qb2 Qe7 28. Ng2 e4 29. Qb1 Nxg2 30. Kxg2 Be5 31. Bxe5 Qxe5 32. Be2 b2 33. Rhg1 Nb3 34. Kh1 Nd4 35. Bd1 Qe7 36. Rg5 Qd7 37. Kg2 c5 38. Re1 Qe8 39. Kh1 Qd7 40. Rxe4 Qxh3+ 41. Kg1 Qxa3 42. Rf4 Qa1 43. Rxg6+ fxg6 44. Qxg6+ Rg7 45. Rxf8+ Kxf8 46. Qg5 Rxg5+ 47. hxg5 Qxd1+ 48. Kh2 Qg4 49. g6 Nf3+ 50. Kh1 b1=Q# 0-1
+
+[Event "Teacher evaluator pair 10; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1/2-1/2"]
+
+1. h3 b6 2. b3 f6 3. c4 e5 4. Rh2 Ne7 5. e4 Bb7 6. Nc3 d6 7. Rh1 Nbc6 8. Nge2 f5 9. d3 f4 10. d4 f3 11. gxf3 Nxd4 12. Nxd4 exd4 13. Qxd4 Bc6 14. Nd5 Rb8 15. Bg5 Nf5 16. Bxd8 Nxd4 17. O-O-O Nxf3 18. Bxc7 Rb7 19. Be2 Ne5 20. f4 Nf7 21. c5 dxc5 22. Be5 Nxe5 23. fxe5 Bxd5 24. exd5 Kd8 25. d6 a5 26. e6 h6 27. e7+ Bxe7 28. dxe7+ Kxe7 29. Rhg1 Kf6 30. Kc2 Rg8 31. Ba6 Rbb8 32. Bc4 Ke5 33. Bxg8 Rxg8 34. a4 g6 35. Rd7 g5 36. Rb7 Rg6 37. Rb8 Rc6 38. Re8+ Kf5 39. Rf8+ Ke6 40. Ra8 c4 41. bxc4 Rxc4+ 42. Kb3 Rb4+ 43. Ka3 Rh4 44. Rb8 Rxh3+ 45. Ka2 Kd6 46. Rxb6+ Ke7 47. Ra6 Rh2+ 48. Ka1 Rh3 49. Rxa5 Kd7 50. Ra7+ Kc6 51. Rh7 Kd6 52. Ka2 Rh5 53. Rd1+ Ke5 54. Re1+ Kd6 55. Rd1+ Ke5 56. Rg1 Kd6 1/2-1/2
+
+[Event "Teacher evaluator pair 10; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1/2-1/2"]
+
+1. h3 b6 2. b3 f6 3. c4 e5 4. Rh2 Ne7 5. e4 Bb7 6. Nc3 d6 7. Rh1 Nbc6 8. Nge2 Nd4 9. d3 c5 10. Nxd4 cxd4 11. Nd5 Nxd5 12. cxd5 Rc8 13. Qe2 Be7 14. Qh5+ g6 15. Qe2 Qc7 16. Bb2 Qc5 17. Rc1 Qa5+ 18. Qd2 Qxd2+ 19. Kxd2 Rxc1 20. Bxc1 f5 21. Rg1 fxe4 22. dxe4 O-O 23. f3 Bg5+ 24. Kc2 Bxc1 25. Kxc1 Bc8 26. Kc2 Bd7 27. a4 h6 28. Bb5 Bxb5 29. axb5 g5 30. Kd3 Rf7 31. Ke2 Rg7 32. Rf1 Rb7 33. Rg1 Rg7 34. Kd1 Rb7 35. Kc1 Rg7 36. Kd1 Rb7 37. Kc1 Kg7 38. Kc2 Rc7+ 39. Kb2 d3 40. Rc1 Rf7 41. Rc8 g4 42. hxg4 Rf8 43. Rxf8 d2 44. Kc2 Kxf8 45. Kxd2 Ke7 46. Kd3 Kd8 47. Ke2 Ke8 48. Kd3 Kf7 49. Kc2 Kf6 50. Kd2 Ke7 51. Ke3 Kd8 52. Ke2 Ke8 53. Kd1 Ke7 54. Kd2 Kd7 55. Kc2 Kd8 56. Kd3 Ke7 57. Kc2 Kd8 58. Kb2 Kd7 59. Kc3 Ke8 60. Kb4 Kf7 61. Kc3 Ke8 62. Kc4 Ke7 63. Kd3 Kf7 64. Kc2 Kf6 65. Kc3 Kg5 66. Kd3 Kh4 67. Ke2 Kg5 68. Kf2 Kf6 69. Kg3 Kg5 70. Kh2 Kh4 71. f4 exf4 72. e5 Kg5 73. exd6 Kf6 74. Kh1 Kf7 75. Kg1 Ke8 76. Kf2 Kd7 77. Kf3 Kxd6 78. Ke4 Kc5 79. b4+ Kxb5 80. Kxf4 a5 81. bxa5 bxa5 82. Ke5 a4 83. d6 a3 84. d7 a2 85. d8=Q a1=Q+ 86. Qd4 Qe1+ 87. Kd5 Qg3 88. Qb2+ Ka4 89. Qa2+ Kb4 90. Qb2+ Ka4 91. Qe2 Kb4 92. Qc4+ Ka3 93. Qa6+ Kb4 94. Qc4+ Ka3 95. Qa6+ Kb4 1/2-1/2
+
+[Event "Teacher evaluator pair 11; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. e4 g5 2. Bc4 Nh6 3. a3 b6 4. d4 e6 5. Nc3 Nc6 6. h4 gxh4 7. d5 Ne7 8. Qh5 exd5 9. Nxd5 Nxd5 10. Bxh6 Bxh6 11. Qxd5 Qg5 12. Qxa8 Kd8 13. Nf3 Qxg2 14. Ke2 Ke7 15. Qxa7 Qg7 16. Rxh4 Qxb2 17. Rxh6 Qxa1 18. Qxc7 Qc3 19. Qd6+ Kd8 20. Qxb6+ Ke8 21. Qc7 Kf8 22. Qc5+ Kg7 23. Qg5+ Kf8 24. Qd8+ Kg7 25. Qg5+ Kf8 26. Nd2 d5 27. Qd8+ Kg7 28. Qg5+ Kf8 29. Bb3 dxe4 30. Rd6 f6 31. Rxf6+ Ke8 32. Ba4+ Bd7 33. Re6+ Kf7 34. Qe7+ Kg8 35. Qd8+ Be8 36. Qxe8+ Kg7 37. Qd7+ Kg8 38. Re8# 1-0
+
+[Event "Teacher evaluator pair 11; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1-0"]
+
+1. e4 g5 2. Bc4 Nh6 3. a3 b6 4. d4 e6 5. Nc3 Nc6 6. h4 gxh4 7. Be3 a6 8. d5 Ne5 9. Be2 Bg7 10. Nh3 Ng6 11. Qd2 Ng8 12. Bd1 d6 13. Qe2 exd5 14. exd5 Bxc3+ 15. bxc3 N8e7 16. Nf4 h3 17. g3 Bf5 18. Nh5 O-O 19. Qc4 b5 20. Qd4 Ne5 21. O-O c5 22. Qf4 h2+ 23. Kxh2 Qb6 24. Kg1 Kh8 25. Qh6 Nf3+ 26. Bxf3 Rg8 27. Qf6+ Rg7 28. Qxg7# 1-0
+
+[Event "Teacher evaluator pair 12; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. c3 Nf6 2. b4 b5 3. f4 Bb7 4. a4 bxa4 5. Rxa4 Na6 6. e4 c5 7. e5 Ng8 8. d4 cxb4 9. cxb4 e6 10. Rxa6 Bxb4+ 11. Kf2 Bxa6 12. Bxa6 Qb6 13. Bd3 d5 14. Qa4+ Kd8 15. Ne2 Rc8 16. f5 Rc6 17. Bb5 Rxc1 18. Rxc1 Be7 19. Rc6 Bh4+ 20. g3 Bxg3+ 21. hxg3 Qb8 22. fxe6 Nh6 23. Qa5+ Ke7 24. Qb4+ Kd8 25. e7+ Kd7 26. Rb6+ Kc8 27. Rxb8+ Kxb8 28. Ba6+ Kc7 29. Qd6# 1-0
+
+[Event "Teacher evaluator pair 12; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1/2-1/2"]
+
+1. c3 Nf6 2. b4 b5 3. f4 Bb7 4. a4 bxa4 5. Rxa4 Na6 6. e4 c5 7. e5 Ng8 8. Rxa6 Bxa6 9. Bxa6 cxb4 10. Bc4 e6 11. d3 Qb6 12. Qe2 d5 13. exd6 Bxd6 14. Be3 Bc5 15. d4 Be7 16. cxb4 Qxb4+ 17. Nd2 Nf6 18. f5 exf5 19. Nh3 Ng4 20. Bf4 O-O-O 21. O-O Rxd4 22. Bxf7 Bc5 23. Kh1 Bd6 24. Qa6+ Kb8 25. Rb1 Qxb1+ 26. Nf1 Bxf4 27. Nxf4 Nf2+ 28. Kg1 Qb6 29. Qxb6+ axb6 30. Nd5 Rf8 31. Be6 Re4 32. Nxb6 Kc7 33. Bd5 Re2 34. Na8+ Kd7 35. h3 h6 36. Nb6+ Kc7 37. Na8+ Kd7 38. Nb6+ Kc7 39. Na8+ 1/2-1/2
+
+[Event "Teacher evaluator pair 13; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. a3 c5 2. Ra2 Nh6 3. f3 e5 4. Nc3 Nf5 5. g3 d5 6. e4 h5 7. exf5 Bxf5 8. Bh3 Bxh3 9. Nxh3 d4 10. Ne4 Qd5 11. b3 Nc6 12. c4 Qd8 13. f4 exf4 14. Qe2 Be7 15. Nxf4 h4 16. O-O hxg3 17. hxg3 d3 18. Qxd3 Qxd3 19. Nxd3 Nd4 20. Bb2 b6 21. Nf4 O-O 22. Bxd4 cxd4 23. Nd5 Bd8 24. d3 Rc8 25. Nd6 Rc5 26. Raf2 Bf6 27. Nxf6+ gxf6 28. Rxf6 Rg5 29. Nxf7 Kg7 30. Kh2 Rh5+ 31. Kg1 Rh3 32. Kg2 Rhh8 33. R6f5 Rh5 34. Rxh5 Rxf7 35. Rxf7+ Kxf7 36. Rh7+ Ke6 37. Rxa7 Kd6 38. Kf1 Kc6 39. Rh7 Kd6 40. Rh6+ Kd7 41. Rxb6 Ke7 42. c5 Ke8 43. b4 Ke7 44. Rd6 Kf7 45. b5 Kf8 46. Rd7 Kg8 47. c6 Kh8 48. c7 Kg8 49. c8=Q# 1-0
+
+[Event "Teacher evaluator pair 13; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1/2-1/2"]
+
+1. a3 c5 2. Ra2 Nh6 3. f3 e5 4. Nc3 Nf5 5. g3 d5 6. e4 h5 7. exf5 Bxf5 8. Bb5+ Nc6 9. Qe2 d4 10. Qxe5+ Be6 11. Nce2 Qd6 12. Qxd6 Bxd6 13. b3 h4 14. Nf4 hxg3 15. Nge2 Bd7 16. O-O a6 17. Bc4 gxh2+ 18. Kh1 b5 19. Bd5 Rh4 20. d3 g5 21. Ng2 Rh5 22. Re1 Be7 23. Ng3 Rh3 24. Nf5 Ra7 25. Nxe7 Nxe7 26. Bxg5 Be6 27. Bxe6 fxe6 28. Rxe6 Kf7 29. Re5 c4 30. dxc4 bxc4 31. bxc4 Rb7 32. Bf4 Ng6 33. Re1 Nxf4 34. Nxf4 Rxf3 35. Ne6 Re3 36. Nd8+ Kg8 37. Rxe3 Rb1+ 38. Kxh2 dxe3 39. c3 Rb3 40. Rg2+ Kh7 41. Rg4 Rxa3 42. Rh4+ Kg6 43. Nc6 Rxc3 44. Rf4 e2 45. Ne5+ Kg7 46. Rg4+ Kf6 47. Re4 Rc2 48. Nd7+ Kf5 49. Re5+ Kf4 50. Kg1 Rd2 51. Re8 Rxd7 52. Rxe2 Rc7 53. Rh2 Ke4 54. Rh4+ Kd3 55. Kh2 Rc5 56. Rf4 Rh5+ 57. Kg2 a5 58. Kg3 Rc5 59. Kh3 Rxc4 60. Rf5 a4 61. Rf8 Ke4 62. Re8+ Kd5 63. Rd8+ Ke6 64. Re8+ Kd6 65. Rd8+ Ke7 66. Rd3 Ke8 67. Rg3 Kf7 68. Rd3 Ke7 69. Re3+ Kd6 70. Rd3+ Ke5 71. Ra3 Kd6 72. Rd3+ Ke5 73. Re3+ Re4 74. Rg3 Kd5 75. Ra3 Kd6 76. Rg3 Kc5 77. Rd3 Kb4 78. Rd8 a3 79. Rb8+ Ka4 80. Ra8+ Kb3 81. Rd8 a2 82. Rd1 Ra4 83. Ra1 Kb2 84. Rf1 a1=Q 85. Rxa1 Rxa1 86. Kg2 Kc3 87. Kf3 Kd3 88. Kf4 Ra2 89. Ke5 Rf2 90. Kd5 Rc2 91. Ke5 Rf2 92. Kd5 Rc2 93. Ke5 1/2-1/2
+
+[Event "Teacher evaluator pair 14; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "neural"]
+[Black "control"]
+[Result "1-0"]
+
+1. f3 a5 2. c3 g5 3. h3 Ra7 4. d4 h6 5. Qd2 d6 6. e4 e5 7. dxe5 Nc6 8. Qc2 dxe5 9. Be3 a4 10. Bxa7 Nxa7 11. Qxa4+ Nc6 12. Qd1 Qe7 13. Bc4 Bg7 14. b4 Nd8 15. a4 Nf6 16. h4 O-O 17. hxg5 hxg5 18. a5 Ne6 19. Ra3 Nf4 20. Qc2 Bd7 21. Qb2 Be6 22. Bf1 N6h5 23. Kf2 c5 24. g3 Nxg3 25. Kxg3 c4 26. Nd2 Nd3 27. Qa1 Qf6 28. Qd1 Qd8 29. Nh3 Nb2 30. Qc2 Nd3 31. Be2 b5 32. axb6 Qxb6 33. Nxc4 Bxc4 34. Bxd3 Be6 35. Nxg5 Bd7 36. Bc4 Qg6 37. Qd2 Bc6 38. b5 Bf6 39. bxc6 Bxg5 40. Qa2 Bc1+ 41. Kf2 Bxa3 42. Qxa3 Rd8 43. Qe7 Rd2+ 44. Ke3 Re2+ 45. Bxe2 Qxc6 46. Qg5+ Qg6 47. Qd8+ Kg7 48. Qh8# 1-0
+
+[Event "Teacher evaluator pair 14; 30 ms per move"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "control"]
+[Black "neural"]
+[Result "1/2-1/2"]
+
+1. f3 a5 2. c3 g5 3. h3 Ra7 4. d4 h6 5. Qd2 d6 6. e4 e5 7. Bb5+ c6 8. Bc4 b5 9. Be2 a4 10. Bd1 Be6 11. Qe2 exd4 12. cxd4 d5 13. h4 dxe4 14. hxg5 Bb4+ 15. Bd2 Qxd4 16. Bxb4 Qxb4+ 17. Nc3 a3 18. Qc2 axb2 19. Rb1 Ra3 20. Ne2 Rxa2 21. fxe4 Nd7 22. Kf1 Ra1 23. Rxb2 Qc5 24. Nf4 b4 25. Nxe6 Qxc3 26. Kf2 Qxc2+ 27. Rxc2 Ne7 28. gxh6 b3 29. Rd2 Ra2 30. Ng7+ Kd8 31. Ke3 Rxd2 32. Kxd2 Nc5 33. Rh4 Ng6 34. Rh5 Nxe4+ 35. Kd3 b2 36. Bc2 Nf4+ 37. Kxe4 Nxh5 38. Nxh5 Rxh6 39. Ng3 Rd6 40. Nf1 Rd1 41. Ne3 Rc1 42. Kd3 Kc7 43. Nc4 b1=Q 44. Bxb1 Rxb1 45. Ne5 f5 46. Nf3 Rd1+ 47. Ke2 Rd8 48. Nh4 Rf8 49. Kf3 c5 50. Ke3 Rg8 51. Nxf5 Rxg2 52. Kd3 Rg8 53. Ke4 Ra8 54. Ne3 Re8+ 55. Kd3 Rg8 56. Nd5+ Kd6 57. Nf6 Rd8 58. Ng4 Ke7+ 59. Ke2 Rg8 60. Nh6 Rg5 61. Kf3 Rd5 62. Ke4 Ke6 63. Ng4 Rd8 64. Ne3 Rf8 65. Nc4 Rg8 66. Ne3 Rf8 67. Nc4 Rg8 68. Ne3 1/2-1/2

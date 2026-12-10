@@ -1,5 +1,6 @@
 use crate::activity_eval::ActivityHead;
 use crate::threat_eval::ThreatHead;
+use crate::value_head::{ValueHead, INPUTS};
 use chess::{
     get_bishop_moves, get_king_moves, get_knight_moves, get_pawn_attacks, get_rook_moves, BitBoard,
     Board, ChessMove, Color, MoveGen, Piece, Square, ALL_PIECES,
@@ -49,6 +50,7 @@ pub struct Models {
     tactics: Option<[f64; 13]>,
     threat_head: Option<ThreatHead>,
     activity_head: Option<ActivityHead>,
+    value_head: Option<ValueHead>,
 }
 fn source(path: Option<&Path>, embedded: &str) -> Result<String, String> {
     match path {
@@ -137,6 +139,7 @@ impl Models {
             tactics: None,
             threat_head: None,
             activity_head: None,
+            value_head: None,
             attack,
             king_distance,
         })
@@ -150,9 +153,50 @@ impl Models {
         self.activity_head = path.map(ActivityHead::load).transpose()?;
         Ok(self)
     }
+    pub fn with_value_head(mut self, path: Option<&Path>) -> Result<Self, String> {
+        self.value_head = path.map(ValueHead::load).transpose()?;
+        if self.value_head.is_some() && self.extra.is_some() {
+            return Err("value_head requires a version 1 base position model".into());
+        }
+        Ok(self)
+    }
+
     pub fn evaluate(&self, board: &Board) -> i32 {
         let p = phase(board);
-        self.evaluate_base(board, p)
+        let base = self.evaluate_base(board, p);
+        let residual = self.value_head.as_ref().map_or(0, |h| {
+            let mut x = [0.; INPUTS];
+            // Express every signed input relative to the side to move.
+            let us = board.side_to_move();
+            x[0] = base as f32;
+            x[1] = 1.;
+            x[2] = (p as f32 - 12.) / 12.;
+            let a = structure(board, us);
+            let b = structure(board, !us);
+            for i in 0..EXTRA {
+                x[3 + i] = (a[i] - b[i]) as f32;
+            }
+            if h.rich {
+                let (a, b) = relative_attacks(board, us);
+                for i in 0..ATTACK {
+                    x[13 + i] = (a[i] - b[i]) as f32;
+                }
+            }
+            for piece in [
+                Piece::Pawn,
+                Piece::Knight,
+                Piece::Bishop,
+                Piece::Rook,
+                Piece::Queen,
+            ] {
+                let mask = *board.pieces(piece);
+                x[27 + piece.to_index()] = ((mask & *board.color_combined(us)).popcnt() as i32
+                    - (mask & *board.color_combined(!us)).popcnt() as i32)
+                    as f32;
+            }
+            h.score(x)
+        });
+        base + residual
             + self.threat_score(board, p)
             + self
                 .activity_head
@@ -195,14 +239,7 @@ impl Models {
             .round() as i32;
         }
         if let Some(attack) = &self.attack {
-            let a = attacks(board, Color::White);
-            let b = attacks(board, Color::Black);
-            let mut xs = a.features;
-            let mut ys = b.features;
-            hanging(board, Color::Black, a.all, b.all, &mut xs);
-            hanging(board, Color::White, b.all, a.all, &mut ys);
-            xs[7] = (a.all & !b.all & a.ring).count_ones() as i32;
-            ys[7] = (b.all & !a.all & b.ring).count_ones() as i32;
+            let (xs, ys) = relative_attacks(board, Color::White);
             positional += xs
                 .into_iter()
                 .zip(ys)
@@ -372,6 +409,18 @@ struct AttackData {
     all: u64,
     ring: u64,
     features: [i32; ATTACK],
+}
+
+fn relative_attacks(board: &Board, us: Color) -> ([i32; ATTACK], [i32; ATTACK]) {
+    let a = attacks(board, us);
+    let b = attacks(board, !us);
+    let mut xs = a.features;
+    let mut ys = b.features;
+    hanging(board, !us, a.all, b.all, &mut xs);
+    hanging(board, us, b.all, a.all, &mut ys);
+    xs[7] = (a.all & !b.all & a.ring).count_ones() as i32;
+    ys[7] = (b.all & !a.all & b.ring).count_ones() as i32;
+    (xs, ys)
 }
 
 fn attacks(b: &Board, color: Color) -> AttackData {

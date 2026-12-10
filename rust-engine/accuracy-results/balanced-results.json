@@ -1,0 +1,48 @@
+{
+  "architecture": {
+    "phase": "tapered base; colour-symmetric clipped ReLU residual",
+    "positions": 5513,
+    "teacher": "Stockfish 19 offline",
+    "width": 8,
+    "penalty": 0.002,
+    "quiet_leaf_weight": 4.0,
+    "near_equal_weight": 14.0,
+    "epoch": 28
+  },
+  "rich": true,
+  "gain": 1.0,
+  "fresh_hash": "963ebda05a7379e6afb59c2d165b271fa48fedb70429b57dc5eac6ca8e344bb1",
+  "validation": {
+    "positions": 869,
+    "baseline_mae_cp": 309.92,
+    "new_mae_cp": 180.76,
+    "near_equal_count": 123,
+    "near_equal_mae_cp": [
+      137.41,
+      134.02
+    ],
+    "mean_absolute_delta_cp": 173.84
+  },
+  "historical": {
+    "positions": 850,
+    "baseline_mae_cp": 291.13,
+    "new_mae_cp": 178.35,
+    "near_equal_count": 142,
+    "near_equal_mae_cp": [
+      122.05,
+      145.48
+    ],
+    "mean_absolute_delta_cp": 170.25
+  },
+  "fresh": {
+    "positions": 400,
+    "baseline_mae_cp": 268.83,
+    "new_mae_cp": 165.87,
+    "near_equal_count": 67,
+    "near_equal_mae_cp": [
+      99.16,
+      94.1
+    ],
+    "mean_absolute_delta_cp": 167.21
+  }
+}

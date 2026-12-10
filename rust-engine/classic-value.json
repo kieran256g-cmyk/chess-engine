@@ -1,0 +1,6 @@
+{
+  "position_model": "model/teacher-quiet.json",
+  "opening_book": "opening/book-expanded.json",
+  "opening_max_plies": 24,
+  "aggressive": true
+}

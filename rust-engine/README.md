@@ -50,3 +50,5 @@ See [OPENING-BOOK.md](OPENING-BOOK.md) for the optional catalogue-based opening 
 Optional forced-mate search: see [MATE-PROOF.md](MATE-PROOF.md).
 
 Search speed and model experiments: [SPEED-AND-MODELS.md](SPEED-AND-MODELS.md).
+
+Neural value evaluator: [VALUE-MODEL.md](VALUE-MODEL.md).

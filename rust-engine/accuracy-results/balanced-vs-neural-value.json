@@ -1,0 +1,468 @@
+{
+  "summary": {
+    "challenger": "balanced",
+    "incumbent": "neural-value",
+    "wins": 8,
+    "draws": 11,
+    "losses": 9,
+    "unfinished": 2,
+    "completed": 28,
+    "points_pct": 48.2,
+    "ms_per_move": 30,
+    "ply_cap": 185
+  },
+  "starts": [
+    {
+      "id": "accuracy-202612104833-0-7",
+      "fen": "rnbqkb1r/3ppppp/p4n2/1Pp5/4P3/2PP1P2/1P4PP/RNBQKBNR w KQq - 1 7",
+      "line": [
+        "c2c3",
+        "g8f6",
+        "f2f3",
+        "a7a6",
+        "d2d3",
+        "c7c5",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "h8g8",
+        "a4b5",
+        "g8h8"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-0-8",
+      "fen": "rn1q1rk1/pbpp1ppp/5n2/2b1p3/2P5/2NPP3/PP3PPP/R1BQKBNR w KQ - 1 7",
+      "line": [
+        "c2c4",
+        "b7b5",
+        "b1c3",
+        "e7e5",
+        "d2d3",
+        "c8b7",
+        "c3b5",
+        "g8f6",
+        "b5c3",
+        "f8c5",
+        "e2e3",
+        "e8g8"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-1-7",
+      "fen": "rn1qkbnr/1bpp2p1/p3pp2/1p4Np/3PPPP1/8/PPP4P/RNBQKB1R w KQkq - 0 7",
+      "line": [
+        "f2f4",
+        "a7a6",
+        "d2d4",
+        "b7b5",
+        "g1f3",
+        "h7h5",
+        "e2e4",
+        "c8b7",
+        "f3g5",
+        "f7f6",
+        "g2g4",
+        "e7e6"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-1-8",
+      "fen": "r1bqkbnr/ppp2pp1/2n4p/3pp2P/P2P2P1/4P3/1PP2P2/RNBQKBNR w KQkq - 0 7",
+      "line": [
+        "h2h4",
+        "b8c6",
+        "g2g4",
+        "c6a5",
+        "h4h5",
+        "a5c6",
+        "a2a4",
+        "d7d5",
+        "e2e3",
+        "e7e5",
+        "d2d4",
+        "h7h6"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-1-9",
+      "fen": "rnbqkb1r/p2p3p/2p1pn2/1P3pp1/1P6/5P1N/PB1PP1PP/RN1QKB1R w KQkq - 0 7",
+      "line": [
+        "f2f3",
+        "c7c6",
+        "c2c4",
+        "f7f5",
+        "b2b4",
+        "b7b5",
+        "c4b5",
+        "g7g5",
+        "c1b2",
+        "g8f6",
+        "g1h3",
+        "e7e6"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-2-7",
+      "fen": "rnbk1b1r/1ppp3p/4pppn/p7/3PP3/N7/PPP2PPP/R1B1KBNR w KQ - 0 7",
+      "line": [
+        "b1a3",
+        "a7a5",
+        "e2e4",
+        "g7g6",
+        "d1h5",
+        "g8h6",
+        "h5h4",
+        "e7e6",
+        "h4d8",
+        "e8d8",
+        "d2d4",
+        "f7f6"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-2-8",
+      "fen": "rnbq1bnr/p2k2pp/1pp2p2/3pp1P1/4P3/1P1P4/P1P2PBP/RNBQK1NR w KQ - 1 7",
+      "line": [
+        "d2d3",
+        "b7b6",
+        "g2g4",
+        "f7f6",
+        "b2b3",
+        "c7c6",
+        "f1g2",
+        "d7d5",
+        "e2e4",
+        "e7e5",
+        "g4g5",
+        "e8d7"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-2-9",
+      "fen": "r1b1k1nr/ppp1pp1p/n2q3b/3p4/P2P3B/5P2/1PP1P1P1/RN1QKBNR w KQkq - 1 7",
+      "line": [
+        "f2f3",
+        "g7g5",
+        "h2h4",
+        "g5h4",
+        "a2a4",
+        "b8a6",
+        "d2d4",
+        "d7d5",
+        "c1g5",
+        "d8d6",
+        "g5h4",
+        "f8h6"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-3-7",
+      "fen": "rnbqkbnr/p4pp1/1pp5/4N2p/3p4/2N4P/PPPPPPP1/R1BQKB1R w KQkq - 0 7",
+      "line": [
+        "b1c3",
+        "c7c6",
+        "h2h3",
+        "d7d5",
+        "c3b5",
+        "b7b6",
+        "b5c3",
+        "h7h5",
+        "g1f3",
+        "e7e5",
+        "f3e5",
+        "d5d4"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-3-8",
+      "fen": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/1P1P4/2P3P1/P2NPPBP/R1BQK1NR w KQ - 3 7",
+      "line": [
+        "b2b4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "d2d4",
+        "e8e7",
+        "b1d2",
+        "e7e8",
+        "c2c3",
+        "b8c6",
+        "f1g2",
+        "g8f6"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-3-9",
+      "fen": "r1bqkbr1/1pp1pp1p/p1n2n2/3p2p1/3P4/4PN2/PPP1BPPP/RNBQK2R w KQq - 3 7",
+      "line": [
+        "e2e3",
+        "a7a6",
+        "f1e2",
+        "g7g5",
+        "e2b5",
+        "g8f6",
+        "b5e2",
+        "d7d5",
+        "d2d4",
+        "b8c6",
+        "g1f3",
+        "h8g8"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-4-8",
+      "fen": "rnbq1bnr/p4kpp/1p2pp2/2pp4/3P1P2/2P1P2P/PP4P1/RNBQKBNR w KQ - 0 7",
+      "line": [
+        "h2h3",
+        "f7f6",
+        "f2f3",
+        "b7b6",
+        "f3f4",
+        "e8f7",
+        "c2c3",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "e2e3",
+        "c7c5"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-4-9",
+      "fen": "r1bqk2r/1pppppbp/5np1/p7/1nP5/3P2PN/PP1NPPBP/R1BQK2R w KQkq - 0 7",
+      "line": [
+        "d2d3",
+        "b8a6",
+        "g2g3",
+        "a6b4",
+        "g1h3",
+        "g7g6",
+        "f1g2",
+        "g8f6",
+        "c2c4",
+        "f8g7",
+        "b1d2",
+        "a7a5"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-5-7",
+      "fen": "rnb1kbnr/2p2pp1/p4q2/1p1pp2p/3P4/3QPP2/PPP2KPP/RNB2BNR w kq - 0 7",
+      "line": [
+        "e2e3",
+        "b7b5",
+        "f2f3",
+        "e7e5",
+        "e1e2",
+        "h7h5",
+        "e2f2",
+        "a7a6",
+        "d2d4",
+        "d8f6",
+        "d1d3",
+        "d7d5"
+      ]
+    },
+    {
+      "id": "accuracy-202612104833-5-9",
+      "fen": "rnb1kbnr/pp2pppp/8/2qp4/P1p1P3/2B2P2/2PP2PP/RN1QKBNR w KQkq - 0 7",
+      "line": [
+        "a2a4",
+        "c7c5",
+        "f2f3",
+        "d8a5",
+        "b2b4",
+        "c5c4",
+        "c1b2",
+        "a5b4",
+        "b2c3",
+        "b4c5",
+        "e2e4",
+        "d7d5"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "pair": 1,
+      "start_fen": "rnbqkb1r/3ppppp/p4n2/1Pp5/4P3/2PP1P2/1P4PP/RNBQKBNR w KQq - 1 7",
+      "challenger": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 1,
+      "start_fen": "rnbqkb1r/3ppppp/p4n2/1Pp5/4P3/2PP1P2/1P4PP/RNBQKBNR w KQq - 1 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 2,
+      "start_fen": "rn1q1rk1/pbpp1ppp/5n2/2b1p3/2P5/2NPP3/PP3PPP/R1BQKBNR w KQ - 1 7",
+      "challenger": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 2,
+      "start_fen": "rn1q1rk1/pbpp1ppp/5n2/2b1p3/2P5/2NPP3/PP3PPP/R1BQKBNR w KQ - 1 7",
+      "challenger": "black",
+      "result": "loss"
+    },
+    {
+      "pair": 3,
+      "start_fen": "rn1qkbnr/1bpp2p1/p3pp2/1p4Np/3PPPP1/8/PPP4P/RNBQKB1R w KQkq - 0 7",
+      "challenger": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 3,
+      "start_fen": "rn1qkbnr/1bpp2p1/p3pp2/1p4Np/3PPPP1/8/PPP4P/RNBQKB1R w KQkq - 0 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 4,
+      "start_fen": "r1bqkbnr/ppp2pp1/2n4p/3pp2P/P2P2P1/4P3/1PP2P2/RNBQKBNR w KQkq - 0 7",
+      "challenger": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 4,
+      "start_fen": "r1bqkbnr/ppp2pp1/2n4p/3pp2P/P2P2P1/4P3/1PP2P2/RNBQKBNR w KQkq - 0 7",
+      "challenger": "black",
+      "result": "win"
+    },
+    {
+      "pair": 5,
+      "start_fen": "rnbqkb1r/p2p3p/2p1pn2/1P3pp1/1P6/5P1N/PB1PP1PP/RN1QKB1R w KQkq - 0 7",
+      "challenger": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 5,
+      "start_fen": "rnbqkb1r/p2p3p/2p1pn2/1P3pp1/1P6/5P1N/PB1PP1PP/RN1QKB1R w KQkq - 0 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 6,
+      "start_fen": "rnbk1b1r/1ppp3p/4pppn/p7/3PP3/N7/PPP2PPP/R1B1KBNR w KQ - 0 7",
+      "challenger": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 6,
+      "start_fen": "rnbk1b1r/1ppp3p/4pppn/p7/3PP3/N7/PPP2PPP/R1B1KBNR w KQ - 0 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 7,
+      "start_fen": "rnbq1bnr/p2k2pp/1pp2p2/3pp1P1/4P3/1P1P4/P1P2PBP/RNBQK1NR w KQ - 1 7",
+      "challenger": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 7,
+      "start_fen": "rnbq1bnr/p2k2pp/1pp2p2/3pp1P1/4P3/1P1P4/P1P2PBP/RNBQK1NR w KQ - 1 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 8,
+      "start_fen": "r1b1k1nr/ppp1pp1p/n2q3b/3p4/P2P3B/5P2/1PP1P1P1/RN1QKBNR w KQkq - 1 7",
+      "challenger": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 8,
+      "start_fen": "r1b1k1nr/ppp1pp1p/n2q3b/3p4/P2P3B/5P2/1PP1P1P1/RN1QKBNR w KQkq - 1 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 9,
+      "start_fen": "rnbqkbnr/p4pp1/1pp5/4N2p/3p4/2N4P/PPPPPPP1/R1BQKB1R w KQkq - 0 7",
+      "challenger": "white",
+      "result": "win"
+    },
+    {
+      "pair": 9,
+      "start_fen": "rnbqkbnr/p4pp1/1pp5/4N2p/3p4/2N4P/PPPPPPP1/R1BQKB1R w KQkq - 0 7",
+      "challenger": "black",
+      "result": "loss"
+    },
+    {
+      "pair": 10,
+      "start_fen": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/1P1P4/2P3P1/P2NPPBP/R1BQK1NR w KQ - 3 7",
+      "challenger": "white",
+      "result": "unfinished"
+    },
+    {
+      "pair": 10,
+      "start_fen": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/1P1P4/2P3P1/P2NPPBP/R1BQK1NR w KQ - 3 7",
+      "challenger": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 11,
+      "start_fen": "r1bqkbr1/1pp1pp1p/p1n2n2/3p2p1/3P4/4PN2/PPP1BPPP/RNBQK2R w KQq - 3 7",
+      "challenger": "white",
+      "result": "win"
+    },
+    {
+      "pair": 11,
+      "start_fen": "r1bqkbr1/1pp1pp1p/p1n2n2/3p2p1/3P4/4PN2/PPP1BPPP/RNBQK2R w KQq - 3 7",
+      "challenger": "black",
+      "result": "win"
+    },
+    {
+      "pair": 12,
+      "start_fen": "rnbq1bnr/p4kpp/1p2pp2/2pp4/3P1P2/2P1P2P/PP4P1/RNBQKBNR w KQ - 0 7",
+      "challenger": "white",
+      "result": "unfinished"
+    },
+    {
+      "pair": 12,
+      "start_fen": "rnbq1bnr/p4kpp/1p2pp2/2pp4/3P1P2/2P1P2P/PP4P1/RNBQKBNR w KQ - 0 7",
+      "challenger": "black",
+      "result": "loss"
+    },
+    {
+      "pair": 13,
+      "start_fen": "r1bqk2r/1pppppbp/5np1/p7/1nP5/3P2PN/PP1NPPBP/R1BQK2R w KQkq - 0 7",
+      "challenger": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 13,
+      "start_fen": "r1bqk2r/1pppppbp/5np1/p7/1nP5/3P2PN/PP1NPPBP/R1BQK2R w KQkq - 0 7",
+      "challenger": "black",
+      "result": "win"
+    },
+    {
+      "pair": 14,
+      "start_fen": "rnb1kbnr/2p2pp1/p4q2/1p1pp2p/3P4/3QPP2/PPP2KPP/RNB2BNR w kq - 0 7",
+      "challenger": "white",
+      "result": "win"
+    },
+    {
+      "pair": 14,
+      "start_fen": "rnb1kbnr/2p2pp1/p4q2/1p1pp2p/3P4/3QPP2/PPP2KPP/RNB2BNR w kq - 0 7",
+      "challenger": "black",
+      "result": "win"
+    },
+    {
+      "pair": 15,
+      "start_fen": "rnb1kbnr/pp2pppp/8/2qp4/P1p1P3/2B2P2/2PP2PP/RN1QKBNR w KQkq - 0 7",
+      "challenger": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 15,
+      "start_fen": "rnb1kbnr/pp2pppp/8/2qp4/P1p1P3/2B2P2/2PP2PP/RN1QKBNR w KQkq - 0 7",
+      "challenger": "black",
+      "result": "win"
+    }
+  ]
+}
