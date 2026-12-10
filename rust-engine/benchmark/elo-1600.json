@@ -1,0 +1,86 @@
+{
+  "stockfish": "Stockfish 17.1",
+  "move_budget_ms": 55,
+  "games": [
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+      "color": "white",
+      "result": "loss",
+      "termination": "CHECKMATE",
+      "mean_ms": 52.46,
+      "plies": 60
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 54.67,
+      "plies": 74
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "d4 d5 c4 e6 Nc3 Nf6",
+      "color": "white",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 52.28,
+      "plies": 69
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "d4 d5 c4 e6 Nc3 Nf6",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 56.13,
+      "plies": 130
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "e4 c5 Nf3 d6 d4 cxd4",
+      "color": "white",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 53.74,
+      "plies": 69
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "e4 c5 Nf3 d6 d4 cxd4",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 53.27,
+      "plies": 60
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "d4 Nf6 c4 g6 Nc3 Bg7",
+      "color": "white",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 53.36,
+      "plies": 89
+    },
+    {
+      "engine": "Rust",
+      "level": 1600,
+      "opening": "d4 Nf6 c4 g6 Nc3 Bg7",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 53.07,
+      "plies": 86
+    }
+  ]
+}

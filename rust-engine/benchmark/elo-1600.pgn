@@ -1,0 +1,79 @@
+[Event "55ms ladder; e4 e5 Nf3 Nc6 Bb5 a6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rust"]
+[Black "Stockfish Elo 1600"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bc4 d6 5. O-O Bg4 6. c3 Qd7 7. d4 Bxf3 8. gxf3 g6 9. Be3 Qh3 10. Nd2 Qd7 11. d5 Nce7 12. Qb3 Rb8 13. Bxa6 Bh6 14. Bxb7 Qh3 15. Rae1 Kd8 16. Nc4 Qxf3 17. Ba7 Qg4+ 18. Kh1 Rxb7 19. Qxb7 Qf3+ 20. Kg1 Bf4 21. Qb3 Qg4+ 22. Kh1 Qf3+ 23. Kg1 f5 24. exf5 Nf6 25. Be3 Nfxd5 26. Bxf4 Nxf4 27. Qb8+ Nc8 28. Qxc8+ Kxc8 29. Nxd6+ cxd6 30. f6 Nh3# 0-1
+
+[Event "55ms ladder; e4 e5 Nf3 Nc6 Bb5 a6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish Elo 1600"]
+[Black "Rust"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Bc5 5. O-O Nge7 6. d4 Nxd4 7. Nxd4 Bxd4 8. Qh5 O-O 9. c3 Bc5 10. Qxe5 d6 11. Qg3 d5 12. Nd2 dxe4 13. Qe5 Qd5 14. Qxe4 Bf5 15. Qf4 Bd3 16. Re1 Bd6 17. Qd4 Qxd4 18. cxd4 Nf5 19. Nf3 Bb4 20. Bd2 Bxd2 21. Re5 Bb4 22. Rd1 f6 23. g4 fxe5 24. gxf5 Be2 25. Nxe5 Bxd1 26. Bxd1 b6 27. Bf3 Rad8 28. Bc6 Rxd4 29. h3 Rxf5 30. f4 Rd1+ 31. Kf2 Rd2+ 32. Kg3 a5 33. a3 Be7 34. Nd7 Rd3+ 35. Kg4 g6 36. Bd5+ Rfxd5 37. a4 h5# 0-1
+
+[Event "55ms ladder; d4 d5 c4 e6 Nc3 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rust"]
+[Black "Stockfish Elo 1600"]
+[Result "1-0"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. c5 b6 5. cxb6 axb6 6. Nh3 Bd7 7. Be3 h6 8. f3 c5 9. Nf2 Nc6 10. dxc5 bxc5 11. Bf4 c4 12. e3 Bc5 13. Be2 Qb6 14. O-O Ne7 15. b3 Nh5 16. Bg3 Bxe3 17. bxc4 Qd4 18. Qc2 Qc5 19. Rae1 Nxg3 20. hxg3 Nf5 21. cxd5 Nxg3 22. dxe6 Ba4 23. Qxa4+ Rxa4 24. Nxa4 Qa5 25. exf7+ Ke7 26. Bc4 Nf5 27. Nb2 Rd8 28. g4 Qe5 29. gxf5 Bxf2+ 30. Kxf2 Rd5 31. Bxd5 Qxe1+ 32. Rxe1+ Kd8 33. Nc4 g5 34. f8=Q+ Kd7 35. Re7# 1-0
+
+[Event "55ms ladder; d4 d5 c4 e6 Nc3 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish Elo 1600"]
+[Black "Rust"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Nc6 5. cxd5 exd5 6. Bg5 Bb4 7. e3 Be6 8. Bd3 O-O 9. Bh4 Ne7 10. O-O Bf5 11. Ne2 Bxd3 12. Qxd3 Ng6 13. Bg3 Qe7 14. Be5 Rae8 15. Qb5 c6 16. Bxf6 gxf6 17. Qd3 c5 18. dxc5 h5 19. Rfc1 Ne5 20. Nxe5 fxe5 21. Qxd5 Rc8 22. Ng3 Rc6 23. Nf5 Qc7 24. Rd1 h4 25. Rac1 Bxc5 26. Rc4 h3 27. Rh4 hxg2 28. h3 Rg6 29. a3 Be7 30. Rg4 Rxg4 31. hxg4 Bf6 32. Nh6+ Kh7 33. Qf3 Qc6 34. Qh3 Qc7 35. Rd6 Bg7 36. Nf5+ Kg8 37. Nh6+ Bxh6 38. Qxh6 f6 39. Rd3 Qc1+ 40. Kxg2 Qc6+ 41. Kg3 Qb5 42. Rd1 Kf7 43. Qh7+ Ke6 44. b4 Rf7 45. Qf5+ Ke7 46. g5 fxg5 47. Qxg5+ Ke6 48. Qg6+ Rf6 49. Qe4 Rf5 50. Qg4 Kf6 51. Rd6+ Ke7 52. Rd1 Kf6 53. Rh1 Qd3 54. Rh6+ Kf7 55. Rh1 Rf4 56. Qd1 Qg6+ 57. Kh3 Qf5+ 58. Kh2 Rh4+ 59. Kg1 Qg6+ 60. Kf1 Rxh1+ 61. Ke2 Qg4+ 62. Kd3 Rxd1+ 63. Kc2 Qe2+ 64. Kc3 Rc1+ 65. Kb3 Qc2# 0-1
+
+[Event "55ms ladder; e4 c5 Nf3 d6 d4 cxd4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rust"]
+[Black "Stockfish Elo 1600"]
+[Result "1-0"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. c3 dxc3 5. Nxc3 Bd7 6. Bc4 Nf6 7. Qb3 e6 8. Qxb7 Bc6 9. Bb5 Qd7 10. Qxa8 Bxa8 11. Bxd7+ Kxd7 12. O-O Bxe4 13. Nxe4 Nxe4 14. Bf4 Be7 15. Rae1 d5 16. Ne5+ Ke8 17. f3 Bc5+ 18. Be3 Bxe3+ 19. Rxe3 Nc5 20. Rc3 Nba6 21. b4 f6 22. Nc6 Kd7 23. b5 h6 24. h3 Kc7 25. Nd4 Kd6 26. bxa6 Rb8 27. a4 g5 28. Nb5+ Ke7 29. Rxc5 Kf7 30. Rc7+ Kg8 31. Rxa7 g4 32. fxg4 Rxb5 33. axb5 Kf8 34. Rc1 h5 35. Rc8# 1-0
+
+[Event "55ms ladder; e4 c5 Nf3 d6 d4 cxd4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish Elo 1600"]
+[Black "Rust"]
+[Result "0-1"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Bb5+ Bd7 5. Bxd7+ Nxd7 6. O-O e5 7. h3 Nc5 8. Re1 Nf6 9. a3 Be7 10. Bg5 O-O 11. c3 dxc3 12. b4 Ncxe4 13. Qb3 Nxg5 14. Nxg5 h6 15. Nf3 e4 16. Nd4 Qb6 17. Rd1 Rae8 18. Nxc3 Bd8 19. Nf5 d5 20. Nxd5 Nxd5 21. Qg3 Bf6 22. Rab1 Nc3 23. Rd4 Ne2+ 24. Kh2 Nxg3 25. Nxh6+ gxh6 26. Rd6 Qxd6 27. fxg3 Qd3 28. Rc1 Be5 29. Rc2 Bxg3+ 30. Kg1 Qd1# 0-1
+
+[Event "55ms ladder; d4 Nf6 c4 g6 Nc3 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rust"]
+[Black "Stockfish Elo 1600"]
+[Result "1-0"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nge2 O-O 6. h4 h5 7. Qb3 Nc6 8. d5 Nb8 9. Qa3 a5 10. Be3 Nbd7 11. g3 Ne5 12. Nf4 Nfg4 13. Bc1 e6 14. Be2 Re8 15. c5 b5 16. cxb6 c6 17. O-O Qxb6 18. dxe6 Ra7 19. e7 Raxe7 20. Bd1 Qb4 21. Qb3 d5 22. exd5 Bf5 23. dxc6 Nxc6 24. Ncd5 Qe4 25. Bf3 Qe5 26. Nd3 Bxd3 27. Qxd3 Re6 28. Bf4 Qd4 29. Qa3 Rd8 30. Nc7 Rf6 31. Rae1 Rxf4 32. gxf4 Qxf4 33. Bxg4 hxg4 34. Re8+ Kh7 35. Rxd8 Bd4 36. Nd5 Qe4 37. Rd6 Nb4 38. Nf6+ Bxf6 39. Rxf6 Qe5 40. Rxf7+ Kg8 41. Ra7 Qf4 42. Qb3+ Kf8 43. Qe6 Qf6 44. Qc8+ Qd8 45. Qxd8# 1-0
+
+[Event "55ms ladder; d4 Nf6 c4 g6 Nc3 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish Elo 1600"]
+[Black "Rust"]
+[Result "0-1"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. h4 d5 5. e3 O-O 6. Nf3 h5 7. Ng5 Nc6 8. cxd5 Nxd5 9. Qb3 Nxc3 10. bxc3 Na5 11. Qc2 Nc6 12. Bc4 Bf5 13. Qb3 e6 14. Qxb7 Na5 15. Qb5 Nxc4 16. Qxc4 Qd5 17. Qxd5 exd5 18. O-O f6 19. Nh3 Bd3 20. Re1 Bf5 21. Ba3 Rf7 22. Nf4 Rd8 23. Bc5 a5 24. f3 Bh6 25. Rac1 Rfd7 26. Kh2 a4 27. Kg3 a3 28. Rcd1 Bf8 29. e4 Bxc5 30. exf5 Bd6 31. fxg6 Rg7 32. Re6 Rxg6+ 33. Kh2 Bxf4+ 34. Kg1 Rb8 35. Ra6 Rb2 36. g4 hxg4 37. Ra8+ Kh7 38. Re8 gxf3+ 39. Kf1 Bh2 40. Re7+ Kh6 41. Rh7+ Kxh7 42. Rd2 Rxd2 43. c4 Rg1# 0-1

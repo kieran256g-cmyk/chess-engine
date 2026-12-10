@@ -1,0 +1,126 @@
+{
+  "stockfish": "Stockfish 17.1",
+  "move_budget_ms": 55,
+  "games": [
+    {
+      "engine": "Python",
+      "level": 1,
+      "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+      "color": "white",
+      "result": "draw",
+      "termination": "THREEFOLD_REPETITION",
+      "mean_ms": 55.04,
+      "plies": 66
+    },
+    {
+      "engine": "Python",
+      "level": 1,
+      "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+      "color": "black",
+      "result": "unfinished",
+      "termination": "PLY_CAP",
+      "mean_ms": 55.04,
+      "plies": 146
+    },
+    {
+      "engine": "Python",
+      "level": 1,
+      "opening": "d4 d5 c4 e6 Nc3 Nf6",
+      "color": "white",
+      "result": "loss",
+      "termination": "CHECKMATE",
+      "mean_ms": 55.03,
+      "plies": 32
+    },
+    {
+      "engine": "Python",
+      "level": 1,
+      "opening": "d4 d5 c4 e6 Nc3 Nf6",
+      "color": "black",
+      "result": "loss",
+      "termination": "CHECKMATE",
+      "mean_ms": 55.1,
+      "plies": 101
+    },
+    {
+      "engine": "Python",
+      "level": 1,
+      "opening": "e4 c5 Nf3 d6 d4 cxd4",
+      "color": "white",
+      "result": "loss",
+      "termination": "CHECKMATE",
+      "mean_ms": 55.1,
+      "plies": 54
+    },
+    {
+      "engine": "Python",
+      "level": 1,
+      "opening": "e4 c5 Nf3 d6 d4 cxd4",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 55.03,
+      "plies": 60
+    },
+    {
+      "engine": "Rust",
+      "level": 1,
+      "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+      "color": "white",
+      "result": "draw",
+      "termination": "THREEFOLD_REPETITION",
+      "mean_ms": 56.87,
+      "plies": 135
+    },
+    {
+      "engine": "Rust",
+      "level": 1,
+      "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 54.05,
+      "plies": 44
+    },
+    {
+      "engine": "Rust",
+      "level": 1,
+      "opening": "d4 d5 c4 e6 Nc3 Nf6",
+      "color": "white",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 53.31,
+      "plies": 47
+    },
+    {
+      "engine": "Rust",
+      "level": 1,
+      "opening": "d4 d5 c4 e6 Nc3 Nf6",
+      "color": "black",
+      "result": "unfinished",
+      "termination": "PLY_CAP",
+      "mean_ms": 56.4,
+      "plies": 146
+    },
+    {
+      "engine": "Rust",
+      "level": 1,
+      "opening": "e4 c5 Nf3 d6 d4 cxd4",
+      "color": "white",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 54.19,
+      "plies": 65
+    },
+    {
+      "engine": "Rust",
+      "level": 1,
+      "opening": "e4 c5 Nf3 d6 d4 cxd4",
+      "color": "black",
+      "result": "win",
+      "termination": "CHECKMATE",
+      "mean_ms": 51.1,
+      "plies": 64
+    }
+  ]
+}

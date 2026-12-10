@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "teacher": "Stockfish depth 7",
+  "training_positions": 778,
+  "validation_positions": 194,
+  "validation_top1": 0.1804,
+  "weights": [
+    1.985098,
+    0.708885,
+    0.502511,
+    -0.014549,
+    1.271975,
+    0.451957,
+    0.143652,
+    0.174017,
+    -0.076912
+  ]
+}
