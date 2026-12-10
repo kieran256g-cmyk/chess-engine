@@ -1,3 +1,5 @@
+use crate::activity_eval::ActivityHead;
+use crate::threat_eval::ThreatHead;
 use chess::{
     get_bishop_moves, get_king_moves, get_knight_moves, get_pawn_attacks, get_rook_moves, BitBoard,
     Board, ChessMove, Color, MoveGen, Piece, Square, ALL_PIECES,
@@ -44,6 +46,8 @@ pub struct Models {
     attack: Option<[[f64; ATTACK]; 25]>,
     rank: Option<[f64; 9]>,
     tactics: Option<[f64; 13]>,
+    threat_head: Option<ThreatHead>,
+    activity_head: Option<ActivityHead>,
 }
 fn source(path: Option<&Path>, embedded: &str) -> Result<String, String> {
     match path {
@@ -116,12 +120,39 @@ impl Models {
             rank,
             extra,
             tactics: None,
+            threat_head: None,
+            activity_head: None,
             attack,
         })
     }
 
+    pub fn with_threat_eval(mut self, path: Option<&Path>) -> Result<Self, String> {
+        self.threat_head = path.map(ThreatHead::load).transpose()?;
+        Ok(self)
+    }
+    pub fn with_activity_eval(mut self, path: Option<&Path>) -> Result<Self, String> {
+        self.activity_head = path.map(ActivityHead::load).transpose()?;
+        Ok(self)
+    }
     pub fn evaluate(&self, board: &Board) -> i32 {
         let p = phase(board);
+        self.evaluate_base(board, p)
+            + self.threat_score(board, p)
+            + self
+                .activity_head
+                .as_ref()
+                .map_or(0, |a| a.adjustment(board, p))
+    }
+    fn threat_score(&self, board: &Board, p: usize) -> i32 {
+        self.threat_head
+            .as_ref()
+            .map_or(0, |h| h.adjustment(board, p))
+    }
+    pub fn tactical_change(&self, before: &Board, after: &Board) -> i32 {
+        // The side to move changes, so add the two opposite-perspective values.
+        self.threat_score(before, phase(before)) + self.threat_score(after, phase(after))
+    }
+    fn evaluate_base(&self, board: &Board, p: usize) -> i32 {
         let basic = piece_score(board, &self.table[p]);
         let Some(weights) = &self.extra else {
             return basic;
@@ -182,21 +213,28 @@ impl Models {
         Ok(self)
     }
 
-    pub fn tactical_roots(&self, b: &Board) -> Option<Vec<(ChessMove, bool)>> {
+    pub fn tactical_roots(&self, b: &Board, quiet_extra: u8) -> Option<Vec<(ChessMove, u8)>> {
         let w = self.tactics?;
         let old = self.ordering_eval(b);
         let mut items = Vec::new();
         for m in MoveGen::new_legal(b) {
             let after = b.make_move_new(m);
             let base = self.move_features(b, m, old, &after);
-            let (features, dangerous) = reply_features(&after);
+            let (features, dangerous, quiet) = reply_features(&after, quiet_extra > 0);
+            let verify = if quiet {
+                quiet_extra
+            } else if dangerous {
+                1
+            } else {
+                0
+            };
             let score = base
                 .into_iter()
                 .chain(features)
                 .zip(w)
                 .map(|(x, y)| x * y)
                 .sum::<f64>();
-            items.push((m, dangerous, score));
+            items.push((m, verify, score));
         }
         items.sort_by(|a, b| b.2.total_cmp(&a.2));
         Some(items.into_iter().map(|(m, d, _)| (m, d)).collect())
@@ -455,11 +493,46 @@ pub fn is_tactical(b: &Board, m: ChessMove) -> bool {
     m.get_promotion().is_some() || victim(b, m).is_some()
 }
 
-fn reply_features(b: &Board) -> ([f64; 4], bool) {
+fn quiet_pin(after: &Board, slider: Square) -> bool {
+    let Some(piece) = after.piece_on(slider) else {
+        return false;
+    };
+    if !matches!(piece, Piece::Bishop | Piece::Rook | Piece::Queen) {
+        return false;
+    }
+    let target_color = after.side_to_move();
+    let targets = (*after.pieces(Piece::King) | *after.pieces(Piece::Queen))
+        & *after.color_combined(target_color);
+    for target in targets {
+        let diagonal = slider
+            .get_file()
+            .to_index()
+            .abs_diff(target.get_file().to_index())
+            == slider
+                .get_rank()
+                .to_index()
+                .abs_diff(target.get_rank().to_index());
+        let straight =
+            slider.get_file() == target.get_file() || slider.get_rank() == target.get_rank();
+        if !((diagonal && piece != Piece::Rook) || (straight && piece != Piece::Bishop)) {
+            continue;
+        }
+        let intervening = chess::between(slider, target) & *after.combined();
+        if intervening.popcnt() == 1
+            && (intervening & *after.color_combined(target_color)).popcnt() == 1
+        {
+            return true;
+        }
+    }
+    false
+}
+
+fn reply_features(b: &Board, scan_quiet: bool) -> ([f64; 4], bool, bool) {
     let mut checks = 0;
     let mut gross = 0;
     let mut net = 0;
     let mut mate = false;
+    let mut quiet = false;
     for reply in MoveGen::new_legal(b) {
         if let Some(c) = victim(b, reply) {
             let taken = VALUES[c.to_index()];
@@ -468,6 +541,9 @@ fn reply_features(b: &Board) -> ([f64; 4], bool) {
             net = net.max(taken - attacker);
         }
         let next = b.make_move_new(reply);
+        if scan_quiet && !quiet && !is_tactical(b, reply) {
+            quiet = quiet_pin(&next, reply.get_dest());
+        }
         if next.checkers().popcnt() != 0 {
             checks += 1;
             if !mate {
@@ -481,7 +557,7 @@ fn reply_features(b: &Board) -> ([f64; 4], bool) {
         f64::from(net) / 900.,
         flag(mate),
     ];
-    (features, checks > 0 || net >= 270 || mate)
+    (features, checks > 0 || net >= 270 || mate, quiet)
 }
 
 #[cfg(test)]
@@ -489,9 +565,16 @@ mod tactic_tests {
     use super::*;
     use std::str::FromStr;
     #[test]
+    fn detects_quiet_queen_pin_behind_knight() {
+        let b = Board::from_str("4k3/8/8/q7/8/2N5/3Q4/4K3 w - - 0 1").unwrap();
+        assert!(quiet_pin(&b, Square::A5));
+        let c = Board::from_str("4k3/8/q7/8/8/2N5/3Q4/4K3 w - - 0 1").unwrap();
+        assert!(!quiet_pin(&c, Square::A6));
+    }
+    #[test]
     fn detects_opponent_mate_in_one() {
         let b = Board::from_str("7k/5Q2/6K1/8/8/8/8/8 w - - 0 1").unwrap();
-        let (features, danger) = reply_features(&b);
+        let (features, danger, _) = reply_features(&b, false);
         assert!(danger);
         assert_eq!(features[3], 1.);
     }

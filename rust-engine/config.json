@@ -1,9 +1,6 @@
 {
-  "depth": 6,
-  "qdepth": 5,
-  "learned_ordering": true,
-  "late_move_reduction": true,
-  "transposition_entries": 131072,
-  "position_model": null,
-  "move_model": null
+  "position_model": "model/teacher-quiet.json",
+  "opening_book": "opening/book-expanded.json",
+  "opening_max_plies": 24,
+  "aggressive": true
 }

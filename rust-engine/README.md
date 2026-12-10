@@ -42,3 +42,9 @@ Stockfish UCI details: https://official-stockfish.github.io/docs/stockfish-wiki/
 ## Optional tactics preset
 
 Run `cargo run --release --locked -- --config tactics.json --play` or give a UCI GUI the argument `--config tactics.json`. Use an absolute config path if the GUI launches from a different folder. See `TACTICS.md` for how it works and the first A/B results.
+
+## Opening book and aggressive preset
+
+See [OPENING-BOOK.md](OPENING-BOOK.md) for the optional catalogue-based opening lookup, aggressive style profile, and from-move-one Stockfish match setup.
+
+Optional forced-mate search: see [MATE-PROOF.md](MATE-PROOF.md).

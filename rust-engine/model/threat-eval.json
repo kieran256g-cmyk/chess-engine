@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "cap": 190,
+  "features": [
+    "king_pins",
+    "king_pinned_value",
+    "queen_pins",
+    "queen_pinned_value",
+    "queen_attacked",
+    "knight_fork_squares",
+    "queen_on_king_ray",
+    "potential_queen_pin",
+    "king_attackers"
+  ],
+  "middle": [
+    -26.554009,
+    -29.908334,
+    0.0,
+    0.0,
+    -100.0,
+    -45.329161,
+    0.0,
+    -6.162365,
+    -86.819795
+  ],
+  "end": [
+    -2.124459,
+    -23.547332,
+    0.0,
+    0.0,
+    -60.377674,
+    -79.849722,
+    0.0,
+    0.0,
+    -5.056239
+  ],
+  "training": {
+    "positions": 4535,
+    "pairs": 531,
+    "development_pairs": 141,
+    "pair_weight": 1.0,
+    "ridge": 30,
+    "labels": "offline Stockfish 19",
+    "danger_coefficients_nonpositive": true
+  }
+}

@@ -12,10 +12,23 @@ pub struct Config {
     pub learned_ordering: bool,
     pub late_move_reduction: bool,
     pub transposition_entries: usize,
+    pub score_cache: bool,
+    pub compact_score_cache: bool,
     pub position_model: Option<PathBuf>,
     pub move_model: Option<PathBuf>,
     pub tactical_model: Option<PathBuf>,
     pub tactical_verify: bool,
+    pub opening_book: Option<PathBuf>,
+    pub opening_max_plies: u32,
+    pub aggressive: bool,
+    pub quiet_threat_verify: u8,
+    pub horizon_checks: bool,
+    pub horizon_checks_probe_only: bool,
+    pub threat_eval: Option<PathBuf>,
+    pub activity_eval: Option<PathBuf>,
+    pub mate_detector: Option<PathBuf>,
+    pub mate_time_ms: u64,
+    pub eval_probe_min_drop: i32,
 }
 impl Default for Config {
     fn default() -> Self {
@@ -25,10 +38,23 @@ impl Default for Config {
             learned_ordering: true,
             late_move_reduction: true,
             transposition_entries: 131_072,
+            score_cache: false,
+            compact_score_cache: false,
             position_model: None,
             move_model: None,
             tactical_model: None,
             tactical_verify: false,
+            opening_book: None,
+            opening_max_plies: 24,
+            aggressive: false,
+            quiet_threat_verify: 0,
+            horizon_checks: false,
+            horizon_checks_probe_only: false,
+            threat_eval: None,
+            activity_eval: None,
+            mate_detector: None,
+            mate_time_ms: 5000,
+            eval_probe_min_drop: 0,
         }
     }
 }
@@ -46,6 +72,31 @@ impl Config {
         c.position_model = c.position_model.map(|v| root.join(v));
         c.move_model = c.move_model.map(|v| root.join(v));
         c.tactical_model = c.tactical_model.map(|v| root.join(v));
+        c.threat_eval = c.threat_eval.map(|v| root.join(v));
+        c.activity_eval = c.activity_eval.map(|v| root.join(v));
+        c.mate_detector = c.mate_detector.map(|v| root.join(v));
+        if c.mate_time_ms > 5000 {
+            return Err("mate_time_ms must be 0 (unlimited) or 1–5000".into());
+        }
+        if !(0..=250).contains(&c.eval_probe_min_drop)
+            || (c.eval_probe_min_drop > 0 && c.threat_eval.is_none())
+        {
+            return Err(
+                "eval_probe_min_drop must be 0–250 and requires threat_eval when enabled".into(),
+            );
+        }
+        c.opening_book = c.opening_book.map(|v| root.join(v));
+        if c.opening_max_plies > 80 {
+            return Err("opening_max_plies must be 0–80".into());
+        }
+        if c.horizon_checks_probe_only && !(c.horizon_checks && c.tactical_verify) {
+            return Err(
+                "horizon_checks_probe_only requires horizon_checks and tactical_verify".into(),
+            );
+        }
+        if c.quiet_threat_verify > 2 || (c.quiet_threat_verify > 0 && !c.tactical_verify) {
+            return Err("quiet_threat_verify must be 0–2 and requires tactical_verify".into());
+        }
         if c.tactical_verify && c.tactical_model.is_none() {
             return Err("tactical_verify requires tactical_model".into());
         }

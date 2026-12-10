@@ -1,6 +1,6 @@
 use crate::{
     config::Config,
-    models::{is_tactical, tactical_score, Models},
+    models::{is_tactical, tactical_score, victim, Models},
 };
 use chess::{Board, ChessMove, MoveGen, Piece};
 use std::{
@@ -16,6 +16,7 @@ type Score = Result<i32, ()>;
 pub struct Game {
     pub board: Board,
     pub halfmove: u16,
+    pub ply: u32,
     pub history: Vec<u64>,
 }
 impl Game {
@@ -23,23 +24,49 @@ impl Game {
         Self {
             board,
             halfmove,
+            ply: 0,
             history: vec![board.get_hash()],
         }
     }
     pub fn play(&mut self, m: ChessMove) {
+        self.ply = self.ply.saturating_add(1);
         self.halfmove = next_clock(&self.board, m, self.halfmove);
         self.board = self.board.make_move_new(m);
         self.history.push(self.board.get_hash());
     }
 }
-fn next_clock(b: &Board, m: ChessMove, clock: u16) -> u16 {
+// An opt-in search priority, not an evaluation bonus. A sacrifice
+// still has to survive normal minimax, including the opponent's reply.
+fn initiative(b: &Board, m: ChessMove) -> i32 {
+    let after = b.make_move_new(m);
+    let piece = b.piece_on(m.get_source()).unwrap();
+    let checking = after.checkers().popcnt() != 0;
+    let mut score = if checking { 24 } else { 0 };
+    if is_tactical(b, m) {
+        score += 8;
+    }
+    let file = m.get_dest().get_file().to_index();
+    if piece == Piece::Pawn && (2..=5).contains(&file) {
+        score += 7;
+    }
+    let offered = piece != Piece::Pawn
+        && piece != Piece::King
+        && MoveGen::new_legal(&after)
+            .any(|reply| reply.get_dest() == m.get_dest() && victim(&after, reply).is_some());
+    if offered && (checking || is_tactical(b, m)) {
+        score += 11;
+    }
+    score
+}
+
+pub(crate) fn next_clock(b: &Board, m: ChessMove, clock: u16) -> u16 {
     if b.piece_on(m.get_source()) == Some(Piece::Pawn) || is_tactical(b, m) {
         0
     } else {
         clock.saturating_add(1)
     }
 }
-fn drawn(b: &Board, clock: u16, history: &[u64]) -> bool {
+pub(crate) fn drawn(b: &Board, clock: u16, history: &[u64]) -> bool {
     if clock >= 100 {
         return true;
     }
@@ -81,6 +108,35 @@ struct Entry {
     best: Option<ChessMove>,
 }
 
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+struct ScoreKey {
+    board: u64,
+    reversible: u64,
+    halfmove: u16,
+    ply: u8,
+    depth: u8,
+    mode: u8,
+}
+#[derive(Clone, Copy, Default)]
+enum Bound {
+    #[default]
+    Exact,
+    Lower,
+    Upper,
+}
+#[derive(Clone, Copy, Default)]
+struct ScoreEntry {
+    key: ScoreKey,
+    score: i32,
+    bound: Bound,
+}
+fn mix(mut x: u64) -> u64 {
+    x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+    x ^ (x >> 31)
+}
+
+#[derive(Clone, Copy)]
 pub struct Limits {
     pub depth: u8,
     pub deadline: Option<Instant>,
@@ -92,8 +148,13 @@ pub struct Search<'a> {
     halt: &'a AtomicBool,
     limits: Limits,
     nodes: u64,
+    verifying: bool,
     history: Vec<u64>,
     table: Vec<Entry>,
+    score_table: Vec<ScoreEntry>,
+    reversible: Vec<u64>,
+    score_hits: u64,
+    score_stores: u64,
 }
 impl<'a> Search<'a> {
     pub fn new(
@@ -108,8 +169,24 @@ impl<'a> Search<'a> {
             halt,
             limits,
             nodes: 0,
+            verifying: false,
             history: Vec::new(),
             table: vec![Entry::default(); config.transposition_entries],
+            score_table: if config.score_cache {
+                vec![
+                    ScoreEntry::default();
+                    if config.compact_score_cache {
+                        config.transposition_entries.min(32768)
+                    } else {
+                        config.transposition_entries
+                    }
+                ]
+            } else {
+                Vec::new()
+            },
+            reversible: Vec::new(),
+            score_hits: 0,
+            score_stores: 0,
         }
     }
     pub fn best_move(
@@ -118,12 +195,24 @@ impl<'a> Search<'a> {
         mut info: impl FnMut(u8, i32, u64, ChessMove),
     ) -> Option<ChessMove> {
         self.history.clone_from(&g.history);
+        if !self.score_table.is_empty() {
+            self.reversible.clear();
+            self.reversible.push(
+                g.history
+                    .iter()
+                    .rev()
+                    .take(usize::from(g.halfmove) + 1)
+                    .fold(0_u64, |sig, &k| sig.wrapping_add(mix(k))),
+            );
+        }
         let b = &g.board;
         let mut best = MoveGen::new_legal(b).next()?;
         if drawn(b, g.halfmove, &self.history) {
             return Some(best);
         }
-        let tactical = self.models.tactical_roots(b);
+        let tactical = self
+            .models
+            .tactical_roots(b, self.config.quiet_threat_verify);
         for d in 1..=self.limits.depth {
             match self.root(b, g.halfmove, d, best, tactical.as_deref()) {
                 Ok((s, m)) => {
@@ -137,6 +226,109 @@ impl<'a> Search<'a> {
             }
         }
         Some(best)
+    }
+
+    pub fn cache_stats(&self) -> (u64, u64) {
+        (self.score_hits, self.score_stores)
+    }
+
+    fn push_path(&mut self, key: u64, clock: u16) {
+        self.history.push(key);
+        if !self.score_table.is_empty() {
+            let prefix = if clock == 0 {
+                0
+            } else {
+                self.reversible.last().copied().unwrap_or(0)
+            };
+            self.reversible.push(prefix.wrapping_add(mix(key)));
+        }
+    }
+    fn pop_path(&mut self) {
+        self.history.pop();
+        if !self.score_table.is_empty() {
+            self.reversible.pop();
+        }
+    }
+    fn score_key(
+        &self,
+        b: &Board,
+        clock: u16,
+        depth: u8,
+        ply: u8,
+        quiet: bool,
+    ) -> Option<ScoreKey> {
+        if self.score_table.is_empty() || depth == 0 {
+            return None;
+        }
+        // Skip cheap quiet nodes and contexts unlikely to share a score
+        // in the compact profile. Non-quiet cached scores retain full checks.
+        if self.config.compact_score_cache && quiet && (clock != 0 || depth < 2) {
+            return None;
+        }
+        // With LMR active, only subtrees where its depth threshold cannot
+        // be reached supply provable full-depth bounds.
+        if !quiet && depth >= 3 && self.config.late_move_reduction && self.models.can_rank() {
+            return None;
+        }
+        Some(ScoreKey {
+            board: b.get_hash(),
+            reversible: *self.reversible.last()?,
+            halfmove: clock,
+            ply,
+            depth,
+            mode: u8::from(quiet) + 2 * u8::from(self.verifying),
+        })
+    }
+    fn score_slot(&self, k: ScoreKey) -> usize {
+        let dims = (u64::from(k.halfmove) << 24)
+            | (u64::from(k.ply) << 16)
+            | (u64::from(k.depth) << 8)
+            | u64::from(k.mode);
+        let n = self.score_table.len();
+        let h = if self.config.compact_score_cache {
+            (k.board ^ k.reversible.rotate_left(21) ^ dims.wrapping_mul(0x9e3779b97f4a7c15))
+                as usize
+        } else {
+            (mix(k.board) ^ mix(k.reversible) ^ mix(dims)) as usize
+        };
+        if n.is_power_of_two() {
+            h & (n - 1)
+        } else {
+            h % n
+        }
+    }
+    fn probe_score(&mut self, key: Option<ScoreKey>, alpha: i32, beta: i32) -> Option<i32> {
+        let key = key?;
+        let e = self.score_table[self.score_slot(key)];
+        if e.key != key {
+            return None;
+        }
+        let valid = match e.bound {
+            Bound::Exact => true,
+            Bound::Lower => e.score >= beta,
+            Bound::Upper => e.score <= alpha,
+        };
+        if valid {
+            self.score_hits += 1;
+            Some(e.score)
+        } else {
+            None
+        }
+    }
+    fn store_score(&mut self, key: Option<ScoreKey>, score: i32, alpha: i32, beta: i32) {
+        let Some(key) = key else {
+            return;
+        };
+        let bound = if score <= alpha {
+            Bound::Upper
+        } else if score >= beta {
+            Bound::Lower
+        } else {
+            Bound::Exact
+        };
+        let idx = self.score_slot(key);
+        self.score_table[idx] = ScoreEntry { key, score, bound };
+        self.score_stores += 1;
     }
     fn visit(&mut self) -> Result<(), ()> {
         self.nodes += 1;
@@ -194,10 +386,10 @@ impl<'a> Search<'a> {
         clock: u16,
         depth: u8,
         prev: ChessMove,
-        tactical: Option<&[(ChessMove, bool)]>,
+        tactical: Option<&[(ChessMove, u8)]>,
     ) -> Result<(i32, ChessMove), ()> {
         self.visit()?;
-        let moves: Vec<_> = match tactical {
+        let mut moves: Vec<_> = match tactical {
             Some(ranked) => {
                 let mut ranked = ranked.to_vec();
                 if depth > 1 {
@@ -210,28 +402,58 @@ impl<'a> Search<'a> {
             None => {
                 let mut legal: Vec<_> = MoveGen::new_legal(b).collect();
                 self.ordering(b, &mut legal, (depth > 1).then_some(prev), true);
-                legal.into_iter().map(|m| (m, false)).collect()
+                legal.into_iter().map(|m| (m, 0)).collect()
             }
         };
+        if self.config.aggressive {
+            let ranked = std::mem::take(&mut moves);
+            let mut tagged: Vec<_> = ranked
+                .into_iter()
+                .enumerate()
+                .map(|(i, (m, danger))| {
+                    let priority = if depth > 1 && m == prev {
+                        i32::MIN
+                    } else {
+                        i as i32 * 4 - initiative(b, m)
+                    };
+                    (priority, m, danger)
+                })
+                .collect();
+            tagged.sort_by_key(|r| r.0);
+            moves = tagged.into_iter().map(|(_, m, d)| (m, d)).collect();
+        }
         let mut best = prev;
         let mut alpha = -INF;
-        for (m, danger) in moves {
+        for (m, geometric_extension) in moves {
             let child = b.make_move_new(m);
             let next = next_clock(b, m, clock);
-            self.history.push(child.get_hash());
+            self.push_path(child.get_hash(), next);
             let result = (|| {
                 let score = -self.negamax(&child, next, depth - 1, 1, -INF, -alpha)?;
-                if self.config.tactical_verify
-                    && danger
-                    && depth >= 3
-                    && score > alpha
-                    && score.abs() < MATE - 100
-                {
-                    return Ok(-self.negamax(&child, next, depth, 1, -INF, -alpha)?);
+                let mut extension = if self.config.tactical_verify {
+                    geometric_extension
+                } else {
+                    0
+                };
+                if score > alpha && depth >= 3 && self.config.eval_probe_min_drop > 0 {
+                    let threshold = self.config.eval_probe_min_drop;
+                    let deterioration = self.models.tactical_change(b, &child);
+                    if deterioration >= threshold {
+                        extension =
+                            extension.max(if deterioration >= threshold * 2 { 2 } else { 1 });
+                    }
+                }
+                if extension > 0 && depth >= 3 && score > alpha && score.abs() < MATE - 100 {
+                    let saved = self.verifying;
+                    self.verifying = true;
+                    let checked =
+                        self.negamax(&child, next, depth + extension - 1, 1, -INF, -alpha);
+                    self.verifying = saved;
+                    return checked.map(|v| -v);
                 }
                 Ok(score)
             })();
-            self.history.pop();
+            self.pop_path();
             let score: i32 = result?;
             if score > alpha {
                 alpha = score;
@@ -254,6 +476,11 @@ impl<'a> Search<'a> {
             return self.quiet(b, clock, self.config.qdepth, ply, alpha, beta);
         }
         self.visit()?;
+        let key = self.score_key(b, clock, depth, ply, false);
+        let alpha_initial = alpha;
+        if let Some(value) = self.probe_score(key, alpha, beta) {
+            return Ok(value);
+        }
         let mut moves: Vec<_> = MoveGen::new_legal(b).collect();
         let checked = b.checkers().popcnt() != 0;
         if moves.is_empty() {
@@ -268,7 +495,7 @@ impl<'a> Search<'a> {
         for (i, m) in moves.into_iter().enumerate() {
             let child = b.make_move_new(m);
             let next = next_clock(b, m, clock);
-            self.history.push(child.get_hash());
+            self.push_path(child.get_hash(), next);
             let reduce = self.config.late_move_reduction
                 && self.models.can_rank()
                 && depth >= 3
@@ -287,7 +514,7 @@ impl<'a> Search<'a> {
                 }
                 Ok(-self.negamax(&child, next, depth - 1, ply + 1, -beta, -alpha)?)
             })();
-            self.history.pop();
+            self.pop_path();
             let score: i32 = result?;
             if score > best_score {
                 best_score = score;
@@ -299,6 +526,7 @@ impl<'a> Search<'a> {
             }
         }
         self.remember(b, depth, best);
+        self.store_score(key, best_score, alpha_initial, beta);
         Ok(best_score)
     }
     fn quiet(
@@ -311,6 +539,13 @@ impl<'a> Search<'a> {
         beta: i32,
     ) -> Score {
         self.visit()?;
+        let key = self.score_key(b, clock, remaining, ply, true);
+        let alpha_initial = alpha;
+        if !self.config.compact_score_cache {
+            if let Some(value) = self.probe_score(key, alpha, beta) {
+                return Ok(value);
+            }
+        }
         let checked = b.checkers().popcnt() != 0;
         let mut legal = MoveGen::new_legal(b).peekable();
         if legal.peek().is_none() {
@@ -325,14 +560,36 @@ impl<'a> Search<'a> {
         }
         let mut best = if checked { -INF } else { static_score };
         if best >= beta {
+            if !self.config.compact_score_cache {
+                self.store_score(key, best, alpha_initial, beta);
+            }
             return Ok(best);
+        }
+        if self.config.compact_score_cache {
+            if let Some(value) = self.probe_score(key, alpha, beta) {
+                return Ok(value);
+            }
         }
         alpha = alpha.max(best);
         let mut moves: Vec<_> = legal.filter(|&m| checked || is_tactical(b, m)).collect();
+        // Look one non-capturing check farther only at the first quiet
+        // frontier. Cap the added branching and leave the regular DFS intact.
+        if self.config.horizon_checks
+            && (!self.config.horizon_checks_probe_only || self.verifying)
+            && !checked
+            && remaining == self.config.qdepth
+            && remaining >= 2
+        {
+            let additional = MoveGen::new_legal(b)
+                .filter(|&m| !is_tactical(b, m) && b.make_move_new(m).checkers().popcnt() > 0)
+                .take(2);
+            moves.extend(additional);
+        }
         self.ordering(b, &mut moves, None, false);
         for m in moves {
             let child = b.make_move_new(m);
-            self.history.push(child.get_hash());
+            let next = next_clock(b, m, clock);
+            self.push_path(child.get_hash(), next);
             let ret = self.quiet(
                 &child,
                 next_clock(b, m, clock),
@@ -341,13 +598,14 @@ impl<'a> Search<'a> {
                 -beta,
                 -alpha,
             );
-            self.history.pop();
+            self.pop_path();
             best = best.max(-ret?);
             alpha = alpha.max(best);
             if alpha >= beta {
                 break;
             }
         }
+        self.store_score(key, best, alpha_initial, beta);
         Ok(best)
     }
 }
@@ -385,6 +643,61 @@ mod tests {
     #[test]
     fn stalemate() {
         assert!(pick("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").is_none());
+    }
+    #[test]
+    fn aggression_does_not_change_mate_or_draw_scores() {
+        let model = Models::new(None, None, true).unwrap();
+        let config = Config {
+            aggressive: true,
+            ..Config::default()
+        };
+        let halt = AtomicBool::new(false);
+        let limits = Limits {
+            depth: 3,
+            deadline: None,
+            nodes: None,
+        };
+        let mut search = Search::new(&model, &config, &halt, limits);
+        let mate = Board::from_str("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1").unwrap();
+        let draw = Board::from_str("7k/8/8/8/8/8/8/K7 w - - 0 1").unwrap();
+        assert_eq!(search.negamax(&mate, 0, 2, 1, -INF, INF), Ok(-MATE + 1));
+        assert_eq!(search.negamax(&draw, 0, 2, 1, -INF, INF), Ok(0));
+    }
+    #[test]
+    fn score_cache_keeps_history_clock_depth_and_mode_separate() {
+        let m = Models::new(None, None, true).unwrap();
+        let c = Config {
+            score_cache: true,
+            ..Config::default()
+        };
+        let halt = AtomicBool::new(false);
+        let mut search = Search::new(
+            &m,
+            &c,
+            &halt,
+            Limits {
+                depth: 3,
+                deadline: None,
+                nodes: None,
+            },
+        );
+        search.reversible.push(42);
+        let b = Board::default();
+        let k = search.score_key(&b, 5, 2, 3, false).unwrap();
+        search.store_score(Some(k), 25, 0, 100);
+        assert_eq!(search.probe_score(Some(k), 0, 100), Some(25));
+        for key in [
+            search.score_key(&b, 6, 2, 3, false),
+            search.score_key(&b, 5, 1, 3, false),
+            search.score_key(&b, 5, 2, 4, false),
+            search.score_key(&b, 5, 2, 3, true),
+        ] {
+            assert_eq!(search.probe_score(key, 0, 100), None);
+        }
+        search.reversible[0] = 43;
+        let changed = search.score_key(&b, 5, 2, 3, false);
+        assert_eq!(search.probe_score(changed, 0, 100), None);
+        assert!(search.score_key(&b, 5, 3, 3, false).is_none());
     }
     #[test]
     fn repeated_position_claim() {

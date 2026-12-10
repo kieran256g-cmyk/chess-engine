@@ -1,7 +1,12 @@
+mod activity_eval;
+mod book;
 mod config;
+mod mate;
 mod models;
 mod search;
+mod threat_eval;
 
+use book::Book;
 use chess::{Board, ChessMove, Color, MoveGen};
 use config::Config;
 use models::Models;
@@ -20,19 +25,30 @@ use std::{
 };
 
 fn position(args: &[&str]) -> Result<Game, String> {
-    let (b, clock, rem) = match args.first().copied() {
-        Some("startpos") => (Board::default(), 0, &args[1..]),
+    let (b, clock, start_ply, rem) = match args.first().copied() {
+        Some("startpos") => (Board::default(), 0, 0, &args[1..]),
         Some("fen") if args.len() >= 7 => {
             let b = Board::from_str(&args[1..7].join(" ")).map_err(|e| e.to_string())?;
+            let full = args[6]
+                .parse::<u32>()
+                .map_err(|_| "invalid fullmove number")?;
+            if full == 0 {
+                return Err("fullmove number must be positive".into());
+            }
+            let ply = (full - 1)
+                .saturating_mul(2)
+                .saturating_add(u32::from(b.side_to_move() == Color::Black));
             (
                 b,
                 args[5].parse().map_err(|_| "invalid halfmove clock")?,
+                ply,
                 &args[7..],
             )
         }
         _ => return Err("expected startpos or a six-field FEN".into()),
     };
     let mut g = Game::new(b, clock);
+    g.ply = start_ply;
     if !rem.is_empty() {
         if rem[0] != "moves" {
             return Err("expected moves".into());
@@ -95,9 +111,105 @@ fn limits(args: &[&str], c: &Config, side: Color) -> Result<Limits, String> {
     })
 }
 
-fn uci(c: Arc<Config>, models: Arc<Models>) -> io::Result<()> {
+fn mate_depth(args: &[&str]) -> Result<Option<Option<usize>>, String> {
+    let Some(i) = args.iter().position(|&x| x == "mate") else {
+        return Ok(None);
+    };
+    let Some(n) = args.get(i + 1) else {
+        return Ok(Some(None));
+    };
+    let plies = n
+        .parse::<usize>()
+        .ok()
+        .filter(|&n| n > 0)
+        .and_then(|n| n.checked_mul(2))
+        .map(|n| n - 1)
+        .ok_or("expected go mate or go mate <positive number>")?;
+    Ok(Some(Some(plies)))
+}
+
+fn mate_deadline(c: &Config, external: Option<Instant>) -> Option<Instant> {
+    let proof =
+        (c.mate_time_ms > 0).then(|| Instant::now() + Duration::from_millis(c.mate_time_ms));
+    match (proof, external) {
+        (Some(a), Some(b)) => Some(a.min(b)),
+        (a, b) => a.or(b),
+    }
+}
+
+fn think(
+    mut limits: Limits,
+    c: &Config,
+    models: &Models,
+    detector: Option<&activity_eval::ActivityHead>,
+    g: &Game,
+    halt: &AtomicBool,
+    mut info: impl FnMut(u8, i32, u64, ChessMove),
+    mut proof_info: impl FnMut(&mate::Proof),
+) -> (Option<ChessMove>, (u64, u64)) {
+    let proof_deadline = mate_deadline(c, limits.deadline);
+    let suspected = detector.is_some_and(|d| d.suspects_mate(&g.board, g.board.side_to_move()));
+    let original_deadline = limits.deadline;
+    if suspected {
+        // Bank a cheap fallback first. Give the proof the rest of the budget.
+        let now = Instant::now();
+        let slice = Duration::from_millis(70)
+            .min(proof_deadline.map_or(Duration::MAX, |d| d.saturating_duration_since(now) / 4));
+        limits.deadline = Some(now + slice);
+    } else if detector.is_some() {
+        limits.deadline = proof_deadline;
+    }
+    let mut search = Search::new(models, c, halt, limits);
+    let mut found_mate = false;
+    let best = search.best_move(g, |d, score, n, m| {
+        found_mate = score >= 29_900;
+        if detector.is_none() || !found_mate {
+            info(d, score, n, m);
+        }
+    });
+    let stats = search.cache_stats();
+    if let Some(mv) = best {
+        if suspected
+            || detector.is_some_and(|d| {
+                found_mate || d.suspects_mate(&g.board.make_move_new(mv), g.board.side_to_move())
+            })
+        {
+            if let Some(proof) = mate::Solver::new(g, halt, proof_deadline).solve(g, None) {
+                proof_info(&proof);
+                return (Some(proof.first), stats);
+            }
+        }
+    }
+    // A quickly refuted root suspicion shouldn't cut normal search short.
+    if suspected
+        && !halt.load(Ordering::Relaxed)
+        && proof_deadline.is_none_or(|t| Instant::now() < t)
+        && !found_mate
+    {
+        let remaining = Limits {
+            deadline: proof_deadline.or(original_deadline),
+            ..limits
+        };
+        let mut retry = Search::new(models, c, halt, remaining);
+        let best = retry.best_move(g, |d, score, n, m| {
+            if score < 29_900 {
+                info(d, score, n, m);
+            }
+        });
+        return (best, retry.cache_stats());
+    }
+    (best, stats)
+}
+
+fn uci(
+    c: Arc<Config>,
+    models: Arc<Models>,
+    book: Option<&Book>,
+    detector: Option<Arc<activity_eval::ActivityHead>>,
+) -> io::Result<()> {
     let mut g = Game::new(Board::default(), 0);
     let mut worker: Option<(Arc<AtomicBool>, thread::JoinHandle<()>)> = None;
+    let mut left_book = false;
     let stop = |w: &mut Option<(Arc<AtomicBool>, thread::JoinHandle<()>)>| {
         if let Some((halt, handle)) = w.take() {
             halt.store(true, Ordering::Relaxed);
@@ -117,36 +229,132 @@ fn uci(c: Arc<Config>, models: Arc<Models>) -> io::Result<()> {
             "uci" => println!("id name Kieran Chess Rust\nid author Kieran Greensmith\nuciok"),
             "isready" => println!("readyok"),
             "eval" => println!("info string static_eval_cp {}", models.evaluate(&g.board)),
-            "ucinewgame" => g = Game::new(Board::default(), 0),
+            "ucinewgame" => {
+                g = Game::new(Board::default(), 0);
+                left_book = false;
+            }
             "position" => match position(tail) {
-                Ok(p) => g = p,
+                Ok(p) => {
+                    if p.ply < g.ply || p.ply == 0 {
+                        left_book = false;
+                    }
+                    g = p;
+                }
                 Err(e) => println!("info string {e}"),
             },
-            "go" => match limits(tail, &c, g.board.side_to_move()) {
-                Ok(limits) => {
-                    let (config, models, game) = (c.clone(), models.clone(), g.clone());
-                    let halt = Arc::new(AtomicBool::new(false));
-                    let signal = halt.clone();
-                    let t = thread::spawn(move || {
-                        let mut s = Search::new(&models, &config, &signal, limits);
-                        let best = s.best_move(&game, |d, score, n, m| {
-                            let value = if score.abs() >= 29_900 {
-                                format!(
-                                    "mate {}",
-                                    score.signum() * ((30_000 - score.abs() + 1) / 2)
-                                )
-                            } else {
-                                format!("cp {score}")
-                            };
-                            println!("info depth {d} score {value} nodes {n} pv {m}");
-                        });
-                        println!("bestmove {}", best.map_or("0000".into(), |m| m.to_string()));
-                        let _ = io::stdout().flush();
-                    });
-                    worker = Some((halt, t));
+            "go" => {
+                let explicit = match mate_depth(tail) {
+                    Ok(mode) => mode,
+                    Err(e) => {
+                        println!("info string {e}\nbestmove 0000");
+                        continue;
+                    }
+                };
+                if explicit.is_some()
+                    && tail
+                        .iter()
+                        .any(|t| matches!(*t, "nodes" | "depth" | "searchmoves"))
+                {
+                    println!("info string go mate does not support nodes, depth or searchmoves; use go mate N or movetime\nbestmove 0000");
+                    continue;
                 }
-                Err(e) => println!("info string {e}\nbestmove 0000"),
-            },
+                let ordinary_go = !tail
+                    .iter()
+                    .any(|arg| matches!(*arg, "nodes" | "depth" | "infinite" | "searchmoves"));
+                match limits(tail, &c, g.board.side_to_move()) {
+                    Ok(limits) => {
+                        if let Some(book) = book.filter(|_| {
+                            explicit.is_none()
+                                && !left_book
+                                && !tail.contains(&"infinite")
+                                && !tail.contains(&"searchmoves")
+                        }) {
+                            if let Some(m) = book.pick(&g.board, g.ply, c.aggressive) {
+                                println!("info string opening-book {}\nbestmove {m}", g.ply);
+                                io::stdout().flush()?;
+                                continue;
+                            }
+                            left_book = true;
+                        }
+                        let (config, models, game) = (c.clone(), models.clone(), g.clone());
+                        let halt = Arc::new(AtomicBool::new(false));
+                        let signal = halt.clone();
+                        let detector = ordinary_go.then(|| detector.clone()).flatten();
+                        let t = thread::spawn(move || {
+                            let report = |proof: &mate::Proof| {
+                                println!("info string forced mate proven");
+                                println!(
+                                    "info depth {} score mate {} nodes {} pv {}",
+                                    proof.distance,
+                                    proof.distance.div_ceil(2),
+                                    proof.nodes,
+                                    proof.first
+                                );
+                            };
+                            let (best, (hits, stores)) = if let Some(max_plies) = explicit {
+                                let deadline = mate_deadline(&config, limits.deadline);
+                                let now = Instant::now();
+                                let slice = Duration::from_millis(70).min(
+                                    deadline.map_or(Duration::MAX, |d| {
+                                        d.saturating_duration_since(now) / 4
+                                    }),
+                                );
+                                let fallback = Search::new(
+                                    &models,
+                                    &config,
+                                    &signal,
+                                    Limits {
+                                        depth: 2,
+                                        deadline: Some(now + slice),
+                                        nodes: limits.nodes,
+                                    },
+                                )
+                                .best_move(&game, |_, _, _, _| {});
+                                match mate::Solver::new(&game, &signal, deadline)
+                                    .solve(&game, max_plies)
+                                {
+                                    Some(proof) => {
+                                        report(&proof);
+                                        (Some(proof.first), (0, 0))
+                                    }
+                                    None => {
+                                        println!("info string no forced mate proven");
+                                        (fallback, (0, 0))
+                                    }
+                                }
+                            } else {
+                                think(
+                                    limits,
+                                    &config,
+                                    &models,
+                                    detector.as_deref(),
+                                    &game,
+                                    &signal,
+                                    |d, score, n, m| {
+                                        let value = if score.abs() >= 29_900 {
+                                            format!(
+                                                "mate {}",
+                                                score.signum() * ((30_000 - score.abs() + 1) / 2)
+                                            )
+                                        } else {
+                                            format!("cp {score}")
+                                        };
+                                        println!("info depth {d} score {value} nodes {n} pv {m}");
+                                    },
+                                    report,
+                                )
+                            };
+                            if config.score_cache {
+                                println!("info string score-cache hits {hits} stores {stores}");
+                            }
+                            println!("bestmove {}", best.map_or("0000".into(), |m| m.to_string()));
+                            let _ = io::stdout().flush();
+                        });
+                        worker = Some((halt, t));
+                    }
+                    Err(e) => println!("info string {e}\nbestmove 0000"),
+                }
+            }
             "quit" => break,
             _ => {}
         }
@@ -156,9 +364,15 @@ fn uci(c: Arc<Config>, models: Arc<Models>) -> io::Result<()> {
     Ok(())
 }
 
-fn terminal(c: &Config, models: &Models) -> io::Result<()> {
+fn terminal(
+    c: &Config,
+    models: &Models,
+    book: Option<&Book>,
+    detector: Option<&activity_eval::ActivityHead>,
+) -> io::Result<()> {
     let mut g = Game::new(Board::default(), 0);
     let stop = AtomicBool::new(false);
+    let mut left_book = false;
     println!("You play White. Enter e4 or e2e4, or quit.");
     loop {
         println!("{}", g.board);
@@ -179,12 +393,32 @@ fn terminal(c: &Config, models: &Models) -> io::Result<()> {
                 continue;
             }
         }
+        if let Some(book) = book.filter(|_| !left_book) {
+            if let Some(m) = book.pick(&g.board, g.ply, c.aggressive) {
+                println!("Engine: {m} (book)");
+                g.play(m);
+                continue;
+            }
+            left_book = true;
+        }
         let limits = Limits {
             depth: c.depth,
             deadline: None,
             nodes: None,
         };
-        if let Some(reply) = Search::new(models, c, &stop, limits).best_move(&g, |_, _, _, _| {}) {
+        let (best, _) = think(
+            limits,
+            c,
+            models,
+            detector,
+            &g,
+            &stop,
+            |_, _, _, _| {},
+            |proof| {
+                println!("Forced mate in {}.", proof.distance.div_ceil(2));
+            },
+        );
+        if let Some(reply) = best {
             println!("Engine: {reply}");
             g.play(reply);
         } else {
@@ -216,11 +450,28 @@ fn run() -> Result<(), String> {
         c.move_model.as_deref(),
         c.learned_ordering,
     )?
-    .with_tactics(c.tactical_model.as_deref())?;
+    .with_tactics(c.tactical_model.as_deref())?
+    .with_threat_eval(c.threat_eval.as_deref())?
+    .with_activity_eval(c.activity_eval.as_deref())?;
+    let book = c
+        .opening_book
+        .as_deref()
+        .map(|p| Book::load(p, c.opening_max_plies))
+        .transpose()?;
+    let detector = c
+        .mate_detector
+        .as_deref()
+        .map(activity_eval::ActivityHead::load)
+        .transpose()?;
     if play {
-        terminal(&c, &m)
+        terminal(&c, &m, book.as_ref(), detector.as_ref())
     } else {
-        uci(Arc::new(c), Arc::new(m))
+        uci(
+            Arc::new(c),
+            Arc::new(m),
+            book.as_ref(),
+            detector.map(Arc::new),
+        )
     }
     .map_err(|e| e.to_string())
 }
@@ -252,5 +503,6 @@ mod tests {
         let g = position(&["startpos", "moves", "e2e4", "g8f6"]).unwrap();
         assert_eq!(g.history.len(), 3);
         assert_eq!(g.halfmove, 1);
+        assert_eq!(g.ply, 2);
     }
 }

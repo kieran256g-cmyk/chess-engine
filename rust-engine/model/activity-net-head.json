@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "cap": 100,
+  "features": [
+    "knight_mobility",
+    "bishop_mobility",
+    "rook_mobility",
+    "queen_mobility",
+    "trapped_knight",
+    "trapped_bishop",
+    "trapped_rook",
+    "trapped_queen",
+    "attacked_king_ring",
+    "king_ring_participants",
+    "few_escapes_multiple_attackers",
+    "minor_heavy_coordination",
+    "double_covered_flights",
+    "supported_checks"
+  ],
+  "middle": [
+    11.642927,
+    4.610918,
+    0.0,
+    0.727689,
+    0.0,
+    -6.50544,
+    0.0,
+    -0.354753,
+    0.0,
+    24.020825,
+    0.0,
+    0.646158,
+    19.367955,
+    20.806631
+  ],
+  "end": [
+    2.600804,
+    0.0,
+    5.580407,
+    0.0,
+    -15.487112,
+    -4.190103,
+    0.0,
+    -0.628359,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "training": {
+    "positions": 4517,
+    "pairs": 496,
+    "teacher": "Stockfish 19 offline",
+    "mate_nets": true,
+    "cap": 100,
+    "ridge": 150,
+    "pair_weight": 3.0
+  }
+}

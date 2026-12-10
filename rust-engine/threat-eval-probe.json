@@ -1,0 +1,8 @@
+{
+  "position_model": "model/teacher-quiet.json",
+  "opening_book": "opening/book-expanded.json",
+  "opening_max_plies": 24,
+  "aggressive": true,
+  "threat_eval": "model/threat-eval.json",
+  "eval_probe_min_drop": 35
+}

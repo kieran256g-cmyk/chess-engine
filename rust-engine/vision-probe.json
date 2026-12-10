@@ -1,0 +1,11 @@
+{
+  "position_model": "model/teacher-quiet.json",
+  "opening_book": "opening/book-expanded.json",
+  "opening_max_plies": 24,
+  "aggressive": true,
+  "tactical_model": "model/tactics_order.json",
+  "tactical_verify": true,
+  "quiet_threat_verify": 2,
+  "horizon_checks": true,
+  "horizon_checks_probe_only": true
+}
