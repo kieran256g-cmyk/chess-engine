@@ -136,6 +136,54 @@ fn mix(mut x: u64) -> u64 {
     x ^ (x >> 31)
 }
 
+// Quiet moves that cut off another branch can be useful search hints.
+struct CutoffOrdering {
+    killer: [[Option<ChessMove>; 2]; 64],
+    history: Box<[[i16; 4096]; 2]>,
+}
+impl CutoffOrdering {
+    fn new() -> Self {
+        Self {
+            killer: [[None; 2]; 64],
+            history: Box::new([[0; 4096]; 2]),
+        }
+    }
+    fn idx(m: ChessMove) -> usize {
+        m.get_source().to_index() * 64 + m.get_dest().to_index()
+    }
+    fn priority(&self, b: &Board, m: ChessMove, ply: u8, learned: bool) -> i32 {
+        if is_tactical(b, m) {
+            return if learned { 0 } else { 3_000 };
+        }
+        let pair = self
+            .killer
+            .get(usize::from(ply))
+            .copied()
+            .unwrap_or_default();
+        let recent = if pair[0] == Some(m) {
+            970
+        } else if pair[1] == Some(m) {
+            720
+        } else {
+            0
+        };
+        recent + i32::from(self.history[b.side_to_move().to_index()][Self::idx(m)]) / 16
+    }
+    fn remember(&mut self, b: &Board, m: ChessMove, ply: u8, depth: u8) {
+        if is_tactical(b, m) {
+            return;
+        }
+        if let Some(pair) = self.killer.get_mut(usize::from(ply)) {
+            if pair[0] != Some(m) {
+                *pair = [Some(m), pair[0]];
+            }
+        }
+        let old = &mut self.history[b.side_to_move().to_index()][Self::idx(m)];
+        let effect = (24 * i32::from(depth).pow(2)).min(1000);
+        *old = (i32::from(*old) + effect * (8192 - i32::from(*old)) / 8192) as i16;
+    }
+}
+
 #[derive(Clone, Copy)]
 pub struct Limits {
     pub depth: u8,
@@ -155,6 +203,7 @@ pub struct Search<'a> {
     reversible: Vec<u64>,
     score_hits: u64,
     score_stores: u64,
+    cutoff_order: Option<CutoffOrdering>,
 }
 impl<'a> Search<'a> {
     pub fn new(
@@ -187,6 +236,7 @@ impl<'a> Search<'a> {
             reversible: Vec::new(),
             score_hits: 0,
             score_stores: 0,
+            cutoff_order: config.deep_ordering.then(CutoffOrdering::new),
         }
     }
     pub fn best_move(
@@ -359,6 +409,25 @@ impl<'a> Search<'a> {
             }
         });
     }
+    fn deeper_ordering(&self, b: &Board, moves: &mut [ChessMove], depth: u8, ply: u8) {
+        let Some(cutoff) = &self.cutoff_order else {
+            return self.ordering(b, moves, None, depth >= 3);
+        };
+        let learned = depth >= 3 && self.models.can_rank();
+        let score = if learned {
+            self.models.ordering_eval(b)
+        } else {
+            0
+        };
+        moves.sort_by_cached_key(|&m| {
+            let starting = if learned {
+                self.models.move_score(b, m, score)
+            } else {
+                tactical_score(b, m)
+            };
+            -(starting + cutoff.priority(b, m, ply, learned))
+        });
+    }
     fn cached_move(&self, b: &Board) -> Option<ChessMove> {
         (!self.table.is_empty())
             .then(|| {
@@ -429,6 +498,19 @@ impl<'a> Search<'a> {
             let next = next_clock(b, m, clock);
             self.push_path(child.get_hash(), next);
             let result = (|| {
+                if self.config.root_probe
+                    && depth >= 4
+                    && alpha.abs() < MATE - 100
+                    && !self.config.tactical_verify
+                    && self.config.eval_probe_min_drop == 0
+                {
+                    // Establish cheaply whether this move can beat the incumbent.
+                    // Anything that might improve it gets a full-width retry.
+                    let trial = -self.negamax(&child, next, depth - 1, 1, -alpha - 1, -alpha)?;
+                    if trial <= alpha {
+                        return Ok(trial);
+                    }
+                }
                 let score = -self.negamax(&child, next, depth - 1, 1, -INF, -alpha)?;
                 let mut extension = if self.config.tactical_verify {
                     geometric_extension
@@ -497,13 +579,13 @@ impl<'a> Search<'a> {
             // others until it fails to cut off; preserve their tie order.
             moves[..=index].rotate_right(1);
         } else {
-            self.ordering(b, &mut moves, None, depth >= 3);
+            self.deeper_ordering(b, &mut moves, depth, ply);
         }
         let mut best_score = -INF;
         let mut best = moves[0];
         for i in 0..moves.len() {
             if i == 1 && hint.is_some() {
-                self.ordering(b, &mut moves[1..], None, depth >= 3);
+                self.deeper_ordering(b, &mut moves[1..], depth, ply);
             }
             let m = moves[i];
             let child = b.make_move_new(m);
@@ -544,6 +626,9 @@ impl<'a> Search<'a> {
             }
             alpha = alpha.max(score);
             if alpha >= beta {
+                if let Some(cutoff) = &mut self.cutoff_order {
+                    cutoff.remember(b, m, ply, depth);
+                }
                 break;
             }
         }

@@ -1,0 +1,23 @@
+{
+  "positions": 220,
+  "python_rust_parity": 220,
+  "test_seed": 202612106909,
+  "all": {
+    "positions": 220,
+    "incumbent": 125.56,
+    "candidate": 115.68,
+    "improvement_95pct_game_bootstrap": [
+      2.87,
+      16.92
+    ]
+  },
+  "near": {
+    "positions": 156,
+    "incumbent": 87.37,
+    "candidate": 71.35,
+    "improvement_95pct_game_bootstrap": [
+      7.89,
+      24.38
+    ]
+  }
+}

@@ -1,0 +1,881 @@
+{
+  "positions": 16,
+  "depth": 7,
+  "ms": 140,
+  "summary": {
+    "current": {
+      "median_ms_at_depth": 524.68,
+      "p90_ms_at_depth": 1200.92,
+      "median_nodes_at_depth": 401512.0,
+      "median_depth_at_ms": 6.0,
+      "mean_teacher_loss_at_ms_cp": 39.25,
+      "moves_losing_150cp_at_ms": 2
+    },
+    "compact": {
+      "median_ms_at_depth": 397.81,
+      "p90_ms_at_depth": 943.91,
+      "median_nodes_at_depth": 316829.0,
+      "median_depth_at_ms": 6.0,
+      "mean_teacher_loss_at_ms_cp": 39.25,
+      "moves_losing_150cp_at_ms": 2
+    },
+    "stockfish": {
+      "median_ms_at_depth": 11.31,
+      "p90_ms_at_depth": 26.26,
+      "median_nodes_at_depth": 1305.0,
+      "median_depth_at_ms": 15.5,
+      "mean_teacher_loss_at_ms_cp": 6.81,
+      "moves_losing_150cp_at_ms": 0
+    }
+  },
+  "results": {
+    "1r1k3r/pb1pbQ1p/5p2/2qBp3/1p1nP3/4N3/PPP2PPP/2KR2NR w - - 1 19": {
+      "current": {
+        "fixed": {
+          "wall_ms": 1074.537,
+          "nodes": 1091757,
+          "depth": 7,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+180), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 145.203,
+          "nodes": 82884,
+          "depth": 5,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+192), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 1322.253,
+          "nodes": 931989,
+          "depth": 7,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+180), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.164,
+          "nodes": 72268,
+          "depth": 5,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+192), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 14.487,
+          "nodes": 1193,
+          "depth": 7,
+          "move": "g1f3",
+          "score": "PovScore(Cp(+302), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 145.69,
+          "nodes": 121678,
+          "depth": 16,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+335), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "1B4k1/1bp3p1/1p5p/5rp1/5P2/P1N3K1/1P6/R7 w - - 0 30": {
+      "current": {
+        "fixed": {
+          "wall_ms": 49.027,
+          "nodes": 77395,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 140.934,
+          "nodes": 77395,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 32.271,
+          "nodes": 56217,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.008,
+          "nodes": 56217,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 6.175,
+          "nodes": 430,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+237), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.68,
+          "nodes": 149988,
+          "depth": 17,
+          "move": "f4g5",
+          "score": "PovScore(Cp(+136), WHITE)",
+          "teacher_loss_cp": 60
+        }
+      }
+    },
+    "2kr4/pbp2p1p/1pn5/2p1P1pP/4PP2/N1PrB1P1/PP3K2/R6R w - - 5 18": {
+      "current": {
+        "fixed": {
+          "wall_ms": 254.127,
+          "nodes": 396495,
+          "depth": 7,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+50), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.34,
+          "nodes": 133213,
+          "depth": 6,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+63), WHITE)",
+          "teacher_loss_cp": 158
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 598.183,
+          "nodes": 339789,
+          "depth": 7,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+50), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.247,
+          "nodes": 119272,
+          "depth": 6,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+63), WHITE)",
+          "teacher_loss_cp": 158
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 11.713,
+          "nodes": 6844,
+          "depth": 7,
+          "move": "h1e1",
+          "score": "PovScore(Cp(-9), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 147.588,
+          "nodes": 146274,
+          "depth": 14,
+          "move": "a1e1",
+          "score": "PovScore(Cp(+55), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r4rk1/1p2bppp/p3p3/qB1pPn2/Nn1P4/P2Q3P/1P1B1PP1/R4RK1 w - - 0 17": {
+      "current": {
+        "fixed": {
+          "wall_ms": 263.581,
+          "nodes": 382766,
+          "depth": 7,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-36), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 140.906,
+          "nodes": 117596,
+          "depth": 6,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-30), WHITE)",
+          "teacher_loss_cp": 19
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 189.797,
+          "nodes": 260504,
+          "depth": 7,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-36), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.062,
+          "nodes": 90216,
+          "depth": 6,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-30), WHITE)",
+          "teacher_loss_cp": 19
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 5.543,
+          "nodes": 717,
+          "depth": 7,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-30), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.41,
+          "nodes": 148662,
+          "depth": 15,
+          "move": "a3b4",
+          "score": "PovScore(Cp(-34), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "2rr2k1/p4pp1/1q2p2p/8/P3P3/3b3P/1B3QP1/3RN1K1 w - - 0 28": {
+      "current": {
+        "fixed": {
+          "wall_ms": 45.05,
+          "nodes": 65632,
+          "depth": 7,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.021,
+          "nodes": 177143,
+          "depth": 8,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)",
+          "teacher_loss_cp": 32
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 37.25,
+          "nodes": 51600,
+          "depth": 7,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.453,
+          "nodes": 141167,
+          "depth": 8,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)",
+          "teacher_loss_cp": 32
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 6.397,
+          "nodes": 1458,
+          "depth": 7,
+          "move": "f2b6",
+          "score": "PovScore(Cp(-180), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 146.029,
+          "nodes": 159147,
+          "depth": 20,
+          "move": "f2b6",
+          "score": "PovScore(Cp(-161), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r1b2rk1/5pbn/3p2p1/p1pPp2N/NpP1P2q/1P1BB2P/P1Q2P2/2K3RR b - - 0 19": {
+      "current": {
+        "fixed": {
+          "wall_ms": 316.421,
+          "nodes": 269905,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.132,
+          "nodes": 85028,
+          "depth": 6,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 223.291,
+          "nodes": 179342,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.213,
+          "nodes": 67864,
+          "depth": 6,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 5.975,
+          "nodes": 1623,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-103), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 153.675,
+          "nodes": 133191,
+          "depth": 16,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-7), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r2qr1k1/pp2bp1p/2p1b1p1/P3P3/3P1PP1/4B3/6BP/R2Q1RK1 w - - 1 21": {
+      "current": {
+        "fixed": {
+          "wall_ms": 655.179,
+          "nodes": 780113,
+          "depth": 7,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+20), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.923,
+          "nodes": 76860,
+          "depth": 5,
+          "move": "d1e2",
+          "score": "PovScore(Cp(+18), WHITE)",
+          "teacher_loss_cp": 136
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 678.368,
+          "nodes": 683636,
+          "depth": 7,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+20), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 160.689,
+          "nodes": 68399,
+          "depth": 5,
+          "move": "d1e2",
+          "score": "PovScore(Cp(+18), WHITE)",
+          "teacher_loss_cp": 136
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 10.917,
+          "nodes": 921,
+          "depth": 7,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+209), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 172.309,
+          "nodes": 40927,
+          "depth": 14,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+138), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r1b1k1nr/ppq1ppbp/3p4/2pPn2p/2N1PN2/2P5/PP3PP1/R1BQKB1R b KQkq - 7 10": {
+      "current": {
+        "fixed": {
+          "wall_ms": 599.976,
+          "nodes": 406529,
+          "depth": 7,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-109), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 145.991,
+          "nodes": 124625,
+          "depth": 6,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-132), BLACK)",
+          "teacher_loss_cp": 157
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 711.829,
+          "nodes": 325115,
+          "depth": 7,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-109), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 151.478,
+          "nodes": 31742,
+          "depth": 5,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-123), BLACK)",
+          "teacher_loss_cp": 157
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 32.356,
+          "nodes": 2757,
+          "depth": 7,
+          "move": "e5c4",
+          "score": "PovScore(Cp(-195), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 166.908,
+          "nodes": 58065,
+          "depth": 16,
+          "move": "e5c4",
+          "score": "PovScore(Cp(-111), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "rnbq1rk1/p2nbp1p/1p2p1p1/1B1pN3/3P1P2/4P3/PPQB2PP/RN3RK1 b - - 1 11": {
+      "current": {
+        "fixed": {
+          "wall_ms": 531.977,
+          "nodes": 356031,
+          "depth": 7,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+32), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.396,
+          "nodes": 26338,
+          "depth": 5,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+12), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 332.429,
+          "nodes": 308543,
+          "depth": 7,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+32), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 155.409,
+          "nodes": 23447,
+          "depth": 5,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+12), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 19.028,
+          "nodes": 5266,
+          "depth": 7,
+          "move": "c8b7",
+          "score": "PovScore(Cp(-46), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 159.767,
+          "nodes": 41132,
+          "depth": 15,
+          "move": "d7e5",
+          "score": "PovScore(Cp(-24), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "rn2r1k1/pp3ppp/2pp1n2/2b5/4P3/2N3PP/PP2KPB1/R1BR4 b - - 2 15": {
+      "current": {
+        "fixed": {
+          "wall_ms": 1327.307,
+          "nodes": 681123,
+          "depth": 7,
+          "move": "c5b4",
+          "score": "PovScore(Cp(+150), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 142.394,
+          "nodes": 140691,
+          "depth": 6,
+          "move": "d6d5",
+          "score": "PovScore(Cp(+181), BLACK)",
+          "teacher_loss_cp": 63
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 614.911,
+          "nodes": 568028,
+          "depth": 7,
+          "move": "c5b4",
+          "score": "PovScore(Cp(+150), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 142.956,
+          "nodes": 118741,
+          "depth": 6,
+          "move": "d6d5",
+          "score": "PovScore(Cp(+181), BLACK)",
+          "teacher_loss_cp": 63
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 10.297,
+          "nodes": 1417,
+          "depth": 7,
+          "move": "d6d5",
+          "score": "PovScore(Cp(+126), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 159.886,
+          "nodes": 69995,
+          "depth": 13,
+          "move": "b8d7",
+          "score": "PovScore(Cp(+85), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "1r1r2k1/p4p2/1pp1b1p1/N3b3/7P/P1BBPPn1/1PK5/3R2R1 b - - 1 24": {
+      "current": {
+        "fixed": {
+          "wall_ms": 547.008,
+          "nodes": 443815,
+          "depth": 7,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+46), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.182,
+          "nodes": 131439,
+          "depth": 6,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+81), BLACK)",
+          "teacher_loss_cp": 21
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 364.445,
+          "nodes": 301714,
+          "depth": 7,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+46), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 144.385,
+          "nodes": 98249,
+          "depth": 6,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+81), BLACK)",
+          "teacher_loss_cp": 21
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 31.814,
+          "nodes": 7467,
+          "depth": 7,
+          "move": "b6a5",
+          "score": "PovScore(Cp(-91), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 145.44,
+          "nodes": 134035,
+          "depth": 18,
+          "move": "b6a5",
+          "score": "PovScore(Cp(-28), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r3k2r/1pn1pp2/p1p2bp1/3p1b1p/1PPP1P2/1P1BPNPP/3BK3/R6R w kq - 4 20": {
+      "current": {
+        "fixed": {
+          "wall_ms": 164.446,
+          "nodes": 208868,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 143.322,
+          "nodes": 53139,
+          "depth": 6,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+54), WHITE)",
+          "teacher_loss_cp": 15
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 171.224,
+          "nodes": 172939,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 145.05,
+          "nodes": 172939,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)",
+          "teacher_loss_cp": 15
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 13.211,
+          "nodes": 4469,
+          "depth": 7,
+          "move": "a1b1",
+          "score": "PovScore(Cp(+12), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 148.513,
+          "nodes": 124758,
+          "depth": 13,
+          "move": "d2c3",
+          "score": "PovScore(Cp(+2), WHITE)",
+          "teacher_loss_cp": 4
+        }
+      }
+    },
+    "4rbk1/2qn1pp1/2b2n1p/1ppppN2/1P2P3/2PPB2P/2NQBPP1/R5K1 w - - 4 21": {
+      "current": {
+        "fixed": {
+          "wall_ms": 1418.672,
+          "nodes": 1634126,
+          "depth": 7,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 146.118,
+          "nodes": 46038,
+          "depth": 4,
+          "move": "b4c5",
+          "score": "PovScore(Cp(-2), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 1175.993,
+          "nodes": 1244965,
+          "depth": 7,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 148.274,
+          "nodes": 40666,
+          "depth": 4,
+          "move": "b4c5",
+          "score": "PovScore(Cp(-2), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 17.659,
+          "nodes": 784,
+          "depth": 7,
+          "move": "b4c5",
+          "score": "PovScore(Cp(-1), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 157.98,
+          "nodes": 31344,
+          "depth": 12,
+          "move": "e3h6",
+          "score": "PovScore(Cp(-1), WHITE)",
+          "teacher_loss_cp": 45
+        }
+      }
+    },
+    "5r2/p1p3k1/1p3bp1/3P4/2P1p1R1/P7/1PK3Br/4R3 b - - 11 29": {
+      "current": {
+        "fixed": {
+          "wall_ms": 517.393,
+          "nodes": 505713,
+          "depth": 7,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+214), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.122,
+          "nodes": 178998,
+          "depth": 6,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+198), BLACK)",
+          "teacher_loss_cp": 27
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 517.395,
+          "nodes": 394117,
+          "depth": 7,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+214), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.37,
+          "nodes": 144674,
+          "depth": 6,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+198), BLACK)",
+          "teacher_loss_cp": 27
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 20.708,
+          "nodes": 702,
+          "depth": 7,
+          "move": "f6e5",
+          "score": "PovScore(Cp(+126), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 150.179,
+          "nodes": 140246,
+          "depth": 13,
+          "move": "f8e8",
+          "score": "PovScore(Cp(+66), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "4r1k1/Q3P1p1/2p1q3/2pp3p/P4P2/6P1/2P4P/5RK1 w - - 0 30": {
+      "current": {
+        "fixed": {
+          "wall_ms": 77.395,
+          "nodes": 126794,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.355,
+          "nodes": 126794,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 62.648,
+          "nodes": 95750,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.36,
+          "nodes": 95750,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 6.29,
+          "nodes": 879,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+149), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.987,
+          "nodes": 134888,
+          "depth": 16,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+124), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r1bqk2r/pp2bppp/2n5/3pP3/6n1/2NQ1N1P/PP3PP1/R1B1KB1R b KQkq - 0 10": {
+      "current": {
+        "fixed": {
+          "wall_ms": 926.896,
+          "nodes": 783447,
+          "depth": 7,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+42), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 144.816,
+          "nodes": 48723,
+          "depth": 5,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+18), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "compact": {
+        "fixed": {
+          "wall_ms": 431.176,
+          "nodes": 536790,
+          "depth": 7,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+42), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.086,
+          "nodes": 160515,
+          "depth": 6,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+51), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "stockfish": {
+        "fixed": {
+          "wall_ms": 6.998,
+          "nodes": 965,
+          "depth": 7,
+          "move": "d5d4",
+          "score": "PovScore(Cp(0), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 146.402,
+          "nodes": 116095,
+          "depth": 18,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+3), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    }
+  }
+}

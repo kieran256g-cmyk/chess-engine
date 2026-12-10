@@ -3,5 +3,9 @@
   "opening_book": "opening/book-expanded.json",
   "opening_max_plies": 24,
   "aggressive": true,
-  "value_head": "model/neural-value-sound.json"
+  "value_head": "model/neural-value-sound.json",
+  "score_cache": true,
+  "compact_score_cache": true,
+  "deep_ordering": true,
+  "root_probe": true
 }

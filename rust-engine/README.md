@@ -52,3 +52,5 @@ Optional forced-mate search: see [MATE-PROOF.md](MATE-PROOF.md).
 Search speed and model experiments: [SPEED-AND-MODELS.md](SPEED-AND-MODELS.md).
 
 Neural value evaluator: [VALUE-MODEL.md](VALUE-MODEL.md).
+
+Faster deep-search presets: [DEEP-SEARCH-UPGRADE.md](DEEP-SEARCH-UPGRADE.md).

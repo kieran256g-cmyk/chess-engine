@@ -1,0 +1,1199 @@
+{
+  "positions": 22,
+  "depth": 7,
+  "ms": 140,
+  "summary": {
+    "original": {
+      "median_ms_at_depth": 323.57,
+      "p90_ms_at_depth": 796.91,
+      "median_nodes_at_depth": 415325.0,
+      "median_depth_at_ms": 6.0,
+      "mean_teacher_loss_at_ms_cp": 35.95,
+      "moves_losing_150cp_at_ms": 2
+    },
+    "combined": {
+      "median_ms_at_depth": 245.39,
+      "p90_ms_at_depth": 577.4,
+      "median_nodes_at_depth": 332452.0,
+      "median_depth_at_ms": 6.0,
+      "mean_teacher_loss_at_ms_cp": 31.23,
+      "moves_losing_150cp_at_ms": 2
+    },
+    "ordering_probe": {
+      "median_ms_at_depth": 177.9,
+      "p90_ms_at_depth": 339.71,
+      "median_nodes_at_depth": 255670.0,
+      "median_depth_at_ms": 6.0,
+      "mean_teacher_loss_at_ms_cp": 25.41,
+      "moves_losing_150cp_at_ms": 2
+    }
+  },
+  "results": {
+    "1r1k3r/pb1pbQ1p/5p2/2qBp3/1p1nP3/4N3/PPP2PPP/2KR2NR w - - 1 19": {
+      "original": {
+        "fixed": {
+          "wall_ms": 800.323,
+          "nodes": 1091757,
+          "depth": 7,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+180), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.117,
+          "nodes": 82884,
+          "depth": 5,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+192), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 555.849,
+          "nodes": 931989,
+          "depth": 7,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+180), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 145.384,
+          "nodes": 72268,
+          "depth": 5,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+192), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 338.417,
+          "nodes": 529461,
+          "depth": 7,
+          "move": "d1d2",
+          "score": "PovScore(Cp(+192), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 146.133,
+          "nodes": 53060,
+          "depth": 5,
+          "move": "d5b7",
+          "score": "PovScore(Cp(+192), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "1B4k1/1bp3p1/1p5p/5rp1/5P2/P1N3K1/1P6/R7 w - - 0 30": {
+      "original": {
+        "fixed": {
+          "wall_ms": 50.971,
+          "nodes": 77395,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.326,
+          "nodes": 77395,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 62.116,
+          "nodes": 56217,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+292), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.772,
+          "nodes": 251059,
+          "depth": 8,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+303), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 36.591,
+          "nodes": 63532,
+          "depth": 7,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+291), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.151,
+          "nodes": 195265,
+          "depth": 8,
+          "move": "b8c7",
+          "score": "PovScore(Cp(+317), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "2kr4/pbp2p1p/1pn5/2p1P1pP/4PP2/N1PrB1P1/PP3K2/R6R w - - 5 18": {
+      "original": {
+        "fixed": {
+          "wall_ms": 296.709,
+          "nodes": 396495,
+          "depth": 7,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+50), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.299,
+          "nodes": 133213,
+          "depth": 6,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+63), WHITE)",
+          "teacher_loss_cp": 158
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 218.883,
+          "nodes": 339789,
+          "depth": 7,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+50), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.081,
+          "nodes": 119272,
+          "depth": 6,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+63), WHITE)",
+          "teacher_loss_cp": 158
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 142.451,
+          "nodes": 244873,
+          "depth": 7,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+50), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.087,
+          "nodes": 111047,
+          "depth": 6,
+          "move": "h5h6",
+          "score": "PovScore(Cp(+63), WHITE)",
+          "teacher_loss_cp": 158
+        }
+      }
+    },
+    "r4rk1/1p2bppp/p3p3/qB1pPn2/Nn1P4/P2Q3P/1P1B1PP1/R4RK1 w - - 0 17": {
+      "original": {
+        "fixed": {
+          "wall_ms": 329.95,
+          "nodes": 382766,
+          "depth": 7,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-36), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 146.535,
+          "nodes": 117596,
+          "depth": 6,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-30), WHITE)",
+          "teacher_loss_cp": 19
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 282.583,
+          "nodes": 260504,
+          "depth": 7,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-36), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 143.544,
+          "nodes": 90216,
+          "depth": 6,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-30), WHITE)",
+          "teacher_loss_cp": 19
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 215.413,
+          "nodes": 260110,
+          "depth": 7,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-36), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.248,
+          "nodes": 88430,
+          "depth": 6,
+          "move": "d2b4",
+          "score": "PovScore(Cp(-30), WHITE)",
+          "teacher_loss_cp": 19
+        }
+      }
+    },
+    "2rr2k1/p4pp1/1q2p2p/8/P3P3/3b3P/1B3QP1/3RN1K1 w - - 0 28": {
+      "original": {
+        "fixed": {
+          "wall_ms": 43.587,
+          "nodes": 65632,
+          "depth": 7,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.064,
+          "nodes": 177143,
+          "depth": 8,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 53.735,
+          "nodes": 51600,
+          "depth": 7,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.52,
+          "nodes": 141167,
+          "depth": 8,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 50.928,
+          "nodes": 47684,
+          "depth": 7,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 142.16,
+          "nodes": 134874,
+          "depth": 8,
+          "move": "d1d3",
+          "score": "PovScore(Cp(+19), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r1b2rk1/5pbn/3p2p1/p1pPp2N/NpP1P2q/1P1BB2P/P1Q2P2/2K3RR b - - 0 19": {
+      "original": {
+        "fixed": {
+          "wall_ms": 196.038,
+          "nodes": 269905,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.027,
+          "nodes": 85028,
+          "depth": 6,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 140.822,
+          "nodes": 179342,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 144.941,
+          "nodes": 179342,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 113.74,
+          "nodes": 174092,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.032,
+          "nodes": 174092,
+          "depth": 7,
+          "move": "h4h5",
+          "score": "PovScore(Cp(-49), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r2qr1k1/pp2bp1p/2p1b1p1/P3P3/3P1PP1/4B3/6BP/R2Q1RK1 w - - 1 21": {
+      "original": {
+        "fixed": {
+          "wall_ms": 863.542,
+          "nodes": 780113,
+          "depth": 7,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+20), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.408,
+          "nodes": 76860,
+          "depth": 5,
+          "move": "d1e2",
+          "score": "PovScore(Cp(+18), WHITE)",
+          "teacher_loss_cp": 136
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 514.409,
+          "nodes": 683636,
+          "depth": 7,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+20), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 140.972,
+          "nodes": 68399,
+          "depth": 5,
+          "move": "d1e2",
+          "score": "PovScore(Cp(+18), WHITE)",
+          "teacher_loss_cp": 136
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 242.242,
+          "nodes": 375364,
+          "depth": 7,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+39), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.131,
+          "nodes": 131964,
+          "depth": 6,
+          "move": "a5a6",
+          "score": "PovScore(Cp(+13), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r1b1k1nr/ppq1ppbp/3p4/2pPn2p/2N1PN2/2P5/PP3PP1/R1BQKB1R b KQkq - 7 10": {
+      "original": {
+        "fixed": {
+          "wall_ms": 341.801,
+          "nodes": 406529,
+          "depth": 7,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-109), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.039,
+          "nodes": 124625,
+          "depth": 6,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-132), BLACK)",
+          "teacher_loss_cp": 157
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 351.554,
+          "nodes": 325115,
+          "depth": 7,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-109), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 143.812,
+          "nodes": 102423,
+          "depth": 6,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-132), BLACK)",
+          "teacher_loss_cp": 157
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 439.323,
+          "nodes": 251230,
+          "depth": 7,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-91), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.363,
+          "nodes": 85344,
+          "depth": 6,
+          "move": "g8f6",
+          "score": "PovScore(Cp(-132), BLACK)",
+          "teacher_loss_cp": 157
+        }
+      }
+    },
+    "rnbq1rk1/p2nbp1p/1p2p1p1/1B1pN3/3P1P2/4P3/PPQB2PP/RN3RK1 b - - 1 11": {
+      "original": {
+        "fixed": {
+          "wall_ms": 253.777,
+          "nodes": 356031,
+          "depth": 7,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+32), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.263,
+          "nodes": 82066,
+          "depth": 6,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+23), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 213.344,
+          "nodes": 308543,
+          "depth": 7,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+32), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.451,
+          "nodes": 74072,
+          "depth": 6,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+23), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 138.04,
+          "nodes": 190307,
+          "depth": 7,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+32), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 140.864,
+          "nodes": 190307,
+          "depth": 7,
+          "move": "d7e5",
+          "score": "PovScore(Cp(+32), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "rn2r1k1/pp3ppp/2pp1n2/2b5/4P3/2N3PP/PP2KPB1/R1BR4 b - - 2 15": {
+      "original": {
+        "fixed": {
+          "wall_ms": 639.939,
+          "nodes": 681123,
+          "depth": 7,
+          "move": "c5b4",
+          "score": "PovScore(Cp(+150), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.324,
+          "nodes": 140691,
+          "depth": 6,
+          "move": "d6d5",
+          "score": "PovScore(Cp(+181), BLACK)",
+          "teacher_loss_cp": 63
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 321.457,
+          "nodes": 568028,
+          "depth": 7,
+          "move": "c5b4",
+          "score": "PovScore(Cp(+150), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.125,
+          "nodes": 118741,
+          "depth": 6,
+          "move": "d6d5",
+          "score": "PovScore(Cp(+181), BLACK)",
+          "teacher_loss_cp": 63
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 219.617,
+          "nodes": 384377,
+          "depth": 7,
+          "move": "c5b4",
+          "score": "PovScore(Cp(+150), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.169,
+          "nodes": 100313,
+          "depth": 6,
+          "move": "d6d5",
+          "score": "PovScore(Cp(+181), BLACK)",
+          "teacher_loss_cp": 63
+        }
+      }
+    },
+    "1r1r2k1/p4p2/1pp1b1p1/N3b3/7P/P1BBPPn1/1PK5/3R2R1 b - - 1 24": {
+      "original": {
+        "fixed": {
+          "wall_ms": 308.957,
+          "nodes": 443815,
+          "depth": 7,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+46), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 146.257,
+          "nodes": 131439,
+          "depth": 6,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+81), BLACK)",
+          "teacher_loss_cp": 21
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 175.829,
+          "nodes": 301714,
+          "depth": 7,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+46), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 166.928,
+          "nodes": 27323,
+          "depth": 5,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+18), BLACK)",
+          "teacher_loss_cp": 21
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 197.028,
+          "nodes": 277774,
+          "depth": 7,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+46), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 149.9,
+          "nodes": 96748,
+          "depth": 6,
+          "move": "e5c3",
+          "score": "PovScore(Cp(+81), BLACK)",
+          "teacher_loss_cp": 21
+        }
+      }
+    },
+    "r3k2r/1pn1pp2/p1p2bp1/3p1b1p/1PPP1P2/1P1BPNPP/3BK3/R6R w kq - 4 20": {
+      "original": {
+        "fixed": {
+          "wall_ms": 150.882,
+          "nodes": 208868,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.256,
+          "nodes": 53139,
+          "depth": 6,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+54), WHITE)",
+          "teacher_loss_cp": 15
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 120.856,
+          "nodes": 172939,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.399,
+          "nodes": 172939,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)",
+          "teacher_loss_cp": 15
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 106.107,
+          "nodes": 126747,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.186,
+          "nodes": 126747,
+          "depth": 7,
+          "move": "d3f5",
+          "score": "PovScore(Cp(+33), WHITE)",
+          "teacher_loss_cp": 15
+        }
+      }
+    },
+    "4rbk1/2qn1pp1/2b2n1p/1ppppN2/1P2P3/2PPB2P/2NQBPP1/R5K1 w - - 4 21": {
+      "original": {
+        "fixed": {
+          "wall_ms": 1421.34,
+          "nodes": 1634126,
+          "depth": 7,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.128,
+          "nodes": 122133,
+          "depth": 5,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 732.99,
+          "nodes": 1244965,
+          "depth": 7,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.429,
+          "nodes": 98364,
+          "depth": 5,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 648.422,
+          "nodes": 1045901,
+          "depth": 7,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-29), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.194,
+          "nodes": 80874,
+          "depth": 5,
+          "move": "e4d5",
+          "score": "PovScore(Cp(-27), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "5r2/p1p3k1/1p3bp1/3P4/2P1p1R1/P7/1PK3Br/4R3 b - - 11 29": {
+      "original": {
+        "fixed": {
+          "wall_ms": 317.195,
+          "nodes": 505713,
+          "depth": 7,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+214), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.216,
+          "nodes": 178998,
+          "depth": 6,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+198), BLACK)",
+          "teacher_loss_cp": 27
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 579.794,
+          "nodes": 394117,
+          "depth": 7,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+214), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.089,
+          "nodes": 144674,
+          "depth": 6,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+198), BLACK)",
+          "teacher_loss_cp": 27
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 158.612,
+          "nodes": 275370,
+          "depth": 7,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+170), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.128,
+          "nodes": 115018,
+          "depth": 6,
+          "move": "f6h4",
+          "score": "PovScore(Cp(+198), BLACK)",
+          "teacher_loss_cp": 27
+        }
+      }
+    },
+    "4r1k1/Q3P1p1/2p1q3/2pp3p/P4P2/6P1/2P4P/5RK1 w - - 0 30": {
+      "original": {
+        "fixed": {
+          "wall_ms": 82.346,
+          "nodes": 126794,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.223,
+          "nodes": 126794,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 52.423,
+          "nodes": 95750,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.212,
+          "nodes": 95750,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 47.314,
+          "nodes": 83120,
+          "depth": 7,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+170), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.257,
+          "nodes": 257040,
+          "depth": 8,
+          "move": "a7c5",
+          "score": "PovScore(Cp(+187), WHITE)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r1bqk2r/pp2bppp/2n5/3pP3/6n1/2NQ1N1P/PP3PP1/R1B1KB1R b KQkq - 0 10": {
+      "original": {
+        "fixed": {
+          "wall_ms": 697.065,
+          "nodes": 783447,
+          "depth": 7,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+42), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.554,
+          "nodes": 48723,
+          "depth": 5,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+18), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 342.736,
+          "nodes": 536790,
+          "depth": 7,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+42), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.675,
+          "nodes": 160515,
+          "depth": 6,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+51), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 339.852,
+          "nodes": 495990,
+          "depth": 7,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+42), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 142.027,
+          "nodes": 144561,
+          "depth": 6,
+          "move": "d5d4",
+          "score": "PovScore(Cp(+51), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "r2qkb1r/p2bpppp/7n/3QP3/8/2N5/PP3PPP/R1B1K1NR b KQkq - 0 10": {
+      "original": {
+        "fixed": {
+          "wall_ms": 360.789,
+          "nodes": 424121,
+          "depth": 7,
+          "move": "d7e6",
+          "score": "PovScore(Cp(-88), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 149.79,
+          "nodes": 108769,
+          "depth": 6,
+          "move": "g7g6",
+          "score": "PovScore(Cp(-68), BLACK)",
+          "teacher_loss_cp": 98
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 245.414,
+          "nodes": 362952,
+          "depth": 7,
+          "move": "d7e6",
+          "score": "PovScore(Cp(-88), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 155.877,
+          "nodes": 27039,
+          "depth": 5,
+          "move": "h6f5",
+          "score": "PovScore(Cp(-67), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 158.775,
+          "nodes": 232581,
+          "depth": 7,
+          "move": "g7g6",
+          "score": "PovScore(Cp(-99), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 182.037,
+          "nodes": 6637,
+          "depth": 4,
+          "move": "h6f5",
+          "score": "PovScore(Cp(-78), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "1r6/2p2p2/3kpp2/rP6/1R1P3p/5P2/5KPP/1R6 b - - 0 30": {
+      "original": {
+        "fixed": {
+          "wall_ms": 151.016,
+          "nodes": 222476,
+          "depth": 7,
+          "move": "h4h3",
+          "score": "PovScore(Cp(+65), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 145.775,
+          "nodes": 222476,
+          "depth": 7,
+          "move": "h4h3",
+          "score": "PovScore(Cp(+65), BLACK)",
+          "teacher_loss_cp": 74
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 89.936,
+          "nodes": 172933,
+          "depth": 7,
+          "move": "h4h3",
+          "score": "PovScore(Cp(+65), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 144.342,
+          "nodes": 172933,
+          "depth": 7,
+          "move": "h4h3",
+          "score": "PovScore(Cp(+65), BLACK)",
+          "teacher_loss_cp": 74
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 59.374,
+          "nodes": 87555,
+          "depth": 7,
+          "move": "a5a2",
+          "score": "PovScore(Cp(+65), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.421,
+          "nodes": 219850,
+          "depth": 8,
+          "move": "a5a2",
+          "score": "PovScore(Cp(+106), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "1r4k1/p3qp1b/Q2np3/3p3p/3P2p1/1P2P1P1/P1B2PNP/2R3K1 b - - 2 28": {
+      "original": {
+        "fixed": {
+          "wall_ms": 208.807,
+          "nodes": 318723,
+          "depth": 7,
+          "move": "h7c2",
+          "score": "PovScore(Cp(-189), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.186,
+          "nodes": 113167,
+          "depth": 6,
+          "move": "h7c2",
+          "score": "PovScore(Cp(-164), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 171.293,
+          "nodes": 275310,
+          "depth": 7,
+          "move": "h7c2",
+          "score": "PovScore(Cp(-189), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.337,
+          "nodes": 99898,
+          "depth": 6,
+          "move": "h7c2",
+          "score": "PovScore(Cp(-164), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 127.502,
+          "nodes": 211112,
+          "depth": 7,
+          "move": "b8b6",
+          "score": "PovScore(Cp(-189), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 140.995,
+          "nodes": 211112,
+          "depth": 7,
+          "move": "b8b6",
+          "score": "PovScore(Cp(-189), BLACK)",
+          "teacher_loss_cp": 82
+        }
+      }
+    },
+    "r2qkb1r/1p1b1ppp/8/p1npP3/3N4/P1Q1P3/1P1B1PPP/R3KB1R b KQkq - 3 12": {
+      "original": {
+        "fixed": {
+          "wall_ms": 766.211,
+          "nodes": 923681,
+          "depth": 7,
+          "move": "f8e7",
+          "score": "PovScore(Cp(-29), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.11,
+          "nodes": 90940,
+          "depth": 5,
+          "move": "f8e7",
+          "score": "PovScore(Cp(-29), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 636.185,
+          "nodes": 835229,
+          "depth": 7,
+          "move": "f8e7",
+          "score": "PovScore(Cp(-29), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 143.933,
+          "nodes": 81199,
+          "depth": 5,
+          "move": "f8e7",
+          "score": "PovScore(Cp(-29), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 298.87,
+          "nodes": 439270,
+          "depth": 7,
+          "move": "f8e7",
+          "score": "PovScore(Cp(-29), BLACK)"
+        },
+        "timed": {
+          "wall_ms": 141.185,
+          "nodes": 126710,
+          "depth": 6,
+          "move": "f8e7",
+          "score": "PovScore(Cp(-23), BLACK)",
+          "teacher_loss_cp": 0
+        }
+      }
+    },
+    "3r2k1/1p1nqppp/p1p1b3/4p1P1/4P3/1PN1Q2P/P1P1BP2/2K4R w - - 1 24": {
+      "original": {
+        "fixed": {
+          "wall_ms": 652.384,
+          "nodes": 779361,
+          "depth": 7,
+          "move": "c1b1",
+          "score": "PovScore(Cp(-62), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.096,
+          "nodes": 65709,
+          "depth": 5,
+          "move": "c1b2",
+          "score": "PovScore(Cp(-73), WHITE)",
+          "teacher_loss_cp": 18
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 471.026,
+          "nodes": 717210,
+          "depth": 7,
+          "move": "c1b1",
+          "score": "PovScore(Cp(-62), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 140.836,
+          "nodes": 230045,
+          "depth": 6,
+          "move": "c1b1",
+          "score": "PovScore(Cp(-42), WHITE)",
+          "teacher_loss_cp": 12
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 285.576,
+          "nodes": 438671,
+          "depth": 7,
+          "move": "c1b1",
+          "score": "PovScore(Cp(-52), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 140.94,
+          "nodes": 202474,
+          "depth": 6,
+          "move": "c1b1",
+          "score": "PovScore(Cp(-42), WHITE)",
+          "teacher_loss_cp": 12
+        }
+      }
+    },
+    "r2r4/p2nkppp/1pbbp3/8/Pn2P3/1NNB1P2/1P1B2PP/1R1R2K1 w - - 2 20": {
+      "original": {
+        "fixed": {
+          "wall_ms": 340.939,
+          "nodes": 489224,
+          "depth": 7,
+          "move": "b3d4",
+          "score": "PovScore(Cp(+9), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 144.898,
+          "nodes": 121744,
+          "depth": 6,
+          "move": "b3d4",
+          "score": "PovScore(Cp(-4), WHITE)",
+          "teacher_loss_cp": 5
+        }
+      },
+      "combined": {
+        "fixed": {
+          "wall_ms": 245.37,
+          "nodes": 385935,
+          "depth": 7,
+          "move": "b3d4",
+          "score": "PovScore(Cp(+9), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.723,
+          "nodes": 100590,
+          "depth": 6,
+          "move": "b3d4",
+          "score": "PovScore(Cp(-4), WHITE)",
+          "teacher_loss_cp": 5
+        }
+      },
+      "ordering_probe": {
+        "fixed": {
+          "wall_ms": 283.985,
+          "nodes": 319249,
+          "depth": 7,
+          "move": "b3d4",
+          "score": "PovScore(Cp(+7), WHITE)"
+        },
+        "timed": {
+          "wall_ms": 141.27,
+          "nodes": 84434,
+          "depth": 6,
+          "move": "b3d4",
+          "score": "PovScore(Cp(-4), WHITE)",
+          "teacher_loss_cp": 5
+        }
+      }
+    }
+  }
+}
