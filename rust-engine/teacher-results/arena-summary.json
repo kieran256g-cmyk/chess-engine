@@ -1,0 +1,30 @@
+{
+  "matches": [
+    {
+      "challenger": "teacher-structure",
+      "incumbent": "original",
+      "wins": 2,
+      "draws": 6,
+      "losses": 18,
+      "unfinished": 2,
+      "completed": 26,
+      "points_pct": 19.2,
+      "ms_per_move": 55,
+      "ply_cap": 170
+    },
+    {
+      "challenger": "teacher-attack",
+      "incumbent": "original",
+      "wins": 4,
+      "draws": 5,
+      "losses": 18,
+      "unfinished": 1,
+      "completed": 27,
+      "points_pct": 24.1,
+      "ms_per_move": 55,
+      "ply_cap": 170
+    }
+  ],
+  "selected": "original",
+  "original_default_changed": false
+}

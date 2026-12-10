@@ -123,8 +123,9 @@ impl<'a> Search<'a> {
         if drawn(b, g.halfmove, &self.history) {
             return Some(best);
         }
+        let tactical = self.models.tactical_roots(b);
         for d in 1..=self.limits.depth {
-            match self.root(b, g.halfmove, d, best) {
+            match self.root(b, g.halfmove, d, best, tactical.as_deref()) {
                 Ok((s, m)) => {
                     best = m;
                     info(d, s, self.nodes, m);
@@ -152,7 +153,7 @@ impl<'a> Search<'a> {
     fn ordering(&self, b: &Board, moves: &mut [ChessMove], best: Option<ChessMove>, learned: bool) {
         let use_model = learned && self.models.can_rank();
         let score = if use_model {
-            self.models.evaluate(b)
+            self.models.ordering_eval(b)
         } else {
             0
         };
@@ -193,18 +194,45 @@ impl<'a> Search<'a> {
         clock: u16,
         depth: u8,
         prev: ChessMove,
+        tactical: Option<&[(ChessMove, bool)]>,
     ) -> Result<(i32, ChessMove), ()> {
         self.visit()?;
-        let mut moves: Vec<_> = MoveGen::new_legal(b).collect();
-        self.ordering(b, &mut moves, (depth > 1).then_some(prev), true);
+        let moves: Vec<_> = match tactical {
+            Some(ranked) => {
+                let mut ranked = ranked.to_vec();
+                if depth > 1 {
+                    if let Some(i) = ranked.iter().position(|&(m, _)| m == prev) {
+                        ranked[..=i].rotate_right(1);
+                    }
+                }
+                ranked
+            }
+            None => {
+                let mut legal: Vec<_> = MoveGen::new_legal(b).collect();
+                self.ordering(b, &mut legal, (depth > 1).then_some(prev), true);
+                legal.into_iter().map(|m| (m, false)).collect()
+            }
+        };
         let mut best = prev;
         let mut alpha = -INF;
-        for m in moves {
+        for (m, danger) in moves {
             let child = b.make_move_new(m);
+            let next = next_clock(b, m, clock);
             self.history.push(child.get_hash());
-            let result = self.negamax(&child, next_clock(b, m, clock), depth - 1, 1, -INF, -alpha);
+            let result = (|| {
+                let score = -self.negamax(&child, next, depth - 1, 1, -INF, -alpha)?;
+                if self.config.tactical_verify
+                    && danger
+                    && depth >= 3
+                    && score > alpha
+                    && score.abs() < MATE - 100
+                {
+                    return Ok(-self.negamax(&child, next, depth, 1, -INF, -alpha)?);
+                }
+                Ok(score)
+            })();
             self.history.pop();
-            let score = -result?;
+            let score: i32 = result?;
             if score > alpha {
                 alpha = score;
                 best = m;

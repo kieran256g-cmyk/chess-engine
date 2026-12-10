@@ -1,0 +1,17 @@
+[
+  {
+    "round": 1,
+    "champion_before": "champion-00.json",
+    "challenger": "round-01-challenger.json",
+    "wins": 10,
+    "draws": 21,
+    "losses": 15,
+    "unfinished": 2,
+    "completed": 46,
+    "win_pct": 21.739,
+    "promoted": false,
+    "stop_reason": "did not exceed 60% wins",
+    "champion_after": "champion-00.json",
+    "strongest_at_stop": "champion-00.json"
+  }
+]

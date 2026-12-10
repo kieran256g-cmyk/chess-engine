@@ -1,0 +1,67 @@
+{
+  "rounds": [
+    {
+      "challenger": "teacher-structure",
+      "incumbent": "original",
+      "wins": 2,
+      "draws": 6,
+      "losses": 18,
+      "unfinished": 2,
+      "completed": 26,
+      "points_pct": 19.2,
+      "ms_per_move": 55,
+      "ply_cap": 170
+    },
+    {
+      "challenger": "teacher-attack",
+      "incumbent": "original",
+      "wins": 4,
+      "draws": 5,
+      "losses": 18,
+      "unfinished": 1,
+      "completed": 27,
+      "points_pct": 24.1,
+      "ms_per_move": 55,
+      "ply_cap": 170
+    },
+    {
+      "challenger": "teacher-pairs",
+      "incumbent": "original",
+      "wins": 1,
+      "draws": 7,
+      "losses": 20,
+      "unfinished": 2,
+      "completed": 28,
+      "points_pct": 16.1,
+      "ms_per_move": 55,
+      "ply_cap": 170
+    },
+    {
+      "challenger": "teacher-fast-pairs",
+      "incumbent": "original",
+      "wins": 10,
+      "draws": 12,
+      "losses": 5,
+      "unfinished": 3,
+      "completed": 27,
+      "points_pct": 59.3,
+      "ms_per_move": 55,
+      "ply_cap": 170
+    },
+    {
+      "challenger": "teacher-fast-pairs",
+      "incumbent": "original",
+      "wins": 4,
+      "draws": 4,
+      "losses": 12,
+      "unfinished": 4,
+      "completed": 20,
+      "points_pct": 30.0,
+      "ms_per_move": 55,
+      "ply_cap": 180
+    }
+  ],
+  "selected": "original",
+  "fresh_starts_overlap_with_training": 0,
+  "original_default_changed": false
+}

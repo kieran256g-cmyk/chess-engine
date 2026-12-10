@@ -1,0 +1,9 @@
+{
+  "training": 4844,
+  "development": 869,
+  "fresh": 850,
+  "position_overlap": 0,
+  "fresh_game_seed": 2026121013,
+  "training_game_seed": 87123,
+  "fresh_keys_sha256": "821bc0429d264d8f9f7fb85a3e4506552b1a8a0c4dd263d8e18b7a3eea323547"
+}

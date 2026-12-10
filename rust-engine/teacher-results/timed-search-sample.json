@@ -1,0 +1,22 @@
+{
+  "original": {
+    "n": 21,
+    "median_nodes": 75560,
+    "median_depth": 6
+  },
+  "teacher-structure": {
+    "n": 21,
+    "median_nodes": 64982,
+    "median_depth": 6
+  },
+  "teacher-attack": {
+    "n": 21,
+    "median_nodes": 42598,
+    "median_depth": 5
+  },
+  "teacher-pairs": {
+    "n": 21,
+    "median_nodes": 57747,
+    "median_depth": 5
+  }
+}

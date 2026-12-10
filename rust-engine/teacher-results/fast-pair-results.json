@@ -1,0 +1,10 @@
+{
+  "fresh": {
+    "mae": 290.55,
+    "rmse": 363.01,
+    "large_errors_over_2": 516,
+    "endgame_mae": 271.23
+  },
+  "fresh_pair_accuracy": 0.4867,
+  "pairs": 150
+}

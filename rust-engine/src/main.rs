@@ -116,6 +116,7 @@ fn uci(c: Arc<Config>, models: Arc<Models>) -> io::Result<()> {
         match command {
             "uci" => println!("id name Kieran Chess Rust\nid author Kieran Greensmith\nuciok"),
             "isready" => println!("readyok"),
+            "eval" => println!("info string static_eval_cp {}", models.evaluate(&g.board)),
             "ucinewgame" => g = Game::new(Board::default(), 0),
             "position" => match position(tail) {
                 Ok(p) => g = p,
@@ -214,7 +215,8 @@ fn run() -> Result<(), String> {
         c.position_model.as_deref(),
         c.move_model.as_deref(),
         c.learned_ordering,
-    )?;
+    )?
+    .with_tactics(c.tactical_model.as_deref())?;
     if play {
         terminal(&c, &m)
     } else {

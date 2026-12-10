@@ -1,0 +1,2941 @@
+{
+  "summary": {
+    "tactical/standard/4": {
+      "n": 15,
+      "avg_regret": 262.5,
+      "median_nodes": 18093,
+      "median_wall_ms": 15.4,
+      "full_depth_count": 15
+    },
+    "tactical/standard/5": {
+      "n": 15,
+      "avg_regret": 70.5,
+      "median_nodes": 38889,
+      "median_wall_ms": 21.3,
+      "full_depth_count": 15
+    },
+    "tactical/standard/6": {
+      "n": 15,
+      "avg_regret": 41.8,
+      "median_nodes": 116895,
+      "median_wall_ms": 44.0,
+      "full_depth_count": 15
+    },
+    "tactical/standard/7": {
+      "n": 15,
+      "avg_regret": 18.1,
+      "median_nodes": 399156,
+      "median_wall_ms": 162.7,
+      "full_depth_count": 15
+    },
+    "tactical/standard/8": {
+      "n": 15,
+      "avg_regret": 6.1,
+      "median_nodes": 723818,
+      "median_wall_ms": 441.0,
+      "full_depth_count": 9
+    },
+    "tactical/tactics/4": {
+      "n": 15,
+      "avg_regret": 138.9,
+      "median_nodes": 22091,
+      "median_wall_ms": 10.7,
+      "full_depth_count": 15
+    },
+    "tactical/tactics/5": {
+      "n": 15,
+      "avg_regret": 71.7,
+      "median_nodes": 52490,
+      "median_wall_ms": 23.1,
+      "full_depth_count": 15
+    },
+    "tactical/tactics/6": {
+      "n": 15,
+      "avg_regret": 41.8,
+      "median_nodes": 158241,
+      "median_wall_ms": 60.5,
+      "full_depth_count": 15
+    },
+    "tactical/tactics/7": {
+      "n": 15,
+      "avg_regret": 16.9,
+      "median_nodes": 538771,
+      "median_wall_ms": 216.6,
+      "full_depth_count": 13
+    },
+    "tactical/tactics/8": {
+      "n": 15,
+      "avg_regret": 16.9,
+      "median_nodes": 584552,
+      "median_wall_ms": 463.5,
+      "full_depth_count": 6
+    },
+    "regular/standard/4": {
+      "n": 10,
+      "avg_regret": 33.9,
+      "median_nodes": 18889,
+      "median_wall_ms": 11.3,
+      "full_depth_count": 10
+    },
+    "regular/standard/5": {
+      "n": 10,
+      "avg_regret": 27.7,
+      "median_nodes": 48394,
+      "median_wall_ms": 21.5,
+      "full_depth_count": 10
+    },
+    "regular/standard/6": {
+      "n": 10,
+      "avg_regret": 8.4,
+      "median_nodes": 166233,
+      "median_wall_ms": 66.3,
+      "full_depth_count": 10
+    },
+    "regular/standard/7": {
+      "n": 10,
+      "avg_regret": 36,
+      "median_nodes": 617287,
+      "median_wall_ms": 238.6,
+      "full_depth_count": 9
+    },
+    "regular/standard/8": {
+      "n": 10,
+      "avg_regret": 50.7,
+      "median_nodes": 669436,
+      "median_wall_ms": 428.9,
+      "full_depth_count": 2
+    },
+    "regular/tactics/4": {
+      "n": 10,
+      "avg_regret": 24.3,
+      "median_nodes": 18889,
+      "median_wall_ms": 9.6,
+      "full_depth_count": 10
+    },
+    "regular/tactics/5": {
+      "n": 10,
+      "avg_regret": 27.7,
+      "median_nodes": 49847,
+      "median_wall_ms": 21.4,
+      "full_depth_count": 10
+    },
+    "regular/tactics/6": {
+      "n": 10,
+      "avg_regret": 18,
+      "median_nodes": 173488,
+      "median_wall_ms": 66.4,
+      "full_depth_count": 9
+    },
+    "regular/tactics/7": {
+      "n": 10,
+      "avg_regret": 24.6,
+      "median_nodes": 568675,
+      "median_wall_ms": 260.2,
+      "full_depth_count": 9
+    },
+    "regular/tactics/8": {
+      "n": 10,
+      "avg_regret": 39.3,
+      "median_nodes": 657530,
+      "median_wall_ms": 444.3,
+      "full_depth_count": 2
+    },
+    "all/standard/4": {
+      "n": 25,
+      "avg_regret": 171.1,
+      "median_nodes": 18093,
+      "median_wall_ms": 12.1,
+      "full_depth_count": 25
+    },
+    "all/standard/5": {
+      "n": 25,
+      "avg_regret": 53.4,
+      "median_nodes": 44495,
+      "median_wall_ms": 21.4,
+      "full_depth_count": 25
+    },
+    "all/standard/6": {
+      "n": 25,
+      "avg_regret": 28.4,
+      "median_nodes": 148906,
+      "median_wall_ms": 59.3,
+      "full_depth_count": 25
+    },
+    "all/standard/7": {
+      "n": 25,
+      "avg_regret": 25.2,
+      "median_nodes": 456300,
+      "median_wall_ms": 192.2,
+      "full_depth_count": 24
+    },
+    "all/standard/8": {
+      "n": 25,
+      "avg_regret": 24.0,
+      "median_nodes": 718833,
+      "median_wall_ms": 441.0,
+      "full_depth_count": 11
+    },
+    "all/tactics/4": {
+      "n": 25,
+      "avg_regret": 93.0,
+      "median_nodes": 19694,
+      "median_wall_ms": 10.2,
+      "full_depth_count": 25
+    },
+    "all/tactics/5": {
+      "n": 25,
+      "avg_regret": 54.1,
+      "median_nodes": 52490,
+      "median_wall_ms": 22.1,
+      "full_depth_count": 25
+    },
+    "all/tactics/6": {
+      "n": 25,
+      "avg_regret": 32.3,
+      "median_nodes": 161120,
+      "median_wall_ms": 66.2,
+      "full_depth_count": 24
+    },
+    "all/tactics/7": {
+      "n": 25,
+      "avg_regret": 20.0,
+      "median_nodes": 538771,
+      "median_wall_ms": 246.9,
+      "full_depth_count": 22
+    },
+    "all/tactics/8": {
+      "n": 25,
+      "avg_regret": 25.8,
+      "median_nodes": 607131,
+      "median_wall_ms": 462.9,
+      "full_depth_count": 8
+    }
+  },
+  "positions": [
+    {
+      "group": "tactical",
+      "position": "game 2, move 43",
+      "fen": "2R5/p4rk1/P4r1p/4Rp1b/2B5/1P2P1P1/5K2/8 b - - 0 43",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 4439,
+          "ms": 15.41,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 11418,
+          "ms": 8.62,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 31738,
+          "ms": 11.11,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 117907,
+          "ms": 60.57,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 331914,
+          "ms": 140.14,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 8356,
+          "ms": 10.69,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 21876,
+          "ms": 9.08,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 64420,
+          "ms": 27.7,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 268284,
+          "ms": 122.47,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 682122,
+          "ms": 230.75,
+          "move": "Rd7",
+          "sf_cp": -215,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 3, move 9",
+      "fen": "r2qkbnr/pp1bpp1p/6p1/1B6/3pp3/6PN/PPPPQP1P/R1B1K2R w KQkq - 0 9",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 8900,
+          "ms": 16.42,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 20281,
+          "ms": 21.34,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 83924,
+          "ms": 33.38,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 359855,
+          "ms": 150.82,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1013930,
+          "ms": 422.3,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 8894,
+          "ms": 5.03,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 20275,
+          "ms": 10.05,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 83678,
+          "ms": 34.0,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 359795,
+          "ms": 152.96,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 991416,
+          "ms": 414.21,
+          "move": "O-O",
+          "sf_cp": -596,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 5, move 28",
+      "fen": "r5k1/ppp3p1/6p1/2BPq2r/1PP4P/P1R3P1/5P2/3Q2K1 w - - 3 28",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 26399,
+          "ms": 24.07,
+          "move": "Qa1",
+          "sf_cp": -91,
+          "regret": 743
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 52230,
+          "ms": 23.59,
+          "move": "Qa1",
+          "sf_cp": -91,
+          "regret": 743
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 200039,
+          "ms": 77.38,
+          "move": "Bd4",
+          "sf_cp": 431,
+          "regret": 221
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 642879,
+          "ms": 285.72,
+          "move": "Re3",
+          "sf_cp": 652,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 642879,
+          "ms": 541.81,
+          "move": "Re3",
+          "sf_cp": 652,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 41013,
+          "ms": 14.4,
+          "move": "Qa1",
+          "sf_cp": -91,
+          "regret": 743
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 102796,
+          "ms": 40.08,
+          "move": "Rd3",
+          "sf_cp": 212,
+          "regret": 440
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 361916,
+          "ms": 117.49,
+          "move": "Bd4",
+          "sf_cp": 431,
+          "regret": 221
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 1194684,
+          "ms": 395.3,
+          "move": "Re3",
+          "sf_cp": 652,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 1194684,
+          "ms": 532.91,
+          "move": "Re3",
+          "sf_cp": 652,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 7, move 25",
+      "fen": "1n2kbr1/5p1p/2p1pR2/6pB/1pRP4/4P2P/rB4P1/6K1 w - - 0 25",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 25516,
+          "ms": 21.49,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 81394,
+          "ms": 29.12,
+          "move": "Rxf7",
+          "sf_cp": 254,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 185105,
+          "ms": 66.52,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 456300,
+          "ms": 182.29,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1084912,
+          "ms": 427.9,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 25516,
+          "ms": 9.52,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 96293,
+          "ms": 29.41,
+          "move": "Bc1",
+          "sf_cp": 19,
+          "regret": 235
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 247643,
+          "ms": 96.5,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 531957,
+          "ms": 216.57,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1164407,
+          "ms": 463.52,
+          "move": "Bxf7+",
+          "sf_cp": 248,
+          "regret": 6
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 9, move 18",
+      "fen": "r4rk1/pp3p1p/2n3b1/2bp2q1/2p5/P3P3/1P3PPQ/RNBB2KR w - - 1 18",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 55063,
+          "ms": 30.92,
+          "move": "b4",
+          "sf_cp": -457,
+          "regret": 207
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 104516,
+          "ms": 35.99,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 296285,
+          "ms": 87.19,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 1022005,
+          "ms": 335.29,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 1022005,
+          "ms": 348.62,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 77111,
+          "ms": 23.51,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 242904,
+          "ms": 103.73,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 552996,
+          "ms": 166.09,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 6,
+          "nodes": 552996,
+          "ms": 463.92,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 6,
+          "nodes": 552996,
+          "ms": 463.21,
+          "move": "Nc3",
+          "sf_cp": -250,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 10, move 10",
+      "fen": "rnbqkb1r/pp3pp1/3P3n/1NpPp3/2P2B1p/7N/PP3PPP/R2QKB1R b KQkq - 1 10",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 17643,
+          "ms": 18.97,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 30142,
+          "ms": 16.5,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 91707,
+          "ms": 44.02,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 270155,
+          "ms": 113.54,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1016809,
+          "ms": 441.03,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 25064,
+          "ms": 16.66,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 52490,
+          "ms": 17.46,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 149811,
+          "ms": 58.81,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 584552,
+          "ms": 253.0,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 584552,
+          "ms": 432.59,
+          "move": "Bxd6",
+          "sf_cp": -176,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 13, move 39",
+      "fen": "3q2k1/p2bnr2/p1p5/2Pp1p1N/1Q6/R4BPp/5b1P/4R2K w - - 5 39",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 19505,
+          "ms": 18.15,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 44495,
+          "ms": 25.85,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 175103,
+          "ms": 82.68,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 606740,
+          "ms": 292.73,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 606740,
+          "ms": 689.11,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 19473,
+          "ms": 9.62,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 44463,
+          "ms": 21.47,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 175929,
+          "ms": 86.98,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 607131,
+          "ms": 296.49,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 607131,
+          "ms": 475.68,
+          "move": "Rf1",
+          "sf_cp": 300,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 15, move 31",
+      "fen": "3r2k1/p2P1p1p/b1n4P/8/P2p2p1/4pN2/3R2P1/4R2K w - - 0 31",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 6211,
+          "ms": 6.51,
+          "move": "Nh4",
+          "sf_cp": -565,
+          "regret": 952
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 16436,
+          "ms": 8.48,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 36789,
+          "ms": 20.24,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 94262,
+          "ms": 50.95,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 216243,
+          "ms": 114.64,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 11971,
+          "ms": 6.86,
+          "move": "Nh4",
+          "sf_cp": -565,
+          "regret": 952
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 39612,
+          "ms": 23.08,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 76003,
+          "ms": 41.53,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 153197,
+          "ms": 79.64,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 335671,
+          "ms": 172.55,
+          "move": "Nxd4",
+          "sf_cp": 387,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 18, move 12",
+      "fen": "1r1q1rk1/Q1pn1pbp/4p1p1/3NPP2/2PP4/8/PP3n1P/R1B1KBNR b KQ - 0 12",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 29434,
+          "ms": 15.01,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 61288,
+          "ms": 25.31,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 237012,
+          "ms": 100.18,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 723818,
+          "ms": 308.88,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 723818,
+          "ms": 472.32,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 37750,
+          "ms": 14.34,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 88101,
+          "ms": 28.5,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 315789,
+          "ms": 152.87,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 979927,
+          "ms": 368.9,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 979927,
+          "ms": 603.09,
+          "move": "Nxh1",
+          "sf_cp": 411,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 21, move 19",
+      "fen": "r4rk1/pppb1p2/3p4/3Pq1p1/2Pn4/3BP1PP/PP3P1Q/R1B1K2R w KQ - 1 19",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 10976,
+          "ms": 7.6,
+          "move": "Kd1",
+          "sf_cp": 112,
+          "regret": 426
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 35192,
+          "ms": 13.27,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 69392,
+          "ms": 32.76,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 228537,
+          "ms": 87.95,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1036533,
+          "ms": 470.36,
+          "move": "f4",
+          "sf_cp": 538,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 36647,
+          "ms": 17.79,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 63060,
+          "ms": 30.39,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 158241,
+          "ms": 60.47,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 540174,
+          "ms": 246.87,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 540174,
+          "ms": 535.15,
+          "move": "Qg2",
+          "sf_cp": 377,
+          "regret": 161
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 25, move 22",
+      "fen": "5rk1/p1pb1pbp/5qp1/3Pp3/8/1QNnP1NP/PP4P1/R1B3K1 w - - 3 22",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 18093,
+          "ms": 10.5,
+          "move": "Nce4",
+          "sf_cp": -161,
+          "regret": 68
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 46143,
+          "ms": 27.61,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 125756,
+          "ms": 59.33,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 399156,
+          "ms": 192.24,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1155792,
+          "ms": 482.47,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 22091,
+          "ms": 14.53,
+          "move": "Nce4",
+          "sf_cp": -161,
+          "regret": 68
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 58465,
+          "ms": 21.91,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 201757,
+          "ms": 70.15,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 538771,
+          "ms": 187.34,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 538771,
+          "ms": 596.4,
+          "move": "Nge4",
+          "sf_cp": -93,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 27, move 23",
+      "fen": "r3r1k1/pp3ppp/2p4q/3Q2n1/1B6/1P2P1P1/P4PKP/2R2R2 w - - 0 23",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 36978,
+          "ms": 18.03,
+          "move": "Qd7",
+          "sf_cp": -23,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 72067,
+          "ms": 23.29,
+          "move": "Qd7",
+          "sf_cp": -23,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 297899,
+          "ms": 131.5,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 1091002,
+          "ms": 418.96,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 1091002,
+          "ms": 500.52,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 57573,
+          "ms": 26.55,
+          "move": "Qd7",
+          "sf_cp": -23,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 224040,
+          "ms": 88.4,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 497696,
+          "ms": 184.1,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 6,
+          "nodes": 497696,
+          "ms": 466.16,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 6,
+          "nodes": 497696,
+          "ms": 533.66,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "old challenger",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 36301,
+          "ms": 16.7,
+          "move": "Qa5",
+          "sf_cp": -849,
+          "regret": 826
+        },
+        {
+          "profile": "old challenger",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 89837,
+          "ms": 60.89,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "old challenger",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 371162,
+          "ms": 149.87,
+          "move": "Qd7",
+          "sf_cp": -23,
+          "regret": 0
+        },
+        {
+          "profile": "old challenger",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 818383,
+          "ms": 421.18,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        },
+        {
+          "profile": "old challenger",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 818383,
+          "ms": 656.39,
+          "move": "Qd1",
+          "sf_cp": -109,
+          "regret": 86
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 38, move 11",
+      "fen": "r1b1kb1r/pp3pp1/2p1pq1n/2P4p/3B1N2/6P1/PPP2P1P/R2QKB1R b KQkq - 2 11",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 18804,
+          "ms": 8.8,
+          "move": "Qe7",
+          "sf_cp": -194,
+          "regret": 135
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 38889,
+          "ms": 13.82,
+          "move": "Qe7",
+          "sf_cp": -194,
+          "regret": 135
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 116895,
+          "ms": 41.4,
+          "move": "Qe7",
+          "sf_cp": -194,
+          "regret": 135
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 438378,
+          "ms": 162.73,
+          "move": "Qd8",
+          "sf_cp": -59,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 438378,
+          "ms": 616.8,
+          "move": "Qd8",
+          "sf_cp": -59,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 18784,
+          "ms": 8.18,
+          "move": "Qe7",
+          "sf_cp": -194,
+          "regret": 135
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 38869,
+          "ms": 28.3,
+          "move": "Qe7",
+          "sf_cp": -194,
+          "regret": 135
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 116875,
+          "ms": 55.84,
+          "move": "Qe7",
+          "sf_cp": -194,
+          "regret": 135
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 439154,
+          "ms": 197.34,
+          "move": "Qd8",
+          "sf_cp": -59,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 439154,
+          "ms": 494.63,
+          "move": "Qd8",
+          "sf_cp": -59,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 40, move 27",
+      "fen": "6rk/pp2R2p/n4pp1/2p5/3P2r1/1PP2N2/1P4P1/5RK1 b - - 2 27",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 6741,
+          "ms": 4.01,
+          "move": "Rg7",
+          "sf_cp": -14,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 17573,
+          "ms": 9.46,
+          "move": "cxd4",
+          "sf_cp": -32,
+          "regret": 18
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 51596,
+          "ms": 26.14,
+          "move": "cxd4",
+          "sf_cp": -32,
+          "regret": 18
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 168401,
+          "ms": 73.7,
+          "move": "cxd4",
+          "sf_cp": -32,
+          "regret": 18
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 509149,
+          "ms": 166.56,
+          "move": "Rg7",
+          "sf_cp": -14,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 13307,
+          "ms": 5.46,
+          "move": "cxd4",
+          "sf_cp": -32,
+          "regret": 18
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 27972,
+          "ms": 8.69,
+          "move": "cxd4",
+          "sf_cp": -32,
+          "regret": 18
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 112689,
+          "ms": 32.36,
+          "move": "cxd4",
+          "sf_cp": -32,
+          "regret": 18
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 557400,
+          "ms": 162.16,
+          "move": "Rg7",
+          "sf_cp": -14,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 1119694,
+          "ms": 366.52,
+          "move": "Rg7",
+          "sf_cp": -14,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "tactical",
+      "position": "game 45, move 47",
+      "fen": "8/p4r1k/2N4p/2P5/p2Pp2K/2R1P3/5n2/8 w - - 1 47",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 3482,
+          "ms": 3.37,
+          "move": "Ra3",
+          "sf_cp": -1598,
+          "regret": 1401
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 11546,
+          "ms": 5.04,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 26576,
+          "ms": 12.62,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 76063,
+          "ms": 73.86,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 165295,
+          "ms": 56.78,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 8176,
+          "ms": 4.49,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 15343,
+          "ms": 5.53,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 52559,
+          "ms": 15.46,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 104758,
+          "ms": 40.34,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 345685,
+          "ms": 150.26,
+          "move": "Ne5",
+          "sf_cp": 551,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 1, ply 12",
+      "fen": "rn1qkb1r/p3pppp/2p1bn2/1p6/P1pP4/4PN2/1P1N1PPP/R1BQKB1R w KQkq - 0 7",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 30626,
+          "ms": 17.18,
+          "move": "Ng5",
+          "sf_cp": -51,
+          "regret": 113
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 56505,
+          "ms": 34.6,
+          "move": "axb5",
+          "sf_cp": 62,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 148906,
+          "ms": 65.62,
+          "move": "axb5",
+          "sf_cp": 62,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 718833,
+          "ms": 334.48,
+          "move": "e4",
+          "sf_cp": 9,
+          "regret": 53
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 718833,
+          "ms": 562.43,
+          "move": "e4",
+          "sf_cp": 9,
+          "regret": 53
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 29714,
+          "ms": 16.69,
+          "move": "Ng5",
+          "sf_cp": -51,
+          "regret": 113
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 53695,
+          "ms": 28.22,
+          "move": "axb5",
+          "sf_cp": 62,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 149831,
+          "ms": 66.23,
+          "move": "axb5",
+          "sf_cp": 62,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 740691,
+          "ms": 351.85,
+          "move": "e4",
+          "sf_cp": 9,
+          "regret": 53
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 740691,
+          "ms": 438.96,
+          "move": "e4",
+          "sf_cp": 9,
+          "regret": 53
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 11, ply 16",
+      "fen": "r1bqkb1r/ppp3p1/2n1pp2/4P2p/2BPp3/4B2N/PPP2PPP/R2QK2R w KQkq - 0 9",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 19705,
+          "ms": 11.7,
+          "move": "O-O",
+          "sf_cp": 270,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 50895,
+          "ms": 25.75,
+          "move": "exf6",
+          "sf_cp": 186,
+          "regret": 84
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 207220,
+          "ms": 92.48,
+          "move": "exf6",
+          "sf_cp": 186,
+          "regret": 84
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 864534,
+          "ms": 445.84,
+          "move": "exf6",
+          "sf_cp": 186,
+          "regret": 84
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 864534,
+          "ms": 502.5,
+          "move": "exf6",
+          "sf_cp": 186,
+          "regret": 84
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 19694,
+          "ms": 7.76,
+          "move": "O-O",
+          "sf_cp": 270,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 68245,
+          "ms": 24.56,
+          "move": "exf6",
+          "sf_cp": 186,
+          "regret": 84
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 275980,
+          "ms": 88.84,
+          "move": "exf6",
+          "sf_cp": 186,
+          "regret": 84
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 1168217,
+          "ms": 527.68,
+          "move": "O-O",
+          "sf_cp": 270,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 1168217,
+          "ms": 472.87,
+          "move": "O-O",
+          "sf_cp": 270,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 17, ply 20",
+      "fen": "rn2k2r/pp2pp1p/q1p3p1/4bb2/2PPnNP1/4K3/PP3P1P/R1BQ1BNR w kq - 0 11",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 9011,
+          "ms": 4.53,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 22688,
+          "ms": 9.01,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 77098,
+          "ms": 29.94,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 262993,
+          "ms": 99.58,
+          "move": "Ngh3",
+          "sf_cp": 348,
+          "regret": 126
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 262993,
+          "ms": 510.11,
+          "move": "Ngh3",
+          "sf_cp": 348,
+          "regret": 126
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 14654,
+          "ms": 10.2,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 34835,
+          "ms": 13.26,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 118235,
+          "ms": 56.0,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 515945,
+          "ms": 183.52,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 515945,
+          "ms": 462.9,
+          "move": "dxe5",
+          "sf_cp": 474,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 19, ply 24",
+      "fen": "4rrk1/p1pbbppp/5n2/8/3n3P/2N2B2/PPPP1PP1/R1BK2NR w - - 3 13",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 7904,
+          "ms": 4.12,
+          "move": "h5",
+          "sf_cp": 55,
+          "regret": 130
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 33265,
+          "ms": 11.94,
+          "move": "d3",
+          "sf_cp": 185,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 75583,
+          "ms": 24.5,
+          "move": "d3",
+          "sf_cp": 185,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 248066,
+          "ms": 167.08,
+          "move": "d3",
+          "sf_cp": 185,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 954486,
+          "ms": 339.53,
+          "move": "Nge2",
+          "sf_cp": 38,
+          "regret": 147
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 7910,
+          "ms": 3.98,
+          "move": "h5",
+          "sf_cp": 55,
+          "regret": 130
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 33446,
+          "ms": 10.21,
+          "move": "d3",
+          "sf_cp": 185,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 75748,
+          "ms": 24.28,
+          "move": "d3",
+          "sf_cp": 185,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 268880,
+          "ms": 81.96,
+          "move": "d3",
+          "sf_cp": 185,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 961000,
+          "ms": 344.06,
+          "move": "Nge2",
+          "sf_cp": 38,
+          "regret": 147
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 23, ply 28",
+      "fen": "r1bqk2r/2ppb2p/pn3p2/8/2Pp3B/5N2/1P3PPP/RN1Q1RK1 w kq - 2 15",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 29576,
+          "ms": 12.13,
+          "move": "c5",
+          "sf_cp": 556,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 61821,
+          "ms": 28.02,
+          "move": "Nxd4",
+          "sf_cp": 519,
+          "regret": 37
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 231122,
+          "ms": 91.01,
+          "move": "c5",
+          "sf_cp": 556,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 760875,
+          "ms": 271.54,
+          "move": "Nxd4",
+          "sf_cp": 519,
+          "regret": 37
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 760875,
+          "ms": 379.17,
+          "move": "Nxd4",
+          "sf_cp": 519,
+          "regret": 37
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 29447,
+          "ms": 11.45,
+          "move": "c5",
+          "sf_cp": 556,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 58145,
+          "ms": 20.68,
+          "move": "Nxd4",
+          "sf_cp": 519,
+          "regret": 37
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 239111,
+          "ms": 71.12,
+          "move": "c5",
+          "sf_cp": 556,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 759715,
+          "ms": 342.67,
+          "move": "Nxd4",
+          "sf_cp": 519,
+          "regret": 37
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 759715,
+          "ms": 449.64,
+          "move": "Nxd4",
+          "sf_cp": 519,
+          "regret": 37
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 29, ply 12",
+      "fen": "r1bqkb1r/pp2pppp/1nnp4/1Bp1P3/2P5/7N/PP1P1PPP/RNBQK2R w KQkq - 1 7",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 27806,
+          "ms": 14.76,
+          "move": "d4",
+          "sf_cp": -160,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 64713,
+          "ms": 21.44,
+          "move": "exd6",
+          "sf_cp": -220,
+          "regret": 60
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 171618,
+          "ms": 56.07,
+          "move": "d4",
+          "sf_cp": -160,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 614535,
+          "ms": 211.6,
+          "move": "exd6",
+          "sf_cp": -220,
+          "regret": 60
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 614535,
+          "ms": 388.01,
+          "move": "exd6",
+          "sf_cp": -220,
+          "regret": 60
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 29037,
+          "ms": 14.78,
+          "move": "d4",
+          "sf_cp": -160,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 70732,
+          "ms": 23.15,
+          "move": "exd6",
+          "sf_cp": -220,
+          "regret": 60
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 185856,
+          "ms": 66.49,
+          "move": "d4",
+          "sf_cp": -160,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 698065,
+          "ms": 209.44,
+          "move": "exd6",
+          "sf_cp": -220,
+          "regret": 60
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 698065,
+          "ms": 491.33,
+          "move": "exd6",
+          "sf_cp": -220,
+          "regret": 60
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 31, ply 16",
+      "fen": "r2qkb1r/ppp2ppp/2n1bP2/1Q1p4/8/2N5/PPPP2PP/R1B1KB1R w KQkq - 3 9",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 16685,
+          "ms": 9.9,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 45894,
+          "ms": 16.91,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 257232,
+          "ms": 83.78,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 620040,
+          "ms": 211.5,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 620040,
+          "ms": 499.4,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 16792,
+          "ms": 9.02,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 45999,
+          "ms": 18.58,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 257778,
+          "ms": 88.42,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 616995,
+          "ms": 262.91,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 616995,
+          "ms": 388.94,
+          "move": "Qxb7",
+          "sf_cp": 77,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 35, ply 20",
+      "fen": "r3kb1r/ppp2pp1/2n1b3/3qp3/3P3p/2P1PPPN/P6P/1RBQKB1R w Kkq - 1 11",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 101657,
+          "ms": 34.32,
+          "move": "e4",
+          "sf_cp": -185,
+          "regret": 96
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 162737,
+          "ms": 52.81,
+          "move": "e4",
+          "sf_cp": -185,
+          "regret": 96
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 946181,
+          "ms": 343.67,
+          "move": "Rb5",
+          "sf_cp": -89,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 6,
+          "nodes": 946181,
+          "ms": 390.06,
+          "move": "Rb5",
+          "sf_cp": -89,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 6,
+          "nodes": 946181,
+          "ms": 382.38,
+          "move": "Rb5",
+          "sf_cp": -89,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 107851,
+          "ms": 36.43,
+          "move": "Rb5",
+          "sf_cp": -89,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 238617,
+          "ms": 83.08,
+          "move": "e4",
+          "sf_cp": -185,
+          "regret": 96
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 5,
+          "nodes": 238617,
+          "ms": 459.09,
+          "move": "e4",
+          "sf_cp": -185,
+          "regret": 96
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 5,
+          "nodes": 238617,
+          "ms": 366.11,
+          "move": "e4",
+          "sf_cp": -185,
+          "regret": 96
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 5,
+          "nodes": 238617,
+          "ms": 364.96,
+          "move": "e4",
+          "sf_cp": -185,
+          "regret": 96
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 37, ply 24",
+      "fen": "r3kb1r/pp1npp1p/1qp1b2p/8/P2P4/2PQ2NP/1P2NPP1/R3KB1R w KQkq - 3 13",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 18074,
+          "ms": 10.91,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 41470,
+          "ms": 21.52,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 160849,
+          "ms": 66.94,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 520164,
+          "ms": 265.55,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 520164,
+          "ms": 469.8,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 18085,
+          "ms": 7.9,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 41574,
+          "ms": 22.13,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 161120,
+          "ms": 62.2,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 520356,
+          "ms": 257.45,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 7,
+          "nodes": 520356,
+          "ms": 472.36,
+          "move": "a5",
+          "sf_cp": 12,
+          "regret": 0
+        }
+      ]
+    },
+    {
+      "group": "regular",
+      "position": "game 39, ply 28",
+      "fen": "r4rk1/ppp2pbp/2n3p1/2N5/2qPp3/4B3/PP1N1PPP/R2b1RK1 w - - 0 15",
+      "picks": [
+        {
+          "profile": "standard",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 3779,
+          "ms": 2.92,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 14885,
+          "ms": 5.27,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 45792,
+          "ms": 15.82,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 113812,
+          "ms": 35.09,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "standard",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 397273,
+          "ms": 112.59,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 4,
+          "reached": 4,
+          "nodes": 3779,
+          "ms": 4.96,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 5,
+          "reached": 5,
+          "nodes": 14885,
+          "ms": 6.81,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 6,
+          "reached": 6,
+          "nodes": 45792,
+          "ms": 15.56,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 7,
+          "reached": 7,
+          "nodes": 113812,
+          "ms": 37.81,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        },
+        {
+          "profile": "tactics",
+          "depth": 8,
+          "reached": 8,
+          "nodes": 393811,
+          "ms": 119.71,
+          "move": "Nxc4",
+          "sf_cp": -423,
+          "regret": 0
+        }
+      ]
+    }
+  ]
+}

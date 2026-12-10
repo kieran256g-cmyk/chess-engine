@@ -3,6 +3,9 @@ name = "kieran-chess"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+teacher-default = []
+
 [dependencies]
 chess = "=3.2.0"
 serde = { version = "1", features = ["derive"] }

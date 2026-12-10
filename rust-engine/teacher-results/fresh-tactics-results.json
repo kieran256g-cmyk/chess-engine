@@ -1,0 +1,14 @@
+{
+  "fresh_tactical_pairs": 150,
+  "split_overlap": 0,
+  "original_tactical_order": 0.4733,
+  "teacher_attack_tactical_order": 0.6333,
+  "teacher_pairs_tactical_order": 0.6333,
+  "teacher_pairs_fresh_positions": {
+    "mae": 290.56,
+    "rmse": 363.6,
+    "large_errors_over_2": 489,
+    "endgame_mae": 268.88
+  },
+  "train_pairs": 672
+}

@@ -38,3 +38,7 @@ The training/validation split is by generated game. The move ranker uses the pos
 The skill ladder uses the same openings and both colours, a 55 ms budget for the tested engines, and Stockfish depth `max(6, level+2)`. Python uses the original search with an external iterative time-budget wrapper. The Elo matches set Stockfish's `UCI_LimitStrength` and `UCI_Elo` and give both sides 55 ms per move. These are short engine tests, not human/platform ratings. Games still running at the ply cap are recorded as unfinished, not won or drawn. The PGNs and JSON files under `benchmark/` are the raw results.
 
 Stockfish UCI details: https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html
+
+## Optional tactics preset
+
+Run `cargo run --release --locked -- --config tactics.json --play` or give a UCI GUI the argument `--config tactics.json`. Use an absolute config path if the GUI launches from a different folder. See `TACTICS.md` for how it works and the first A/B results.

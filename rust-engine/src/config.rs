@@ -14,6 +14,8 @@ pub struct Config {
     pub transposition_entries: usize,
     pub position_model: Option<PathBuf>,
     pub move_model: Option<PathBuf>,
+    pub tactical_model: Option<PathBuf>,
+    pub tactical_verify: bool,
 }
 impl Default for Config {
     fn default() -> Self {
@@ -25,6 +27,8 @@ impl Default for Config {
             transposition_entries: 131_072,
             position_model: None,
             move_model: None,
+            tactical_model: None,
+            tactical_verify: false,
         }
     }
 }
@@ -41,6 +45,10 @@ impl Config {
         let root = p.parent().unwrap_or_else(|| Path::new("."));
         c.position_model = c.position_model.map(|v| root.join(v));
         c.move_model = c.move_model.map(|v| root.join(v));
+        c.tactical_model = c.tactical_model.map(|v| root.join(v));
+        if c.tactical_verify && c.tactical_model.is_none() {
+            return Err("tactical_verify requires tactical_model".into());
+        }
         Ok(c)
     }
 }

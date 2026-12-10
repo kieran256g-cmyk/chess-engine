@@ -1,0 +1,132 @@
+{
+  "summary": {
+    "same_position_evaluator": true,
+    "move_budget_ms": 45,
+    "wins": 7,
+    "draws": 9,
+    "losses": 6,
+    "unfinished": 2
+  },
+  "games": [
+    {
+      "pair": 1,
+      "side": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 1,
+      "side": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 28,
+      "side": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 28,
+      "side": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 9,
+      "side": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 9,
+      "side": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 7,
+      "side": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 7,
+      "side": "black",
+      "result": "unfinished"
+    },
+    {
+      "pair": 20,
+      "side": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 20,
+      "side": "black",
+      "result": "win"
+    },
+    {
+      "pair": 22,
+      "side": "white",
+      "result": "win"
+    },
+    {
+      "pair": 22,
+      "side": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 32,
+      "side": "white",
+      "result": "draw"
+    },
+    {
+      "pair": 32,
+      "side": "black",
+      "result": "loss"
+    },
+    {
+      "pair": 6,
+      "side": "white",
+      "result": "win"
+    },
+    {
+      "pair": 6,
+      "side": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 18,
+      "side": "white",
+      "result": "win"
+    },
+    {
+      "pair": 18,
+      "side": "black",
+      "result": "win"
+    },
+    {
+      "pair": 4,
+      "side": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 4,
+      "side": "black",
+      "result": "draw"
+    },
+    {
+      "pair": 26,
+      "side": "white",
+      "result": "win"
+    },
+    {
+      "pair": 26,
+      "side": "black",
+      "result": "unfinished"
+    },
+    {
+      "pair": 27,
+      "side": "white",
+      "result": "loss"
+    },
+    {
+      "pair": 27,
+      "side": "black",
+      "result": "win"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "count": 850,
+  "stats": {
+    "original": {
+      "mae": 298.12,
+      "rmse": 369.6,
+      "large_errors_over_2": 527,
+      "endgame_mae": 276.27
+    },
+    "teacher-structure": {
+      "mae": 295.32,
+      "rmse": 369.99,
+      "large_errors_over_2": 499,
+      "endgame_mae": 271.7
+    },
+    "teacher-attack": {
+      "mae": 291.15,
+      "rmse": 362.55,
+      "large_errors_over_2": 494,
+      "endgame_mae": 270.84
+    }
+  }
+}

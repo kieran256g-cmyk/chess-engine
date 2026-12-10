@@ -1,0 +1,72 @@
+{
+  "quiet-confirmation": {
+    "games": 32,
+    "excluded_pairs_for_overlap": 0,
+    "excluded_games": 0,
+    "overlap_positions": 0,
+    "win": 15,
+    "draw": 7,
+    "loss": 9,
+    "unfinished": 1
+  },
+  "refined-confirmation": {
+    "games": 24,
+    "excluded_pairs_for_overlap": 1,
+    "excluded_games": 2,
+    "overlap_positions": 4,
+    "win": 4,
+    "draw": 4,
+    "loss": 11,
+    "unfinished": 3
+  },
+  "teacher-attack-match": {
+    "games": 28,
+    "excluded_pairs_for_overlap": 1,
+    "excluded_games": 2,
+    "overlap_positions": 2,
+    "win": 4,
+    "draw": 4,
+    "loss": 17,
+    "unfinished": 1
+  },
+  "teacher-fast-pairs-match": {
+    "games": 30,
+    "excluded_pairs_for_overlap": 1,
+    "excluded_games": 2,
+    "overlap_positions": 1,
+    "win": 9,
+    "draw": 11,
+    "loss": 5,
+    "unfinished": 3
+  },
+  "teacher-pairs-match": {
+    "games": 30,
+    "excluded_pairs_for_overlap": 2,
+    "excluded_games": 4,
+    "overlap_positions": 2,
+    "win": 1,
+    "draw": 7,
+    "loss": 16,
+    "unfinished": 2
+  },
+  "teacher-quiet-match": {
+    "games": 30,
+    "excluded_pairs_for_overlap": 1,
+    "excluded_games": 2,
+    "overlap_positions": 2,
+    "win": 11,
+    "draw": 5,
+    "loss": 8,
+    "unfinished": 4
+  },
+  "teacher-structure-match": {
+    "games": 28,
+    "excluded_pairs_for_overlap": 1,
+    "excluded_games": 2,
+    "overlap_positions": 1,
+    "win": 2,
+    "draw": 6,
+    "loss": 16,
+    "unfinished": 2
+  }
+}

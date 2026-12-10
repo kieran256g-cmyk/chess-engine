@@ -1,25 +1,49 @@
-use chess::{Board, ChessMove, Color, Piece, Square, ALL_PIECES};
+use chess::{
+    get_bishop_moves, get_king_moves, get_knight_moves, get_pawn_attacks, get_rook_moves, BitBoard,
+    Board, ChessMove, Color, MoveGen, Piece, Square, ALL_PIECES,
+};
 use serde::Deserialize;
 use std::{fs, path::Path};
 
 pub const VALUES: [i32; 6] = [100, 320, 330, 500, 900, 0];
 const PHASE: [usize; 6] = [0, 1, 1, 2, 4, 0];
 const N: usize = 385;
+const EXTRA: usize = 10;
+const ATTACK: usize = 14;
+type Table = [[i16; N]; 25];
+
+#[cfg(feature = "teacher-default")]
+const DEFAULT_POSITION: &str = include_str!("../model/teacher-quiet.json");
+#[cfg(not(feature = "teacher-default"))]
+const DEFAULT_POSITION: &str = include_str!("../model/position.json");
 
 #[derive(Deserialize)]
 struct PositionFile {
     version: u32,
     middle: Vec<f64>,
     end: Vec<f64>,
+    #[serde(default)]
+    extra_middle: Vec<f64>,
+    #[serde(default)]
+    extra_end: Vec<f64>,
 }
 #[derive(Deserialize)]
 struct MoveFile {
     version: u32,
     weights: [f64; 9],
 }
+#[derive(Deserialize)]
+struct TacticFile {
+    version: u32,
+    weights: [f64; 13],
+}
 pub struct Models {
-    table: [[i16; N]; 25],
+    table: Table,
+    rank_table: Table,
+    extra: Option<[[f64; EXTRA]; 25]>,
+    attack: Option<[[f64; ATTACK]; 25]>,
     rank: Option<[f64; 9]>,
+    tactics: Option<[f64; 13]>,
 }
 fn source(path: Option<&Path>, embedded: &str) -> Result<String, String> {
     match path {
@@ -29,10 +53,9 @@ fn source(path: Option<&Path>, embedded: &str) -> Result<String, String> {
 }
 impl Models {
     pub fn new(position: Option<&Path>, moves: Option<&Path>, rank: bool) -> Result<Self, String> {
-        let pos: PositionFile =
-            serde_json::from_str(&source(position, include_str!("../model/position.json"))?)
-                .map_err(|e| e.to_string())?;
-        if pos.version != 1
+        let pos: PositionFile = serde_json::from_str(&source(position, DEFAULT_POSITION)?)
+            .map_err(|e| e.to_string())?;
+        if !matches!(pos.version, 1..=3)
             || pos.middle.len() != N
             || pos.end.len() != N
             || pos
@@ -43,6 +66,37 @@ impl Models {
         {
             return Err("invalid position model schema or weights".into());
         }
+        let extra = if pos.version >= 2 {
+            let expected = EXTRA + if pos.version == 3 { ATTACK } else { 0 };
+            if pos.extra_middle.len() != expected
+                || pos.extra_end.len() != expected
+                || pos
+                    .extra_middle
+                    .iter()
+                    .chain(&pos.extra_end)
+                    .any(|w| !w.is_finite() || w.abs() > 400.)
+            {
+                return Err("invalid position features".into());
+            }
+            Some(std::array::from_fn(|p| {
+                std::array::from_fn(|i| {
+                    (pos.extra_middle[i] * p as f64 + pos.extra_end[i] * (24 - p) as f64) / 24.
+                })
+            }))
+        } else {
+            None
+        };
+        let attack = if pos.version == 3 {
+            Some(std::array::from_fn(|p| {
+                std::array::from_fn(|i| {
+                    (pos.extra_middle[EXTRA + i] * p as f64
+                        + pos.extra_end[EXTRA + i] * (24 - p) as f64)
+                        / 24.
+                })
+            }))
+        } else {
+            None
+        };
         let rank = if rank {
             let m: MoveFile =
                 serde_json::from_str(&source(moves, include_str!("../model/move_order.json"))?)
@@ -54,42 +108,98 @@ impl Models {
         } else {
             None
         };
-        let table = std::array::from_fn(|p| {
-            std::array::from_fn(|i| {
-                ((pos.middle[i] * p as f64 + pos.end[i] * (24 - p) as f64) / 24.).round() as i16
-            })
-        });
-        Ok(Self { table, rank })
+        let v1: PositionFile = serde_json::from_str(include_str!("../model/position.json"))
+            .map_err(|e| e.to_string())?;
+        Ok(Self {
+            table: make_table(&pos),
+            rank_table: make_table(&v1),
+            rank,
+            extra,
+            tactics: None,
+            attack,
+        })
     }
 
     pub fn evaluate(&self, board: &Board) -> i32 {
-        let phase = ALL_PIECES
-            .iter()
-            .map(|&p| PHASE[p.to_index()] * board.pieces(p).popcnt() as usize)
-            .sum::<usize>()
-            .min(24);
-        let t = &self.table[phase];
-        let mut score = 0;
-        for color in [Color::White, Color::Black] {
-            let ours = *board.color_combined(color);
-            let mut s = 0;
-            for p in ALL_PIECES {
-                let bb = *board.pieces(p) & ours;
-                for sq in bb {
-                    let i = sq.to_index() ^ if color == Color::White { 0 } else { 56 };
-                    s += i32::from(t[p.to_index() * 64 + i]);
-                }
-                if p == Piece::Bishop && bb.popcnt() >= 2 {
-                    s += i32::from(t[N - 1]);
-                }
+        let p = phase(board);
+        let basic = piece_score(board, &self.table[p]);
+        let Some(weights) = &self.extra else {
+            return basic;
+        };
+        let white = structure(board, Color::White);
+        let black = structure(board, Color::Black);
+        let mut positional = white
+            .into_iter()
+            .zip(black)
+            .zip(weights[p])
+            .map(|((a, b), w)| f64::from(a - b) * w)
+            .sum::<f64>()
+            .round() as i32;
+        if let Some(attack) = &self.attack {
+            let a = attacks(board, Color::White);
+            let b = attacks(board, Color::Black);
+            let mut xs = a.features;
+            let mut ys = b.features;
+            hanging(board, Color::Black, a.all, b.all, &mut xs);
+            hanging(board, Color::White, b.all, a.all, &mut ys);
+            xs[7] = (a.all & !b.all & a.ring).count_ones() as i32;
+            ys[7] = (b.all & !a.all & b.ring).count_ones() as i32;
+            positional += xs
+                .into_iter()
+                .zip(ys)
+                .zip(attack[p])
+                .map(|((x, y), weight)| f64::from(x - y) * weight)
+                .sum::<f64>()
+                .round() as i32;
+        }
+        basic
+            + if board.side_to_move() == Color::White {
+                positional
+            } else {
+                -positional
             }
-            score += if color == Color::White { s } else { -s };
+    }
+
+    pub fn ordering_eval(&self, board: &Board) -> i32 {
+        // The ranker was trained with this original evaluator.
+        piece_score(board, &self.rank_table[phase(board)])
+    }
+
+    pub fn with_tactics(mut self, path: Option<&Path>) -> Result<Self, String> {
+        if let Some(p) = path {
+            let model: TacticFile =
+                serde_json::from_str(&source(Some(p), "")?).map_err(|e| e.to_string())?;
+            if model.version != 2
+                || model
+                    .weights
+                    .iter()
+                    .any(|w| !w.is_finite() || w.abs() > 100.)
+            {
+                return Err("invalid tactics model schema or weights".into());
+            }
+            self.tactics = Some(model.weights);
         }
-        if board.side_to_move() == Color::White {
-            score
-        } else {
-            -score
+        Ok(self)
+    }
+
+    pub fn tactical_roots(&self, b: &Board) -> Option<Vec<(ChessMove, bool)>> {
+        let w = self.tactics?;
+        let old = self.ordering_eval(b);
+        let mut items = Vec::new();
+        for m in MoveGen::new_legal(b) {
+            let after = b.make_move_new(m);
+            let base = self.move_features(b, m, old, &after);
+            let (features, dangerous) = reply_features(&after);
+            let score = base
+                .into_iter()
+                .chain(features)
+                .zip(w)
+                .map(|(x, y)| x * y)
+                .sum::<f64>();
+            items.push((m, dangerous, score));
         }
+        items.sort_by(|a, b| b.2.total_cmp(&a.2));
+        Some(items.into_iter().map(|(m, d, _)| (m, d)).collect())
     }
 
     pub fn can_rank(&self) -> bool {
@@ -100,19 +210,29 @@ impl Models {
         let Some(w) = self.rank else {
             return tactical_score(b, m);
         };
+        let after = b.make_move_new(m);
+        (self
+            .move_features(b, m, previous, &after)
+            .into_iter()
+            .zip(w)
+            .map(|(x, y)| x * y)
+            .sum::<f64>()
+            * 1000.) as i32
+    }
+
+    fn move_features(&self, b: &Board, m: ChessMove, previous: i32, after: &Board) -> [f64; 9] {
         let p = b.piece_on(m.get_source()).expect("legal source");
         let f = m.get_source();
         let t = m.get_dest();
         let victim = victim(b, m);
-        let after = b.make_move_new(m);
         let home = if b.side_to_move() == Color::White {
             0
         } else {
             7
         };
         let capture = victim.map_or(0, |v| VALUES[v.to_index()]);
-        let a = [
-            f64::from(-self.evaluate(&after) - previous) / 200.,
+        [
+            f64::from(-self.ordering_eval(after) - previous) / 200.,
             f64::from(capture) / 900.,
             if victim.is_some() {
                 f64::from(VALUES[p.to_index()]) / 900.
@@ -127,9 +247,181 @@ impl Models {
             f64::from(center(t) - center(f)) / 14.,
             flag(matches!(p, Piece::Knight | Piece::Bishop) && f.get_rank().to_index() == home),
             flag(p == Piece::Pawn && t.to_index().abs_diff(f.to_index()) == 16),
-        ];
-        (a.into_iter().zip(w).map(|(x, y)| x * y).sum::<f64>() * 1000.) as i32
+        ]
     }
+}
+
+fn phase(b: &Board) -> usize {
+    ALL_PIECES
+        .iter()
+        .map(|&p| PHASE[p.to_index()] * b.pieces(p).popcnt() as usize)
+        .sum::<usize>()
+        .min(24)
+}
+fn make_table(pos: &PositionFile) -> Table {
+    std::array::from_fn(|p| {
+        std::array::from_fn(|i| {
+            ((pos.middle[i] * p as f64 + pos.end[i] * (24 - p) as f64) / 24.).round() as i16
+        })
+    })
+}
+fn piece_score(board: &Board, t: &[i16; N]) -> i32 {
+    let mut score = 0;
+    for color in [Color::White, Color::Black] {
+        let ours = *board.color_combined(color);
+        let mut s = 0;
+        for p in ALL_PIECES {
+            let bb = *board.pieces(p) & ours;
+            for sq in bb {
+                let i = sq.to_index() ^ if color == Color::White { 0 } else { 56 };
+                s += i32::from(t[p.to_index() * 64 + i]);
+            }
+            if p == Piece::Bishop && bb.popcnt() >= 2 {
+                s += i32::from(t[N - 1]);
+            }
+        }
+        score += if color == Color::White { s } else { -s };
+    }
+    if board.side_to_move() == Color::White {
+        score
+    } else {
+        -score
+    }
+}
+
+struct AttackData {
+    all: u64,
+    ring: u64,
+    features: [i32; ATTACK],
+}
+
+fn attacks(b: &Board, color: Color) -> AttackData {
+    let mine = *b.color_combined(color);
+    let their = *b.color_combined(!color);
+    let enemy_king = b.king_square(!color);
+    let ring = get_king_moves(enemy_king).0;
+    let occ = *b.combined();
+    let mut all = 0_u64;
+    let mut x = [0; ATTACK];
+    let (mut minors, mut heavy, mut knight, mut diagonal) = (0, 0, 0, 0);
+    let pawn_targets = their.0 & !b.pieces(Piece::Pawn).0 & !b.pieces(Piece::King).0;
+    for piece in ALL_PIECES {
+        for sq in *b.pieces(piece) & mine {
+            let mask = match piece {
+                Piece::Pawn => get_pawn_attacks(sq, color, BitBoard(!0)),
+                Piece::Knight => get_knight_moves(sq),
+                Piece::Bishop => get_bishop_moves(sq, occ),
+                Piece::Rook => get_rook_moves(sq, occ),
+                Piece::Queen => get_rook_moves(sq, occ) | get_bishop_moves(sq, occ),
+                Piece::King => get_king_moves(sq),
+            }
+            .0;
+            all |= mask;
+            if piece == Piece::Pawn {
+                x[3] += (mask & pawn_targets).count_ones() as i32;
+            }
+            if matches!(piece, Piece::Knight | Piece::Bishop) {
+                x[4] += (mask & !mine.0).count_ones() as i32;
+            }
+            if matches!(piece, Piece::Rook | Piece::Queen) {
+                x[5] += (mask & !mine.0).count_ones() as i32;
+            }
+            if mask & ring != 0 && piece != Piece::King {
+                x[8] += 1;
+                minors += i32::from(matches!(piece, Piece::Knight | Piece::Bishop));
+                heavy += i32::from(matches!(piece, Piece::Rook | Piece::Queen));
+                knight += i32::from(piece == Piece::Knight);
+                diagonal += i32::from(matches!(piece, Piece::Bishop | Piece::Queen));
+                x[11] += i32::from(piece == Piece::Queen);
+            }
+        }
+    }
+    x[6] = (all & ring).count_ones() as i32;
+    x[9] = minors * heavy;
+    x[10] = knight * diagonal;
+    x[12] = i32::from(all & (1_u64 << enemy_king.to_index()) != 0);
+    x[13] = (all & ring & !occ.0).count_ones() as i32;
+    AttackData {
+        all,
+        ring,
+        features: x,
+    }
+}
+fn hanging(b: &Board, target: Color, ours: u64, defence: u64, x: &mut [i32; ATTACK]) {
+    let attacked = b.color_combined(target).0 & ours & !defence;
+    for p in ALL_PIECES {
+        if p == Piece::King {
+            continue;
+        }
+        let c = (b.pieces(p).0 & attacked).count_ones() as i32;
+        x[0] += c;
+        x[1] += c * [1, 3, 3, 5, 9, 0][p.to_index()];
+        if matches!(p, Piece::Rook | Piece::Queen) {
+            x[2] += c;
+        }
+    }
+}
+
+const FILE: u64 = 0x0101_0101_0101_0101;
+fn adjacent(f: usize) -> u64 {
+    (if f > 0 { FILE << (f - 1) } else { 0 }) | (if f < 7 { FILE << (f + 1) } else { 0 })
+}
+fn structure(b: &Board, color: Color) -> [i32; EXTRA] {
+    let white = color == Color::White;
+    let ours = *b.color_combined(color);
+    let pawns = *b.pieces(Piece::Pawn) & ours;
+    let enemy = (*b.pieces(Piece::Pawn) & *b.color_combined(!color)).0;
+    let mut x = [0; EXTRA];
+    let mut seen = 0_u8;
+    for s in pawns {
+        let f = s.get_file().to_index();
+        let r = s.get_rank().to_index();
+        let adj = adjacent(f);
+        x[0] += i32::from(adj & pawns.0 == 0);
+        x[1] += i32::from(seen & (1 << f) != 0);
+        seen |= 1 << f;
+        let forward = if white {
+            u64::MAX.checked_shl(8 * (r as u32 + 1)).unwrap_or(0)
+        } else {
+            (1_u64 << (8 * r)) - 1
+        };
+        if enemy & forward & (adj | (FILE << f)) == 0 {
+            x[2] += 1;
+            let distance = if white { r } else { 7 - r };
+            x[3] += distance.saturating_sub(2).pow(2) as i32;
+        }
+        let behind = if white {
+            r.checked_sub(1)
+        } else {
+            r.checked_add(1).filter(|j| *j < 8)
+        };
+        if let Some(j) = behind {
+            x[4] += i32::from(pawns.0 & adj & (0xff_u64 << (8 * j)) != 0);
+        }
+    }
+    for s in *b.pieces(Piece::Rook) & ours {
+        let file = FILE << s.get_file().to_index();
+        if file & pawns.0 == 0 {
+            x[5] += 1;
+            x[6] += i32::from(file & enemy == 0);
+        }
+    }
+    let k = b.king_square(color);
+    let f = k.get_file().to_index();
+    let r = k.get_rank().to_index();
+    let home = if white { 0 } else { 7 };
+    let ahead = if white {
+        r.checked_add(1).filter(|j| *j < 8)
+    } else {
+        r.checked_sub(1)
+    };
+    if let Some(j) = ahead {
+        x[7] = (pawns.0 & (adjacent(f) | (FILE << f)) & (0xff_u64 << (8 * j))).count_ones() as i32;
+    }
+    x[8] = i32::from(r == home && matches!(f, 3 | 4));
+    let minors = (*b.pieces(Piece::Knight) | *b.pieces(Piece::Bishop)) & ours;
+    x[9] = (minors.0 & (0xff_u64 << (8 * home))).count_ones() as i32;
+    x
 }
 
 fn flag(x: bool) -> f64 {
@@ -161,4 +453,46 @@ pub fn tactical_score(b: &Board, m: ChessMove) -> i32 {
 }
 pub fn is_tactical(b: &Board, m: ChessMove) -> bool {
     m.get_promotion().is_some() || victim(b, m).is_some()
+}
+
+fn reply_features(b: &Board) -> ([f64; 4], bool) {
+    let mut checks = 0;
+    let mut gross = 0;
+    let mut net = 0;
+    let mut mate = false;
+    for reply in MoveGen::new_legal(b) {
+        if let Some(c) = victim(b, reply) {
+            let taken = VALUES[c.to_index()];
+            let attacker = VALUES[b.piece_on(reply.get_source()).unwrap().to_index()];
+            gross = gross.max(taken);
+            net = net.max(taken - attacker);
+        }
+        let next = b.make_move_new(reply);
+        if next.checkers().popcnt() != 0 {
+            checks += 1;
+            if !mate {
+                mate = MoveGen::new_legal(&next).next().is_none();
+            }
+        }
+    }
+    let features = [
+        f64::from(checks.min(8)) / 8.,
+        f64::from(gross) / 900.,
+        f64::from(net) / 900.,
+        flag(mate),
+    ];
+    (features, checks > 0 || net >= 270 || mate)
+}
+
+#[cfg(test)]
+mod tactic_tests {
+    use super::*;
+    use std::str::FromStr;
+    #[test]
+    fn detects_opponent_mate_in_one() {
+        let b = Board::from_str("7k/5Q2/6K1/8/8/8/8/8 w - - 0 1").unwrap();
+        let (features, danger) = reply_features(&b);
+        assert!(danger);
+        assert_eq!(features[3], 1.);
+    }
 }

@@ -1,0 +1,290 @@
+[
+  {
+    "pair": 29,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 29,
+    "challenger_color": "black",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 7,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 7,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 15,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 15,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 16,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 16,
+    "challenger_color": "black",
+    "result": "unfinished",
+    "reason": "PLY_CAP"
+  },
+  {
+    "pair": 30,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 30,
+    "challenger_color": "black",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 11,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 11,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 22,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 22,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 5,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 5,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 19,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 19,
+    "challenger_color": "black",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 1,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 1,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "FIFTY_MOVES"
+  },
+  {
+    "pair": 25,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 25,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 2,
+    "challenger_color": "white",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 2,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 20,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 20,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 27,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 27,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 8,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 8,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 28,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 28,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 6,
+    "challenger_color": "white",
+    "result": "unfinished",
+    "reason": "PLY_CAP"
+  },
+  {
+    "pair": 6,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 24,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 24,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 9,
+    "challenger_color": "white",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 9,
+    "challenger_color": "black",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 32,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 32,
+    "challenger_color": "black",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 17,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 17,
+    "challenger_color": "black",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 4,
+    "challenger_color": "white",
+    "result": "win",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 4,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 23,
+    "challenger_color": "white",
+    "result": "loss",
+    "reason": "CHECKMATE"
+  },
+  {
+    "pair": 23,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 26,
+    "challenger_color": "white",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  },
+  {
+    "pair": 26,
+    "challenger_color": "black",
+    "result": "draw",
+    "reason": "THREEFOLD_REPETITION"
+  }
+]
