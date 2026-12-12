@@ -1,13 +1,13 @@
-"""Fixed-depth negamax search with alpha-beta pruning."""
-
+"""Depth-first negamax with iterative deepening, alpha-beta and quiescence."""
 from collections.abc import Callable
 
 import chess
 
-from evaluation import PIECE_VALUES, evaluate
+from evaluation import PIECE_VALUES, TABLES, evaluate, learned_evaluate
 
 MATE_SCORE = 100_000
 INFINITY = MATE_SCORE + 1
+Q_PLIES = 5
 
 
 class _SearchInterrupted(Exception):
@@ -15,91 +15,125 @@ class _SearchInterrupted(Exception):
 
 
 def find_best_move(
-    board: chess.Board,
-    depth: int,
-    *,
-    should_stop: Callable[[], bool] | None = None,
+    board: chess.Board, depth: int, *, should_stop: Callable[[], bool] | None = None
 ) -> chess.Move | None:
-    """Search up to depth half-moves and return the best move found so far."""
+    """Return the best move from the last completed depth, or a legal fallback."""
     if depth < 1:
         raise ValueError("Search depth must be at least 1.")
-
-    # Keep the move history for repetition checks without changing the caller's board.
     position = board.copy()
     if position.outcome() is not None:
         return None
-
-    moves = _ordered_moves(position)
+    moves = _root_moves(position)
     best_move = moves[0]
-    best_score = -INFINITY
-
-    for move in moves:
-        position.push(move)
+    for d in range(1, depth + 1):
+        alpha, principal = -INFINITY, best_move
+        ordered = [best_move, *(m for m in moves if m != best_move)]
         try:
-            # Only moves that can improve on the current score need a full search.
-            score = -_negamax(position, depth - 1, -INFINITY, -best_score, 1, should_stop)
+            for move in ordered:
+                position.push(move)
+                try:
+                    score = -_negamax(position, d - 1, -INFINITY, -alpha, 1, should_stop)
+                finally:
+                    position.pop()
+                if score > alpha:
+                    alpha, principal = score, move
         except _SearchInterrupted:
             break
-        finally:
-            position.pop()
-
-        if score > best_score:
-            best_score = score
-            best_move = move
-
+        best_move = principal
+        if alpha >= MATE_SCORE - d:
+            break
     return best_move
 
 
-def _negamax(
-    board: chess.Board,
-    depth: int,
-    alpha: int,
-    beta: int,
-    ply: int,
-    should_stop: Callable[[], bool] | None,
-) -> int:
-    if should_stop is not None and should_stop():
-        raise _SearchInterrupted
-
-    # Check terminal positions even at the search horizon.
+def _terminal(board, ply):
     if not board.legal_moves:
-        # The distance adjustment favors faster wins and slower losses.
         return -MATE_SCORE + ply if board.is_check() else 0
-    if (
-        board.is_insufficient_material()
-        or board.is_seventyfive_moves()
-        or board.is_fivefold_repetition()
-    ):
+    if board.is_insufficient_material() or board.halfmove_clock >= 100:
         return 0
-    if depth == 0:
-        return evaluate(board)
+    # Threefold draws can be claimed in actual engine matches. Avoid history
+    # scans when the reversible-move clock rules repetition out.
+    if board.halfmove_clock >= 8 and board.is_repetition(3):
+        return 0
+    return None
 
-    best_score = -INFINITY
+
+def _negamax(board, depth, alpha, beta, ply, stop):
+    if depth == 0:
+        return _quiescence(board, alpha, beta, Q_PLIES, ply, stop)
+    if stop is not None and stop():
+        raise _SearchInterrupted
+    terminal = _terminal(board, ply)
+    if terminal is not None:
+        return terminal
+    best = -INFINITY
     for move in _ordered_moves(board):
         board.push(move)
         try:
-            # The score and the search bounds reverse when the other side moves.
-            score = -_negamax(board, depth - 1, -beta, -alpha, ply + 1, should_stop)
+            score = -_negamax(board, depth - 1, -beta, -alpha, ply + 1, stop)
         finally:
             board.pop()
-
-        best_score = max(best_score, score)
+        best = max(best, score)
         alpha = max(alpha, score)
         if alpha >= beta:
             break
+    return best
 
-    return best_score
+
+def _quiescence(board, alpha, beta, remaining, ply, stop):
+    if stop is not None and stop():
+        raise _SearchInterrupted
+    terminal = _terminal(board, ply)
+    if terminal is not None:
+        return terminal
+    checked = board.is_check()
+    if remaining <= 0:
+        # At the hard cap, still resolve one forced check evasion instead of
+        # treating the checked king as if it could pass.
+        if not checked or remaining < 0:
+            return evaluate(board)
+    if checked:
+        best = -INFINITY
+        moves = _ordered_moves(board)
+    else:
+        best = evaluate(board)
+        if best >= beta:
+            return best
+        alpha = max(alpha, best)
+        tactical = (m for m in board.legal_moves if board.is_capture(m) or m.promotion)
+        moves = _ordered_moves(board, tactical)
+    for move in moves:
+        board.push(move)
+        try:
+            score = -_quiescence(board, -beta, -alpha, remaining - 1, ply + 1, stop)
+        finally:
+            board.pop()
+        best = max(best, score)
+        alpha = max(alpha, score)
+        if alpha >= beta:
+            break
+    return best
 
 
-def _ordered_moves(board: chess.Board) -> list[chess.Move]:
-    """Try promotions and valuable captures early to find cutoffs sooner."""
+def _ordered_moves(board, moves=None):
+    def priority(move):
+        victim = chess.PAWN if board.is_en_passant(move) else board.piece_type_at(move.to_square)
+        promotion = PIECE_VALUES.get(move.promotion, 0)
+        if victim:
+            attacker = board.piece_type_at(move.from_square)
+            return 16 * PIECE_VALUES[victim] - PIECE_VALUES[attacker] + promotion
+        return promotion
+    return sorted(board.legal_moves if moves is None else moves, key=priority, reverse=True)
 
-    def priority(move: chess.Move) -> int:
-        captured_piece = board.piece_type_at(move.to_square)
-        if board.is_en_passant(move):
-            captured_piece = chess.PAWN
-        promotion_value = PIECE_VALUES[move.promotion] if move.promotion else 0
-        captured_value = PIECE_VALUES[captured_piece] if captured_piece else 0
-        return promotion_value + captured_value
 
-    return sorted(board.legal_moves, key=priority, reverse=True)
+def _root_moves(board):
+    moves = _ordered_moves(board)
+    if TABLES is None:
+        return moves
+    ranks = {}
+    for move in moves:
+        board.push(move)
+        try:
+            ranks[move] = -learned_evaluate(board)
+        finally:
+            board.pop()
+    return sorted(moves, key=ranks.__getitem__, reverse=True)

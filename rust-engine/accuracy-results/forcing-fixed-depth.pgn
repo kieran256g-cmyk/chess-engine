@@ -1,0 +1,239 @@
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. e4 c5 2. Nf3 a6 3. c3 d5 4. exd5 Qxd5 5. Be2 e5 6. d4 cxd4 7. cxd4 Bb4+ 8. Bd2 Bxd2+ 9. Qxd2 e4 10. Nc3 Qf5 11. Ne5 Nf6 12. g4 Qe6 13. Bc4 Qb6 14. g5 Ng4 15. Bxf7+ Kf8 16. Bc4 Ke8 17. Nxe4 Rf8 18. h3 Bf5 19. hxg4 Bxe4 20. O-O Bc6 21. d5 Bd7 22. Qd3 Qc5 23. Qxh7 b5 24. Bd3 Ra7 25. Rac1 Qxd5 26. Qxg7 Qg8 27. Bg6+ Kd8 28. Nf7+ Qxf7 29. Bxf7 Rxf7 30. Qh8+ Be8 31. Rfe1 Rae7 32. Rxe7 Rxe7 33. g6 b4 34. Qf6 Nd7 35. Rd1 Bxg6 36. Qxg6 b3 37. Qg8+ Kc7 38. Rxd7+ Kxd7 39. Qd5+ Ke8 40. Qxb3 Rg7 41. Qe3+ Kd8 42. Qd3+ Ke8 43. Qe4+ Kd8 44. Qd3+ Ke8 45. Qe3+ Kd8 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1-0"]
+
+1. e4 c5 2. Nf3 a6 3. c3 d5 4. exd5 Qxd5 5. Be2 e5 6. d4 cxd4 7. cxd4 Nc6 8. Nc3 Bb4 9. Bd2 Bxc3 10. Bxc3 Nge7 11. dxe5 O-O 12. O-O Be6 13. Rc1 Qxa2 14. Ra1 Qd5 15. Ra3 Qxd1 16. Rxd1 Nd5 17. Ng5 Nxc3 18. Rxc3 Bf5 19. e6 fxe6 20. g4 Bg6 21. Nxe6 Rf7 22. f4 h6 23. Bc4 Kh8 24. f5 Bh7 25. Ng5 Rxf5 26. gxf5 hxg5 27. Rf1 Rf8 28. Bxa6 Nd4 29. Bd3 b6 30. h3 Bg8 31. Rc7 Bd5 32. f6 gxf6 33. Rd7 Nf3+ 34. Kf2 Bc6 35. Rd6 Ne5 36. Be2 Kg7 37. Rc1 Be4 38. Rxb6 Rh8 39. Rc7+ Kg6 40. Re7 Nd3+ 41. Kg1 Bf5 42. Bxd3 Bxd3 43. Ree6 Rf8 44. Kh2 Bf5 45. Red6 Rf7 46. b4 Be4 47. Ra6 Kg7 48. b5 Rb7 49. Ra4 Bc2 50. Ra5 Be4 51. Rda6 Kg6 52. Rd6 Rc7 53. Raa6 Rc2+ 54. Kg1 Rc5 55. Rxf6+ Kg7 56. Rfb6 Rc1+ 57. Kf2 Rc2+ 58. Ke3 Bf5 59. Ra7+ Kg8 60. Rb8+ Bc8 61. Raa8 Rc3+ 62. Kd4 Rxh3 63. Rxc8+ Kf7 64. b6 Rh4+ 65. Kc5 Rf4 66. b7 Rf5+ 67. Kc6 Rf6+ 68. Kd7 Rf4 69. Rf8+ Kg6 70. Rxf4 gxf4 71. Ra1 f3 72. b8=R Kf7 73. Rf1 f2 74. Kd6 Kg7 75. Ke6 Kh6 76. Kf6 Kh5 77. Rg8 Kh4 78. Rh1# 1-0
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "0-1"]
+
+1. e4 c5 2. Nf3 e6 3. Be2 d6 4. Nc3 Nf6 5. d4 cxd4 6. Nxd4 Nc6 7. Nxc6 bxc6 8. Be3 Rb8 9. Rb1 Qa5 10. Qd2 Be7 11. O-O Qc7 12. Qd4 c5 13. Bb5+ Bd7 14. Bxd7+ Qxd7 15. Qd3 Qc6 16. a3 O-O 17. b4 c4 18. Qd4 a6 19. a4 e5 20. Qa7 Rb7 21. b5 axb5 22. axb5 Qd7 23. Qa6 Ng4 24. Bb6 Rfb8 25. Na4 Nf6 26. Rfe1 d5 27. Bc5 Nxe4 28. Bxe7 Qxe7 29. Qc6 Qe6 30. Qxe6 fxe6 31. b6 Ra8 32. Rb4 Rab8 33. Re2 Kf7 34. Rxe4 dxe4 35. Rxc4 Rd8 36. Nc3 Rxb6 37. h3 Rd4 38. Rc8 Rb2 39. Rc7+ Kg6 40. Rc6 Rxc2 41. Rxe6+ Kf5 42. Rc6 Rdd2 43. g4+ Kf4 44. Rc7 e3 45. Rf7+ Kg5 46. Ne4+ Kg6 47. Rf5 e2 48. Rg5+ Kf7 49. Rf5+ Kg8 50. Kg2 Rd1 51. Rxe5 e1=R 52. Re8+ Kf7 53. Re5 h6 54. Kf3 Rcc1 55. Kf4 Ra1 56. Rc5 Rdc1 57. Rf5+ Kg6 58. Re5 Rc4 59. f3 Ra8 60. Re6+ Kf7 61. Re5 Kg6 62. Rh5 Rf8+ 63. Kg3 Re3 64. Nd2 Rb4 65. Rd5 Ra4 66. h4 Rea3 67. h5+ Kh7 68. Rc5 Ra5 69. Rc4 Rd3 70. Rc2 Rg5 71. Kg2 Rdd8 72. Ne4 Rgd5 73. Kf1 Rb5 74. Ke1 Rf4 75. Kf2 Rb3 76. g5 Rff8 77. Rc7 Rdb8 78. Ke2 R3b7 79. g6+ Kg8 80. Rc5 Rbe8 81. Rd5 Rb6 82. Rc5 Rc8 83. Re5 Rce8 84. Rc5 Rc8 85. Rd5 Rc7 86. Kd3 Ra7 87. Nd6 Rd8 88. Ne4 Rxd5+ 89. Kc4 Rd8 90. Kc5 Rbb8 91. Nf6+ gxf6 92. Kc6 Ra1 93. f4 Rc1# 0-1
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. e4 c5 2. Nf3 e6 3. Be2 d6 4. Nc3 Nf6 5. d4 cxd4 6. Nxd4 Nc6 7. Bg5 Nxd4 8. Qxd4 Be7 9. O-O-O O-O 10. Bxf6 Bxf6 11. Qxd6 Qa5 12. Qg3 b6 13. Rhg1 Bxc3 14. Qxc3 Qxc3 15. bxc3 Bb7 16. Rd4 Rac8 17. Kb2 a5 18. Rd6 Bc6 19. a4 Rc7 20. Bb5 Rfc8 21. Rxc6 Rxc6 22. Bxc6 Rxc6 23. Kb3 h6 24. c4 Kh7 25. Rd1 Kg8 26. Rd7 e5 27. Re7 Rg6 28. Rxe5 Rxg2 29. Rb5 Rxf2 30. Rxb6 Rxh2 31. Kc3 Rh3+ 32. Kd4 Ra3 33. Rb8+ Kh7 34. Rb7 f6 35. c5 Rxa4+ 36. Kd3 Ra3+ 37. c3 Ra1 38. c6 Rd1+ 39. Kc2 Rd6 40. c7 Rc6 41. Kb3 Rc5 42. c4 Rc6 43. Ra7 h5 44. Kc3 h4 45. Kd4 h3 46. Rxa5 Rxc7 47. Rh5+ Kg6 48. Rxh3 Rd7+ 49. Kc3 Re7 50. Kd3 Kg5 51. Rh8 Rd7+ 52. Ke3 Rc7 53. Kd3 Rd7+ 54. Ke3 Kg6 55. Rh1 Rc7 56. Rg1+ Kh5 57. Kd4 Kh4 58. Kd5 Re7 59. c5 Kh3 60. Ra1 Kg2 61. Ra3 Rd7+ 62. Ke6 Rd4 63. Kf7 Rd7+ 64. Ke6 Rd4 65. Kf7 Rd7+ 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "0-1"]
+
+1. c4 Nf6 2. d4 c6 3. e3 g6 4. Be2 a6 5. Nf3 Bg7 6. Nc3 d5 7. Qb3 O-O 8. O-O dxc4 9. Bxc4 b5 10. Bd3 Be6 11. Qa3 Qd6 12. Qxd6 exd6 13. Ng5 Nbd7 14. Nxe6 fxe6 15. Bd2 Nb6 16. a4 Nc4 17. Bxc4 bxc4 18. Rac1 Rab8 19. Rc2 Rb3 20. Ne2 Ne4 21. Nc3 Nxd2 22. Rxd2 Rfb8 23. Ne4 d5 24. Nc5 Rxb2 25. Nxa6 c3 26. Rd3 Ra8 27. Nc7 Ra7 28. Nxe6 c2 29. Rc3 Rxa4 30. Nxg7 Ra1 31. Rxc6 Rbb1 32. Rc8+ Kxg7 33. Rc7+ Kh6 34. h4 Rxf1+ 35. Kh2 c1=R 36. Re7 Rab1 37. f3 Rce1 38. Kg3 Rb4 39. f4 Re2 40. f5 Rff2 41. f6 Rb1 42. f7 Rg1 43. f8=Q+ Rxf8 44. Kh3 Rff2 45. g3 Rf3 46. Rxh7+ Kxh7 47. h5 g5 48. e4 Rgxg3# 0-1
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. c4 Nf6 2. d4 c6 3. e3 g6 4. Be2 a6 5. Nf3 Bg7 6. Nc3 d5 7. O-O O-O 8. Bd2 Qb6 9. Qb3 Qxb3 10. axb3 Bf5 11. Ne5 Nbd7 12. Nxd7 Bxd7 13. c5 Bf5 14. Ra4 Rad8 15. Rfa1 Rd7 16. R1a3 Rdd8 17. Ra1 Rd7 18. R1a3 Rdd8 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1-0"]
+
+1. c4 e5 2. Nf3 e4 3. Ng1 c6 4. e3 d5 5. a3 Nd7 6. cxd5 cxd5 7. d3 Ngf6 8. dxe4 dxe4 9. Nc3 Nc5 10. Bb5+ Bd7 11. Bc4 Qc7 12. Nd5 Nxd5 13. Qxd5 Bc6 14. Qg5 b5 15. Be2 Ne6 16. Qg4 O-O-O 17. Bd2 h5 18. Qh3 Rd5 19. Bc3 Bc5 20. Bxg7 Rg8 21. Bc3 Bd7 22. Qh4 Bc6 23. Kf1 Be7 24. Bf6 Bxf6 25. Qxf6 Rg6 26. Qh8+ Qd8 27. Qxd8+ Kxd8 28. Nh3 Rg8 29. b4 h4 30. Ra2 Kc7 31. Rb2 Rf8 32. Kg1 Rfd8 33. Rb1 Rd2 34. Bg4 f5 35. Bh5 Ng7 36. g4 Nxh5 37. gxh5 Rg8+ 38. Kf1 Bd5 39. Nf4 Bc4+ 40. Ke1 Rd6 41. Ra1 Bb3 42. Ng6 h3 43. Rg1 Kd8 44. Rg5 Rf6 45. Rg3 Rd6 46. Rxh3 Kc7 47. Rg3 Rd7 48. Nf4 Rxg3 49. hxg3 Rh7 50. Kd2 Kd8 51. Rh1 Rh6 52. Kc3 Bc4 53. Kd4 a5 54. Ke5 axb4 55. axb4 Bb3 56. Rh4 Ke7 57. Kxf5 Bc2 58. Ke5 Kd7 59. g4 Ke8 60. g5 Rh7 61. h6 Re7+ 62. Kd4 Rd7+ 63. Nd5 Bb3 64. h7 Rxd5+ 65. Kxe4 Kf7 66. h8=Q Bc2+ 67. Kxd5 Be4+ 68. Kxe4 Ke6 69. Qg7 Kd6 70. Rh6# 1-0
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. c4 e5 2. Nf3 e4 3. Ng1 c6 4. e3 d5 5. a3 Nd7 6. cxd5 cxd5 7. Nc3 Nb6 8. d3 Nf6 9. Be2 Be6 10. dxe4 dxe4 11. Bd2 Be7 12. Nh3 Bxh3 13. gxh3 O-O 14. Qb3 Qd7 15. O-O-O Rad8 16. Nb5 Rc8+ 17. Bc3 Qf5 18. Rhf1 Rxc3+ 19. bxc3 Qe5 20. Nxa7 Bc5 21. Rd2 h6 22. Nb5 Kh8 23. a4 Kg8 24. Rfd1 Qxh2 25. a5 Nc8 26. Qc4 Be7 27. Qc7 Qxh3 28. Qxb7 Qg2 29. a6 Bc5 30. a7 Nb6 31. Rd8 Rxd8 32. Rxd8+ Kh7 33. Qc7 Qg5 34. a8=R Nxa8 35. Rxa8 Qf5 36. Bc4 Ng4 37. Qxf7 Qxf7 38. Bxf7 Nxf2 39. Nd4 Bd6 40. Kd2 Bg3 41. Ke2 Nd3 42. Ra6 Ne5 43. Bd5 Bh2 44. Rb6 Ng4 45. Bxe4+ Kh8 46. Bf3 Ne5 47. Rb8+ Kh7 48. Be4+ g6 49. Bd5 Ng4 50. Rb7+ Kh8 51. Bg2 g5 52. Rb1 Kg7 53. Rh1 Be5 54. c4 Nf6 55. c5 g4 56. Kd1 Kg6 57. Rf1 Bb8 58. c6 g3 59. Bh3 h5 60. Rg1 h4 61. Be6 Kg5 62. Nb5 Ne8 63. Nd4 Nf6 64. Nb5 Ne8 65. Bh3 Kh5 66. Rf1 Nc7 67. Rf8 Nxb5 68. Rxb8 Nc7 69. e4 Kg5 70. Rb7 Ne6 71. c7 Nxc7 72. Rxc7 Kf4 73. Rf7+ Kxe4 74. Rf1 Kd4 75. Re1 Kd5 76. Rh1 Ke4 77. Bg2+ Ke3 78. Rf1 Kd4 79. Re1 Kc5 80. Rg1 Kd6 81. Bh3 Ke5 82. Bg2 Kf4 83. Bh3 Ke3 84. Re1+ Kf4 85. Rf1+ Kg5 86. Rg1 Kf4 87. Rf1+ Kg5 88. Rg1 Kf4 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nc6 4. Be3 a6 5. Nc3 Be7 6. d5 Nb8 7. Bc4 b5 8. Bd3 b4 9. Ne2 Bg4 10. Ng3 Nd7 11. O-O Nc5 12. Bc4 Nf6 13. a3 Na4 14. Be2 Nxb2 15. Qe1 h5 16. Qxb4 Bxf3 17. Bxf3 Rb8 18. Qa5 h4 19. Nf5 g6 20. Nxe7 Qxe7 21. Qxa6 O-O 22. Qc6 h3 23. Rfb1 hxg2 24. Ra2 Na4 25. Rxb8 Rxb8 26. Qxa4 Qd8 27. Ra1 Rb2 28. Bxg2 Ng4 29. Bc1 Rb6 30. h3 Nf6 31. Bg5 Rb8 32. Qc6 Kg7 33. Rf1 Rb2 34. f4 exf4 35. Qc3 Ra2 36. Rxf4 Kf8 37. Bxf6 Qxf6 38. Rxf6 g5 39. Rf1 Kg8 40. Qb3 f5 41. Qxa2 fxe4 42. Bxe4 Kg7 43. Qb2+ Kg8 44. Qb8+ Kg7 45. Qf8# 1-0
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nc6 4. Be3 a6 5. Nc3 Be7 6. d5 Nb8 7. h4 Nf6 8. h5 Ng4 9. h6 Nxe3 10. hxg7 Rg8 11. fxe3 Rxg7 12. Kf2 Nd7 13. Kg1 Kf8 14. Bd3 Kg8 15. Qe2 Nc5 16. Rf1 Bd7 17. b4 Nxd3 18. cxd3 Qe8 19. Qb2 Rg6 20. d4 Bf6 21. dxe5 dxe5 22. Nh4 Bxh4 23. Rxh4 Qe7 24. Rh5 Bg4 25. Rh1 a5 26. b5 Qc5 27. Qd2 a4 28. Qf2 Rf8 29. Nxa4 Qc4 30. Nb2 Qxe4 31. a4 Qxd5 32. Qc2 c6 33. bxc6 Qxc6 34. Qd2 Bd7 35. Rh4 Rf6 36. Rd1 Bf5 37. Rc4 Qe6 38. a5 Bg6 39. Qb4 Qa6 40. Na4 Qa7 41. Nb6 Re6 42. Rd7 e4 43. Rcc7 Re5 44. Nc4 Rf5 45. Rd6 Bh5 46. a6 Qa8 47. axb7 Qb8 48. Re7 Be2 49. Rxe4 Rf1+ 50. Kh2 Rc1 51. Na5 Rb1 52. Qxb1 Qxd6+ 53. Kg1 Bd3 54. Qb4 Qc7 55. Re7 Qc1+ 56. Kh2 Qb1 57. Qxb1 Bxb1 58. Nc6 Bf5 59. Rc7 Kg7 60. Nd4 Bg4 61. Kg3 h5 62. Nc6 Be6 63. b8=Q Rxb8 64. Nxb8 Kf8 65. Rc5 h4+ 66. Kxh4 Ke8 67. Nc6 f6 68. Nd4 Bd7 69. Rc2 Kd8 70. Rd2 Ke8 71. Rf2 Kf7 72. Kg3 Ke7 73. Kf4 Ke8 74. Nf5 Kd8 75. Nd4 Ke7 76. Kf3 Ke8 77. Ke2 Ke7 78. Ke1 Ba4 79. Rf1 Bd7 80. Rf3 Ba4 81. Rf1 Bd7 82. Rf3 Ba4 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. c4 Nf6 2. d4 e6 3. e3 d5 4. Nf3 Nbd7 5. Be2 Be7 6. O-O O-O 7. c5 b6 8. c6 Nb8 9. Qa4 Qe8 10. Ne5 Ne4 11. Bb5 Nd6 12. Nc3 f6 13. Nf3 Nxb5 14. Nxb5 Qxc6 15. Qb3 Ba6 16. a4 Qb7 17. Bd2 c6 18. Nc3 Bc4 19. Qc2 Bxf1 20. Rxf1 g5 21. h3 c5 22. a5 Nc6 23. dxc5 bxc5 24. Qa4 Ne5 25. Nxe5 fxe5 26. b3 d4 27. Ne2 Rab8 28. Nc1 Qd5 29. Qa2 Kh8 30. a6 Rb6 31. Qa1 c4 32. exd4 exd4 33. bxc4 Qxc4 34. Rd1 Rxa6 35. Qb1 Rb6 36. Qa1 Ra6 37. Qb2 Rb6 38. Qa1 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. c4 Nf6 2. d4 e6 3. e3 d5 4. Nf3 Nbd7 5. Be2 Be7 6. O-O O-O 7. c5 b6 8. c6 Nb8 9. Qa4 a5 10. Nc3 Bb4 11. Bd2 Ba6 12. Bxa6 Nxa6 13. Kh1 Qe7 14. Qc2 Bxc3 15. Bxc3 Nb8 16. Ne5 Ne4 17. f3 Nd6 18. Rfc1 f6 19. Nd7 Nxd7 20. cxd7 Qxd7 21. e4 dxe4 22. fxe4 f5 23. e5 Nb5 24. Rf1 Nxd4 25. Qf2 Nb5 26. Rad1 Qc6 27. Rc1 Qd5 28. Rfd1 Qxa2 29. Qe2 Qa4 30. Qd2 Rad8 31. Qxd8 Rxd8 32. Rxd8+ Kf7 33. Rcd1 Nxc3 34. bxc3 Qc2 35. R8d7+ Kg6 36. R7d3 Qe2 37. Rg3+ Kf7 38. Rgd3 Qxe5 39. c4 Qc5 40. Rc3 Qb4 41. Rcc1 Ke7 42. c5 bxc5 43. Rc2 a4 44. Rdc1 Kd6 45. Rc4 Qb2 46. Rxc5 a3 47. Rxc7 a2 48. R7c6+ Ke7 49. Re1 a1=Q 50. Rxe6+ Kd8 51. Re8+ Kc7 52. h3 Qaa3 53. R8e7+ Kd6 54. R1e6+ Kc5 55. Re5+ Kd4 56. Re8 Qaa2 57. Re2 Qaa1+ 58. Kh2 Qba3 59. Re1 Qd6+ 60. Kh1 Qa4 61. Rc8 Qg6 62. Rd8+ Kc3 63. Rc8+ Kd2 64. Rf1 Qe4 65. Rf2+ Kd3 66. Rd8+ Kc4 67. Rc8+ Kd3 68. Rd8+ Kc4 69. Rc8+ 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. e4 e6 2. Nf3 a6 3. d4 d5 4. exd5 Qxd5 5. Bd3 Qd8 6. O-O c5 7. Be3 cxd4 8. Nxd4 e5 9. Nb3 Nc6 10. N1d2 Nf6 11. Nc4 Nd5 12. Be4 Be6 13. Bxd5 Qxd5 14. Nb6 Qxd1 15. Raxd1 Rd8 16. Rxd8+ Nxd8 17. c4 Rg8 18. Nd5 Bf5 19. Bb6 Nc6 20. Re1 Bd6 21. Nc5 Bxc5 22. Bxc5 a5 23. h3 Kd7 24. b3 h6 25. f4 exf4 26. Nxf4 Re8 27. Rxe8 Kxe8 28. Nh5 Bb1 29. Nxg7+ Kd7 30. a3 Bc2 31. b4 Ne5 32. Kh2 Nxc4 33. bxa5 Kc6 34. Bf8 Kb5 35. a6 bxa6 36. Ne8 Kc6 37. Bxh6 Kd7 38. Nf6+ Ke6 39. Ng4 Nxa3 40. Ne3 Be4 41. Ng4 Nc4 42. Bg5 a5 43. Bf4 a4 44. Nf2 Bd5 45. Nd1 a3 46. Nc3 Ne5 47. Nxd5 a2 48. Nc7+ Kf5 49. Bd2 a1=Q 50. Nb5 Nf3+ 51. gxf3 Qe5+ 52. Kg1 Qxb5 53. Kf2 Qb2 54. Ke2 Qh8 55. h4 Qxh4 56. f4 Qh8 57. Be3 Qf8 58. Bd2 Qh8 59. Be3 Qf8 60. Bd2 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. e4 e6 2. Nf3 a6 3. d4 d5 4. exd5 Qxd5 5. Bd3 Qd8 6. O-O c5 7. Be3 Nf6 8. Nc3 Nbd7 9. Qd2 b5 10. dxc5 Bxc5 11. Rad1 Bxe3 12. Qxe3 Bb7 13. Be4 Nxe4 14. Nxe4 O-O 15. Ne5 Bd5 16. Nc3 Nxe5 17. Qxe5 Rc8 18. Rfe1 Rxc3 19. Qxc3 Qa8 20. Qg3 Bxa2 21. b3 Qc6 22. Rd2 b4 23. Ra1 Bxb3 24. cxb3 Qc5 25. Qd6 Qc3 26. Rxa6 Qxb3 27. Rb6 Qa3 28. Rxb4 Qa1+ 29. Rd1 Qa3 30. Rb7 Qa8 31. Qb4 Qe8 32. Rdd7 Qc8 33. Rdc7 Qa8 34. Rc1 Qd8 35. h3 h6 36. Ra1 Kh7 37. Raa7 Kg8 38. Rd7 Qc8 39. Rdc7 Qd8 40. Kh2 e5 41. Qc4 Qf6 42. Kg1 Qg6 43. Rc8 Qb1+ 44. Qc1 Qxc1+ 45. Rxc1 Kh7 46. Rc5 f6 47. Rcc7 Rg8 48. Kh1 Kg6 49. Re7 Kh7 50. Kh2 Kg6 51. Re6 Rd8 52. Rb7 Rc8 53. Ree7 Rg8 54. Rb6 Kf5 55. Ra6 Kg5 56. Rb6 Kf5 57. Ra6 Kg5 58. Rc7 Kf5 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. d4 Nf6 2. Nf3 d5 3. c3 e6 4. Bf4 c5 5. e3 Bd6 6. dxc5 Bxc5 7. b4 Bd6 8. Bb5+ Bd7 9. Bxd7+ Qxd7 10. Bxd6 Qxd6 11. O-O a5 12. Qa4+ Nbd7 13. Nbd2 O-O 14. bxa5 Nc5 15. Qb4 Qc7 16. Qb6 Rfc8 17. Nd4 Rxa5 18. Qxc7 Rxc7 19. c4 Ra6 20. cxd5 Nxd5 21. N2f3 Nc3 22. a3 N5e4 23. h3 Rc5 24. Nb3 Rd5 25. Nbd4 Ra4 26. Kh1 Ra6 27. Kg1 Ra4 28. Kh1 Kh8 29. Nc2 Raa5 30. Nb4 Rd8 31. Kg1 Nd2 32. Nxd2 Rxd2 33. Kh1 h6 34. Rfc1 Rc5 35. Rg1 b6 36. Rgf1 Kg8 37. Kh2 Kf8 38. Kh1 Ke7 39. Kh2 Kd8 40. Na6 Rc4 41. Nb4 Rd7 42. Nc2 e5 43. Ne1 Rc5 44. Nf3 Rdc7 45. Rac1 e4 46. Nd4 Ra5 47. Ra1 Nd5 48. Rfb1 Ra4 49. Nf5 Rc2 50. Rd1 Ra5 51. Kg1 Kc7 52. Nxg7 Nf6 53. h4 Rcc5 54. Rd2 Ra8 55. Rad1 Rg8 56. Rd6 Ng4 57. Rd7+ Kb8 58. Rxf7 Ne5 59. Re7 Rc7 60. Re8+ Rxe8 61. Nxe8 Rc8 62. Nf6 Rc4 63. Rd4 Rxd4 64. exd4 Nc4 65. Nxe4 Nxa3 66. d5 Kc7 67. f3 Nc4 68. Kf2 Nd6 69. Ke2 Nxe4 70. fxe4 Kd6 71. Kd2 Ke5 72. Ke2 Kd6 73. Kd2 Ke5 74. Kc2 Kd6 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "0-1"]
+
+1. d4 Nf6 2. Nf3 d5 3. c3 e6 4. Bf4 c5 5. e3 Bd6 6. dxc5 Bxc5 7. Nbd2 O-O 8. Qc2 Nc6 9. O-O-O a6 10. Be2 Qe7 11. Ne5 Nxe5 12. Bxe5 Bd7 13. b4 Bb6 14. Nb3 Bc6 15. Bf3 Nd7 16. Bg3 Nf6 17. Nd4 a5 18. Nxc6 bxc6 19. Qb2 a4 20. a3 Bc7 21. c4 Bxg3 22. hxg3 dxc4 23. Qc2 Qb7 24. Rd6 Ra6 25. Qxc4 Nd5 26. Qe4 h6 27. Qc2 Qc7 28. Qc5 Rd8 29. Rxd8+ Qxd8 30. e4 Nf6 31. Be2 Rb6 32. Rd1 Qc7 33. Bd3 Nd7 34. Qd4 c5 35. Qc3 Qd8 36. Bc2 cxb4 37. axb4 Rb7 38. Bxa4 Rc7 39. Bc6 Qf6 40. Qc2 Ra7 41. f4 Qa1+ 42. Kd2 Qa3 43. Qc3 Qa2+ 44. Ke1 Nf8 45. Qc5 Qa3 46. Ke2 e5 47. f5 Qb2+ 48. Rd2 Qa1 49. Bb5 Ra3 50. Rd8 Qb2+ 51. Rd2 Qb3 52. Bd3 Ra4 53. b5 Nd7 54. Qc6 Nf6 55. Bc2 Qc4+ 56. Qxc4 Rxc4 57. Kf3 Rb4 58. Bd3 Rb3 59. Ke2 Kf8 60. Ra2 Ke7 61. Ra7+ Kf8 62. Ke3 Ng4+ 63. Ke2 Nf6 64. Ke3 Ng4+ 65. Kf3 Rxd3+ 66. Kxg4 Rb3 67. Rb7 Re3 68. f6 gxf6 69. Rc7 Kg7 70. Rc4 Rb3 71. Rc5 Kg6 72. Kh3 Rb4 73. Rd5 Rxe4 74. Rd6 Re2 75. Rd7 Rb2 76. Rb7 e4 77. Re7 f5 78. g4 Kf6 79. Re8 Rxb5 80. gxf5 Re5 81. Rh8 e3 82. Rxh6+ Kg5 83. Rh7 e2 84. Rg7+ Kxf5 85. Kh2 Kf6 86. Rg3 e1=Q 87. Rf3+ Ke7 88. Rh3 Qf2 89. Kh1 Re2 90. Re3+ Rxe3 91. Kh2 Rg3 92. Kh1 Qxg2# 0-1
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "0-1"]
+
+1. c4 e5 2. Nf3 Nc6 3. d4 exd4 4. g3 Bc5 5. Bg2 d5 6. cxd5 Qxd5 7. Bf4 Bd7 8. O-O O-O-O 9. Nc3 Qh5 10. Nb5 Bb6 11. Nfxd4 Bg4 12. Be3 Nxd4 13. Nxd4 Qe5 14. Bxb7+ Kxb7 15. Nc6 Rxd1 16. Nxe5 Rxa1 17. Rxa1 Be6 18. Bf4 Nf6 19. b3 Re8 20. Rf1 Ne4 21. Nd3 Nc3 22. Nc1 Bf5 23. a4 Nxe2+ 24. Nxe2 Rxe2 25. Kg2 Be6 26. b4 Rb2 27. Be5 Rxb4 28. Bxg7 Rxa4 29. h3 a5 30. Ra1 Rxa1 31. Bxa1 a4 32. Bb2 Bc5 33. Ba1 a3 34. f3 a2 35. Bf6 Kc6 36. Be5 Bd7 37. Kh2 Bd6 38. Bb2 Be7 39. f4 Kd5 40. Be5 c5 41. Ba1 c4 42. Bc3 Ke4 43. Be5 Kd3 44. Ba1 c3 45. f5 c2 46. Bb2 Bc5 47. Kg2 Bd6 48. g4 Ke2 49. h4 a1=Q 50. Bxa1 c1=Q 51. Be5 Qf1+ 52. Kh2 Bxe5# 0-1
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. c4 e5 2. Nf3 Nc6 3. d4 exd4 4. g3 Bc5 5. Bg2 d5 6. cxd5 Qxd5 7. Bf4 Bf5 8. Nbd2 Nge7 9. O-O O-O 10. Nb3 Be4 11. Nxc5 Qxc5 12. Bxc7 Nd5 13. Rc1 Qb4 14. Be5 Nxe5 15. Nxe5 Bxg2 16. Kxg2 Qxb2 17. Rc2 Qb6 18. Nd7 Qe6 19. Nxf8 Qe4+ 20. Kg1 Rxf8 21. Qd3 Qxd3 22. exd3 Nc3 23. Re1 a5 24. Re7 b5 25. Rb2 h6 26. h3 a4 27. a3 Rd8 28. g4 h5 29. Kh2 hxg4 30. hxg4 Nd1 31. Rd2 Nc3 32. Rb2 Nd1 33. Rbe2 Kf8 34. Rb7 Kg8 35. Kg1 Nc3 36. Re1 g6 37. Rb6 Rd5 38. Rb8+ Kg7 39. Rc8 Rd7 40. Kh2 f6 41. Rce8 Kf7 42. Rh8 Kg7 43. Rc8 Kh7 44. Rb8 g5 45. Rc8 Kg6 46. Rg8+ Kf7 47. Rh8 Kg7 48. Rc8 Kg6 49. Rf8 Rh7+ 50. Kg3 Rd7 51. Rh8 Kg7 52. Rc8 Kf7 53. Rh8 Kg7 54. Rc8 Kf7 55. Kf3 Kg6 56. Rc6 Rh7 57. Kg3 Rd7 58. Kf3 Rh7 59. Kg3 Rd7 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Bc4 d6 3. Nc3 Nf6 4. Nf3 Be7 5. a4 Be6 6. Bxe6 fxe6 7. O-O Nc6 8. d3 d5 9. Bg5 O-O 10. a5 d4 11. Ne2 h6 12. Bxf6 Rxf6 13. Nd2 Rf7 14. a6 bxa6 15. Rxa6 Qd7 16. Nc4 Raf8 17. Qa1 Bc5 18. Qa4 Bb6 19. b4 Qe8 20. b5 Nb8 21. Rxb6 cxb6 22. Nxe5 Rc7 23. Nxd4 Nd7 24. Nc4 Nc5 25. Qa2 Qh5 26. Nc6 a6 27. Nxb6 axb5 28. Nd4 Rb7 29. Qa5 Qe5 30. Nxb5 Nxd3 31. cxd3 Qc5 32. Nc4 Rxb5 33. Qa2 Rb7 34. Na5 Rbf7 35. Nc4 Qd4 36. Qe2 Ra7 37. Ne3 Ra1 38. Qc2 Rxf1+ 39. Nxf1 Kh8 40. Ne3 Qa1+ 41. Nf1 Qd4 42. Ne3 Ra8 43. h3 Kh7 44. Qb3 Ra1+ 45. Kh2 Ra6 46. Kg1 Rd6 47. Qa2 Qxd3 48. Kh2 Qxe4 49. Qb2 Rd4 50. Qc1 Rb4 51. Qd2 Qd4 52. Qc2+ Qe4 53. Qd2 Rb1 54. Qd6 Ra1 55. Qd2 Qe5+ 56. g3 Qe4 57. g4 Qb1 58. Kg3 Ra2 59. Qd6 Qg1+ 60. Kf3 Rxf2+ 61. Ke4 Qh1+ 62. Kd3 Qb1+ 63. Kc4 Qc1+ 64. Nc2 Rxc2+ 65. Kb5 Qb1+ 66. Qb4 Qxb4+ 67. Kxb4 h5 68. Kb5 Rc3 69. gxh5 Kh6 70. Kb4 Rxh3 71. Kc5 Rxh5+ 72. Kd6 g5 73. Kxe6 g4 74. Kd7 g3 75. Kc6 Kg6 76. Kc7 g2 77. Kb6 Rg5 78. Kc7 Rh5 79. Kb6 Rg5 80. Kc7 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Bc4 d6 3. Nc3 Nf6 4. Nf3 Be7 5. a4 Be6 6. Bxe6 fxe6 7. a5 Nc6 8. a6 b6 9. O-O O-O 10. d3 d5 11. Bg5 Bb4 12. Nb5 dxe4 13. Bxf6 Rxf6 14. dxe4 Qxd1 15. Raxd1 Rf7 16. Ng5 Re7 17. c3 Bc5 18. b4 Bxb4 19. cxb4 Nxb4 20. Ra1 c5 21. Nf3 Nc6 22. Rad1 Nd4 23. Nbxd4 exd4 24. Ne5 Rf8 25. Rfe1 b5 26. Rd2 Rc7 27. Rb2 b4 28. Rc1 Rfc8 29. Rc4 Kf8 30. Rbc2 Ke7 31. Nd3 Kd6 32. e5+ Kd5 33. Nxb4+ Kxe5 34. Nd3+ Kd6 35. Kf1 Rc6 36. h3 Rxa6 37. Rxd4+ cxd4 38. Rxc8 Ra1+ 39. Ke2 Ra4 40. Kf3 Ra5 41. Rd8+ Ke7 42. Ra8 h6 43. Ke4 Ra4 44. Ne5 Ra2 45. Kxd4 Rxf2 46. Rxa7+ Kf8 47. g4 Kg8 48. Nd3 Rh2 49. Nf4 g5 50. Nxe6 Rxh3 51. Kd5 Rg3 52. Ra8+ Kf7 53. Ra7+ Kf6 54. Nd4 Rxg4 55. Ra6+ Kf7 56. Rxh6 Rh4 57. Ra6 Rh3 58. Ke4 Rh4+ 59. Ke5 Rh3 60. Kf5 Rh1 61. Kxg5 Rg1+ 62. Kf4 Rf1+ 63. Ke5 Re1+ 64. Kd5 Re8 65. Ra2 Rd8+ 66. Ke4 Re8+ 67. Kd5 Rd8+ 68. Ke4 Re8+ 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. c4 Nf6 2. Nf3 c6 3. d4 d5 4. cxd5 Bg4 5. Qb3 Qc7 6. Ne5 cxd5 7. Nc3 Nc6 8. Nxg4 Nxg4 9. Nxd5 Qd7 10. e3 O-O-O 11. Nb4 Nxb4 12. Qxb4 Kb8 13. Bb5 Qd5 14. O-O e6 15. Qc4 Bd6 16. h3 Qh5 17. Bd2 Nh2 18. Bb4 Nxf1 19. Rxf1 a6 20. Ba4 Bxb4 21. Qxb4 Ka8 22. Bc2 Qb5 23. Qxb5 axb5 24. Bd3 Rd5 25. Be4 Rd6 26. Bd3 Rd5 27. Rc1 h6 28. Rc7 f5 29. Rxg7 Rc8 30. Rh7 Rc1+ 31. Kh2 Ra1 32. a3 Ra2 33. Rxh6 Rxb2 34. Rxe6 Rd2 35. Bb1 Rxf2 36. Rf6 Re2 37. Rf8+ Ka7 38. Rxf5 Rxf5 39. Bxf5 Rxe3 40. d5 Re5 41. Be6 Kb6 42. Bf7 Kc7 43. Kg1 Re3 44. Kh2 Kd6 45. Bh5 b6 46. Bf3 Rxa3 47. h4 Ra4 48. h5 Rh4+ 49. Kg3 Rh1 50. Kf4 b4 51. g4 Rh3 52. g5 Rh4+ 53. Kg3 Rc4 54. h6 b3 55. h7 b2 56. h8=Q b1=Q 57. Qf6+ Kc5 58. Qc6+ Kd4 59. Qf6+ Kc5 60. g6 Qg1+ 61. Kh3 Qf1+ 62. Kg3 Qg1+ 63. Kh3 Qf1+ 64. Kg3 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1-0"]
+
+1. c4 Nf6 2. Nf3 c6 3. d4 d5 4. cxd5 Bg4 5. Qb3 Qc7 6. Ne5 cxd5 7. Nc3 e6 8. Bf4 Nbd7 9. Ng6 e5 10. Nxe5 Nxe5 11. Bxe5 Bd6 12. Bxf6 gxf6 13. Nxd5 Qa5+ 14. Kd1 Be6 15. Nxf6+ Ke7 16. d5 Bf5 17. e4 Kxf6 18. exf5 Bf4 19. Qc3+ Qxc3 20. bxc3 Rad8 21. c4 Rhg8 22. g3 Be5 23. Rb1 b6 24. Bh3 Bd4 25. Rf1 h6 26. Kc2 Kg7 27. Kd3 Bf6 28. Rb3 Kh8 29. a4 Rg5 30. g4 Rd6 31. a5 Rg8 32. axb6 axb6 33. Rfb1 Bd8 34. Ra1 Rd7 35. Ra6 Kh7 36. Ra8 Kh8 37. Bf1 Rxg4 38. Rxb6 Kh7 39. Rbb8 Bf6 40. h3 Rd4+ 41. Ke3 Rd1 42. Be2 Rh1 43. Bg4 Re1+ 44. Kd3 Rf1 45. Rb6 Rd8 46. Ra7 Kg7 47. Rbb7 Rf8 48. Bh5 Bh4 49. f3 Rd1+ 50. Kc2 Rh1 51. Rxf7+ Rxf7 52. Rxf7+ Kg8 53. Rb7 Bf6 54. Rb8+ Kg7 55. Rb7+ Kg8 56. Bg4 Bg5 57. Rb8+ Kh7 58. Rb7+ Kg8 59. Kd3 Rd1+ 60. Ke2 Rd2+ 61. Ke1 Rc2 62. Rb8+ Kh7 63. Rc8 Ra2 64. d6 Ra1+ 65. Kf2 Ra2+ 66. Kg3 Bf6 67. Rc7+ Kg8 68. f4 Rd2 69. d7 Bd8 70. Rb7 Rd3+ 71. Kg2 Rd2+ 72. Kg1 Kh7 73. Bf3 Rd4 74. Bd5 Rd1+ 75. Kg2 Rd2+ 76. Kf3 Rd3+ 77. Ke2 Rd4 78. Rb8 Be7 79. Re8 Bh4 80. Ke3 Rd1 81. d8=Q Bxd8 82. Rxd8 Ra1 83. f6 Ra3+ 84. Kd4 Rg3 85. f7 Kg6 86. Rg8+ Kh5 87. f8=Q Rg5 88. fxg5 hxg5 89. Rh8+ Kg6 90. Rh6# 1-0
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "incumbent"]
+[Black "forcing-trained"]
+[Result "1/2-1/2"]
+
+1. d4 c5 2. dxc5 Nf6 3. a3 Nc6 4. b4 d6 5. Bb2 dxc5 6. Qxd8+ Kxd8 7. b5 Nd4 8. Bxd4 cxd4 9. Nf3 a6 10. Nxd4 axb5 11. Nf3 Ne4 12. e3 Ra5 13. Be2 b4 14. O-O e5 15. Bd3 f5 16. Bxe4 fxe4 17. Ng5 Kc7 18. Nf7 Rg8 19. a4 Be7 20. h4 Rf8 21. Ng5 Bf5 22. Nd2 Ra6 23. Ngxe4 Bg6 24. Ra2 Bxh4 25. Rb2 Be7 26. Ng3 Rxa4 27. Nc4 e4 28. Ne5 Bf5 29. Nxf5 Rxf5 30. Nc4 Rd5 31. Rb3 Ra2 32. Nb2 Rd2 33. Rc1 b6 34. Kf1 Bf6 35. Nd1 Be7 36. c3 bxc3 37. Rbxc3+ Kd7 38. Rc4 b5 39. Rxe4 Ke8 40. Kg1 b4 41. Rg4 Kf7 42. Rf4+ Ke8 43. Rg4 Kf7 44. Rf4+ Kg6 45. Rg4+ 1/2-1/2
+
+[Event "Offline forcing round vs incumbent, depth 6, no clock"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "forcing-trained"]
+[Black "incumbent"]
+[Result "1-0"]
+
+1. d4 c5 2. dxc5 Nf6 3. a3 Nc6 4. b4 d6 5. Bb2 dxc5 6. Qxd8+ Kxd8 7. b5 Nd4 8. Bxd4 cxd4 9. Nf3 Bd7 10. Ng5 Ke8 11. Nf3 Bxb5 12. Nbd2 Rc8 13. Nxd4 Bd7 14. N2f3 Rc5 15. Ra2 Ne4 16. e3 Nc3 17. Rb2 e5 18. Ne2 Bc6 19. Nxc3 Rxc3 20. a4 Ra3 21. Nxe5 Bd6 22. Nxc6 Ra1+ 23. Kd2 bxc6 24. Rb7 Rxa4 25. Be2 Rf8 26. Bf3 Ra6 27. Rd1 Be5 28. Kd3 h6 29. Ke4 Bxh2 30. Kd3 Kd8 31. Ke4+ Kc8 32. Rdd7 f5+ 33. Kd4 Ra2 34. Kd3 c5 35. Bd5 Ra3+ 36. Ke2 Rc3 37. Be6 Rxc2+ 38. Kf3 Rxf2+ 39. Kxf2 Bg3+ 40. Ke2 Rf6 41. Rdc7+ Kd8 42. Rc8# 1-0

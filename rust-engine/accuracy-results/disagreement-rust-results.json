@@ -1,0 +1,21 @@
+{
+  "positions": 300,
+  "near_equal": 221,
+  "mean_mae_cp": [
+    127.69,
+    119.9
+  ],
+  "near_mae_cp": [
+    98.1,
+    81.0
+  ],
+  "overall_improvement_bootstrap_95": [
+    0.9,
+    14.21
+  ],
+  "near_improvement_bootstrap_95": [
+    11.46,
+    22.76
+  ],
+  "python_rust_within_one_cp": 300
+}

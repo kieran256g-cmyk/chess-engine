@@ -1,0 +1,59 @@
+[Event "Book comparison from move one; skill 0; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "No book"]
+[Black "Stockfish skill 0"]
+[Result "1-0"]
+
+1. e4 c5 2. Bc4 Nc6 3. d3 e6 4. Nc3 Nf6 5. Bf4 e5 6. Bg3 Rb8 7. Nf3 d6 8. O-O Bg4 9. Bh4 Be7 10. Bxf6 Bxf6 11. h3 Bc8 12. Nd5 a6 13. Qe2 b5 14. Nxf6+ Qxf6 15. Bd5 Bd7 16. a4 Nb4 17. a5 Qg6 18. Ra3 Nxd5 19. exd5 b4 20. Nxe5 Qf6 21. Nc6+ Be6 22. dxe6 bxa3 23. Nxb8 axb2 24. exf7+ Kf8 25. Qe8# 1-0
+
+[Event "Book comparison from move one; skill 0; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish skill 0"]
+[Black "No book"]
+[Result "0-1"]
+
+1. c4 Nc6 2. Nc3 e5 3. b3 d6 4. Nf3 e4 5. Nxe4 Nge7 6. Bb2 Nf5 7. e3 h5 8. h4 a5 9. a3 a4 10. Bd3 Ne5 11. Bc2 axb3 12. Neg5 bxc2 13. Qc1 Nd3+ 14. Ke2 Nxc1+ 15. Kf1 Nd3 16. Nxf7 Kxf7 17. Ng5+ Kg8 18. Bc1 Qf6 19. Ne4 Qxa1 20. Ke2 Nxc1+ 21. Kf1 Nb3+ 22. Ke2 Qxh1 23. Nf6+ gxf6 24. Kd3 c1=Q 25. c5 Nxc5+ 26. Ke2 Qcd1# 0-1
+
+[Event "Book comparison from move one; skill 0; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Standard book"]
+[Black "Stockfish skill 0"]
+[Result "1-0"]
+
+1. e4 { Opening book; no search. } 1... c5 2. Nc3 { Opening book; no search. } 2... Nc6 3. Nge2 { Opening book; no search. } 3... a6 4. d3 d6 5. a3 Bd7 6. Be3 Rc8 7. g3 Bg4 8. Bg2 e5 9. O-O Nf6 10. h3 Bxe2 11. Nxe2 g6 12. c3 Bg7 13. d4 exd4 14. cxd4 Nxd4 15. Nxd4 cxd4 16. Qxd4 O-O 17. Qb4 Qe7 18. Bf4 Rc5 19. Rae1 a5 20. Qa4 Nh5 21. Bd2 Bxb2 22. Be3 Rcc8 23. g4 Qe8 24. Qb3 Qe5 25. gxh5 b5 26. hxg6 Bc3 27. gxf7+ Rxf7 28. Rd1 Qh2+ 29. Kxh2 a4 30. Qxb5 Be5+ 31. Kg1 Rcf8 32. Qxa4 Bf4 33. Bxf4 d5 34. Bd6 d4 35. Bxf8 Rxf8 36. Rxd4 Rf7 37. Rd8+ Kg7 38. Qd4+ Kg6 39. Rd6+ Kh5 40. Qd1+ Kh4 41. Qg4# 1-0
+
+[Event "Book comparison from move one; skill 0; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish skill 0"]
+[Black "Standard book"]
+[Result "0-1"]
+
+1. e4 e6 { Opening book; no search. } 2. d4 d5 { Opening book; no search. } 3. Nc3 Nf6 { Opening book; no search. } 4. f3 c5 5. Bb5+ Bd7 6. e5 cxd4 7. Bxd7+ Nfxd7 8. Qxd4 Nc6 9. Qd2 d4 10. Nb5 Ndxe5 11. Nh3 Qb6 12. f4 Nc4 13. Na3 Nxd2 14. Kd1 Bxa3 15. Rg1 Bxb2 16. a3 Bxa1 17. Re1 Nb1 18. Bd2 Nxd2 19. Re2 Qb1+ 20. Kxd2 Bc3+ 21. Kd3 Qb5+ 22. Ke4 Qxe2# 0-1
+
+[Event "Book comparison from move one; skill 0; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Aggressive book"]
+[Black "Stockfish skill 0"]
+[Result "1-0"]
+
+1. e4 { Opening book; no search. } 1... Nc6 2. d4 { Opening book; no search. } 2... e5 3. dxe5 { Opening book; no search. } 3... Bb4+ 4. Bd2 a5 5. Bc3 Qh4 6. Nd2 Qh6 7. Bxb4 axb4 8. Nc4 Qe6 9. Nh3 Nxe5 10. Nf4 Qf6 11. Nd5 Kd8 12. Nxf6 Rxa2 13. Nxe5 Rxa1 14. Qxa1 b3 15. Nxf7+ Ke7 16. Nxh8 Kxf6 17. cxb3 Ke6 18. Bc4+ Kd6 19. Bxg8 Ke5 20. Qa8 Kd4 21. O-O c5 22. Qxc8 d5 23. Rd1+ Ke5 24. Rxd5+ Kf4 25. Qf5# 1-0
+
+[Event "Book comparison from move one; skill 0; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish skill 0"]
+[Black "Aggressive book"]
+[Result "0-1"]
+
+1. d4 d5 { Opening book; no search. } 2. Nf3 e6 { Opening book; no search. } 3. Bf4 c5 { Opening book; no search. } 4. c4 cxd4 5. Qxd4 Nc6 6. Qd3 Qf6 7. cxd5 exd5 8. Qe3+ Be6 9. Qc1 Bb4+ 10. Nc3 d4 11. e4 dxc3 12. Kd1 cxb2 13. Qxc6+ bxc6 14. Bc1 bxa1=Q 15. h3 Qfb2 16. e5 Qaxc1# 0-1

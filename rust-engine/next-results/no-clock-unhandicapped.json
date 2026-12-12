@@ -1,0 +1,60 @@
+{
+  "depth": 6,
+  "clock": null,
+  "stockfish_strength_limited": false,
+  "summary": {
+    "wins": 1,
+    "draws": 5,
+    "losses": 2
+  },
+  "games": [
+    {
+      "opening": "accuracy-202612106141-4-8",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612106141-4-8",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612106141-3-8",
+      "color": "white",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612106141-3-8",
+      "color": "black",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612106141-3-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612106141-3-7",
+      "color": "black",
+      "score": 1,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612106141-5-9",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612106141-5-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    }
+  ]
+}

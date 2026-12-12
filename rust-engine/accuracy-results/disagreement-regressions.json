@@ -1,0 +1,36 @@
+[
+  {
+    "profile": "neural-value-forcing.json",
+    "moves": {
+      "27": {
+        "played": "gxf5",
+        "teacher": "Kg7"
+      },
+      "29": {
+        "played": "Bd4",
+        "teacher": "Bd4"
+      },
+      "30": {
+        "played": "Bd4",
+        "teacher": "Bxg2"
+      }
+    }
+  },
+  {
+    "profile": "neural-value-disagreement.json",
+    "moves": {
+      "27": {
+        "played": "gxf5",
+        "teacher": "Kg7"
+      },
+      "29": {
+        "played": "Bb5",
+        "teacher": "Bd4"
+      },
+      "30": {
+        "played": "Bd4",
+        "teacher": "Bxg2"
+      }
+    }
+  }
+]

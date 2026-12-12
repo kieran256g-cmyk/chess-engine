@@ -1,0 +1,51 @@
+{
+  "recipe": {
+    "epoch": 6,
+    "rate": 0.0018,
+    "anchor": 0.09,
+    "pair_weight": 0.15
+  },
+  "static_training_positions": 823,
+  "new_training_pairs": 82,
+  "actual_engine_disagreements": 56,
+  "development": {
+    "incumbent": {
+      "n": 147,
+      "mae": 93.53061224489795,
+      "near_count": 107,
+      "near_mae": 63.981308411214954,
+      "pair_count": 49,
+      "pair_accuracy": 0.3877551020408163,
+      "pair_gap_mae": 185.28571428571428
+    },
+    "candidate": {
+      "n": 147,
+      "mae": 90.96598639455782,
+      "near_count": 107,
+      "near_mae": 48.60747663551402,
+      "pair_count": 49,
+      "pair_accuracy": 0.4489795918367347,
+      "pair_gap_mae": 165.0204081632653
+    }
+  },
+  "fresh_test": {
+    "incumbent": {
+      "n": 300,
+      "mae": 127.69,
+      "near_count": 221,
+      "near_mae": 98.09954751131222,
+      "pair_count": 102,
+      "pair_accuracy": 0.47058823529411764,
+      "pair_gap_mae": 193.51960784313727
+    },
+    "candidate": {
+      "n": 300,
+      "mae": 119.9,
+      "near_count": 221,
+      "near_mae": 80.99547511312217,
+      "pair_count": 102,
+      "pair_accuracy": 0.4803921568627451,
+      "pair_gap_mae": 173.86274509803923
+    }
+  }
+}

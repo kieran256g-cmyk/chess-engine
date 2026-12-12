@@ -1,0 +1,156 @@
+{
+  "depth": 6,
+  "clock": null,
+  "ply_cap": null,
+  "results": {
+    "wins": 4,
+    "draws": 15,
+    "losses": 5
+  },
+  "games": [
+    {
+      "opening": "accuracy-202612119977-0-7",
+      "color": "black",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-0-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-0-8",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-0-8",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-0-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-0-9",
+      "color": "white",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-1-7",
+      "color": "black",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-1-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-1-8",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-1-8",
+      "color": "white",
+      "score": 1,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-1-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-1-9",
+      "color": "white",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-2-7",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-2-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-3-8",
+      "color": "black",
+      "score": 0,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-3-8",
+      "color": "white",
+      "score": 1,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-3-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-3-9",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-4-7",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-4-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-5-7",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    },
+    {
+      "opening": "accuracy-202612119977-5-7",
+      "color": "white",
+      "score": 1,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-5-9",
+      "color": "black",
+      "score": 1,
+      "termination": "CHECKMATE"
+    },
+    {
+      "opening": "accuracy-202612119977-5-9",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION"
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "game": {
+    "opening": "Four Knights",
+    "opening_id": "accuracy-202612106141-0-7",
+    "round_depth": 6,
+    "native_color": "black",
+    "opponent": "Stockfish 19, nominal UCI_Elo 1850",
+    "result": "1-0",
+    "finish": "40.Rh7#"
+  },
+  "teacher": {
+    "build": "Stockfish 19 full-strength",
+    "threads": 1,
+    "nodes_per_root": 550000,
+    "score_perspective": "White; centipawns except mates"
+  },
+  "first_clear_missed_chance": "15...Be6",
+  "first_winning_to_equal": "27...gxf5",
+  "decisive_reversal": "29...Bc6",
+  "variation_crosscheck": {
+    "29...Bd4 30.Qh5": "30...Qc5 31.c4 Qxe5, White POV -872",
+    "29...Bc6 30.Qh5": "30...Re8 31.g6, White POV +571",
+    "nodes_per_position": 750000
+  },
+  "critical_moves": [
+    {
+      "move": 15,
+      "side": "black",
+      "played": "Be6",
+      "best": "Bxg5",
+      "before": -430,
+      "played_cp": -145,
+      "loss_cp": 285,
+      "pv": "15...Bxg5 16. Bxg5 Qxg5 17. Qc1 Qa5+ 18. Kf1 Qb6 19. Qg5 f5 20. Nf4",
+      "played_pv": "15...Be6 16. Nf4",
+      "fen": "r1bq1rk1/1pp1bpp1/p7/6P1/P2pP1n1/3P4/1PP1NPP1/R1BQK2R b KQ - 0 15",
+      "deep_best": {
+        "score": "-401",
+        "cp": -401,
+        "pv": "15...Bxg5 16. Bxg5 Qxg5 17. Qc1 Qxc1+ 18. Rxc1 c5 19. f3 Ne5 20. Kd2 f5 21. Rh5 g6 22. Rg5",
+        "move": "Bxg5"
+      },
+      "deep_played": {
+        "score": "-195",
+        "cp": -195,
+        "pv": "15...Be6 16. Nf4",
+        "move": "Be6"
+      },
+      "native_replay": {
+        "native": {
+          "6": {
+            "best": "Be6",
+            "score_white": "-417",
+            "nodes": 102172
+          },
+          "7": {
+            "best": "Be6",
+            "score_white": "-414",
+            "nodes": 295644
+          },
+          "8": {
+            "best": "Be6",
+            "score_white": "-405",
+            "nodes": 976304
+          }
+        },
+        "no_lmr_or_root_probe": {
+          "6": {
+            "best": "Be6",
+            "score_white": "-417",
+            "nodes": 281365
+          },
+          "7": {
+            "best": "Bxg5",
+            "score_white": "-420",
+            "nodes": 1662894
+          },
+          "8": {
+            "best": "Ne5",
+            "score_white": "-400",
+            "nodes": 10275885
+          }
+        }
+      }
+    },
+    {
+      "move": 18,
+      "side": "black",
+      "played": "Qd6",
+      "best": "Bg4",
+      "before": -286,
+      "played_cp": -147,
+      "loss_cp": 139,
+      "pv": "18...Bg4 19. Qc1 Bc5 20. Rh4 Qd7 21. b4 Bxb4+ 22. c3 Be7 23. Qxe3",
+      "played_pv": "18...Qd6 19. Qc1",
+      "fen": "r2q1rk1/1pp1bpp1/p3b3/6P1/P3PP2/3Pp3/1PP1N1P1/R2QK2R b KQ - 0 18",
+      "deep_best": {
+        "score": "-271",
+        "cp": -271,
+        "pv": "18...f5 19. Nc3 Qd6 20. g3 Bxg5 21. e5 Qc6 22. Qh5 Bh6 23. Rh2 Rae8 24. a5 Bf7 25. Qe2",
+        "move": "f5"
+      },
+      "deep_played": {
+        "score": "-139",
+        "cp": -139,
+        "pv": "18...Qd6 19. Qc1",
+        "move": "Qd6"
+      },
+      "native_replay": {}
+    },
+    {
+      "move": 20,
+      "side": "black",
+      "played": "Bd7",
+      "best": "Bxg5",
+      "before": -305,
+      "played_cp": -113,
+      "loss_cp": 192,
+      "pv": "20...Bxg5 21. Rh5",
+      "played_pv": "20...Bd7 21. a5",
+      "fen": "r4rk1/1pp1bpp1/pq2b3/5PP1/P3P3/3Pp3/1PP1N1P1/R1Q1K2R b KQ - 0 20",
+      "deep_best": {
+        "score": "-310",
+        "cp": -310,
+        "pv": "20...Bxg5 21. Rh5 Qb4+ 22. Nc3 Bf6 23. Rb1 Rad8 24. Ke2 Bxc3 25. bxc3 Qxc3 26. g4 g6 27. Rh3",
+        "move": "Bxg5"
+      },
+      "deep_played": {
+        "score": "-118",
+        "cp": -118,
+        "pv": "20...Bd7 21. a5",
+        "move": "Bd7"
+      },
+      "native_replay": {}
+    },
+    {
+      "move": 24,
+      "side": "black",
+      "played": "Rfb8",
+      "best": "Bxg5",
+      "before": -695,
+      "played_cp": -152,
+      "loss_cp": 543,
+      "pv": "24...Bxg5 25. Qb2+ f6 26. O-O-O Qb8 27. Rh1+ Kg7 28. Qc3 Rh8 29. Rxh8",
+      "played_pv": "24...Rfb8 25. Qb2+",
+      "fen": "r4r1k/qppbbp2/p5p1/P4PP1/1P2P3/3Pp3/2P1N1P1/R1Q1K3 b Q - 0 24",
+      "deep_best": {
+        "score": "-773",
+        "cp": -773,
+        "pv": "24...Bxg5 25. Qb2+ f6 26. O-O-O Kg7 27. e5 c5 28. e6 Bc6 29. d4 cxd4 30. Rxd4 Rh8 31. Qc3",
+        "move": "Bxg5"
+      },
+      "deep_played": {
+        "score": "-280",
+        "cp": -280,
+        "pv": "24...Rfb8 25. Qb2+",
+        "move": "Rfb8"
+      },
+      "native_replay": {
+        "native": {
+          "6": {
+            "best": "Rfb8",
+            "score_white": "-872",
+            "nodes": 104260
+          },
+          "7": {
+            "best": "gxf5",
+            "score_white": "-870",
+            "nodes": 349856
+          },
+          "8": {
+            "best": "gxf5",
+            "score_white": "-871",
+            "nodes": 1105557
+          }
+        },
+        "no_lmr_or_root_probe": {
+          "6": {
+            "best": "Rfb8",
+            "score_white": "-872",
+            "nodes": 360681
+          },
+          "7": {
+            "best": "gxf5",
+            "score_white": "-870",
+            "nodes": 1519855
+          },
+          "8": {
+            "best": "Bxb4+",
+            "score_white": "-884",
+            "nodes": 3545239
+          }
+        }
+      }
+    },
+    {
+      "move": 27,
+      "side": "black",
+      "played": "gxf5",
+      "best": "Kg7",
+      "before": -544,
+      "played_cp": -19,
+      "loss_cp": 525,
+      "pv": "27...Kg7 28. Qb2+ Bd4 29. c3 Be5 30. Nxg6 fxg6 31. Qa3 Bd6 32. Qb3",
+      "played_pv": "27...gxf5 28. Qh1+",
+      "fen": "rr5k/qppb1p2/p5p1/P1b2PP1/4PN2/3Pp3/2P1K1P1/R1Q5 b - - 3 27",
+      "deep_best": {
+        "score": "-439",
+        "cp": -439,
+        "pv": "27...Kg7 28. f6+",
+        "move": "Kg7"
+      },
+      "deep_played": {
+        "score": "0",
+        "cp": 0,
+        "pv": "27...gxf5 28. Qh1+ Kg8 29. g6 fxg6 30. Qh6 Bf8 31. Qxg6+ Bg7 32. Ne6 Bxe6 33. Qxe6+ Kf8 34. Rf1",
+        "move": "gxf5"
+      },
+      "native_replay": {
+        "native": {
+          "6": {
+            "best": "gxf5",
+            "score_white": "-898",
+            "nodes": 84790
+          },
+          "7": {
+            "best": "gxf5",
+            "score_white": "-881",
+            "nodes": 185010
+          },
+          "8": {
+            "best": "gxf5",
+            "score_white": "-886",
+            "nodes": 756931
+          }
+        },
+        "no_lmr_or_root_probe": {
+          "6": {
+            "best": "gxf5",
+            "score_white": "-898",
+            "nodes": 158624
+          },
+          "7": {
+            "best": "gxf5",
+            "score_white": "-878",
+            "nodes": 662885
+          },
+          "8": {
+            "best": "gxf5",
+            "score_white": "-885",
+            "nodes": 2873479
+          }
+        }
+      }
+    },
+    {
+      "move": 29,
+      "side": "black",
+      "played": "Bc6",
+      "best": "Bd4",
+      "before": -286,
+      "played_cp": 259,
+      "loss_cp": 545,
+      "pv": "29...Bd4 30. g6",
+      "played_pv": "29...Bc6 30. Qh5",
+      "fen": "rr4k1/qppb1p2/p7/P1b1PpP1/5N2/3Pp3/2P1K1P1/R6Q b - - 0 29",
+      "deep_best": {
+        "score": "-566",
+        "cp": -566,
+        "pv": "29...Bd4 30. g6",
+        "move": "Bd4"
+      },
+      "deep_played": {
+        "score": "+475",
+        "cp": 475,
+        "pv": "29...Bc6 30. Qh5 Kf8 31. g6 Re8 32. Rh1 Ke7 33. Qg5+ Kd7 34. Qxf5+ Ke7 35. Qxf7+ Kd8 36. g7",
+        "move": "Bc6"
+      },
+      "native_replay": {
+        "native": {
+          "6": {
+            "best": "Bc6",
+            "score_white": "-930",
+            "nodes": 74144
+          },
+          "7": {
+            "best": "Bb5",
+            "score_white": "-920",
+            "nodes": 197436
+          },
+          "8": {
+            "best": "Bc6",
+            "score_white": "-913",
+            "nodes": 665746
+          }
+        },
+        "no_lmr_or_root_probe": {
+          "6": {
+            "best": "Bc6",
+            "score_white": "-913",
+            "nodes": 189511
+          },
+          "7": {
+            "best": "Bc6",
+            "score_white": "-901",
+            "nodes": 758242
+          },
+          "8": {
+            "best": "Bd4",
+            "score_white": "-901",
+            "nodes": 7153039
+          }
+        }
+      }
+    },
+    {
+      "move": 30,
+      "side": "black",
+      "played": "Bd4",
+      "best": "Bxg2",
+      "before": 168,
+      "played_cp": 689,
+      "loss_cp": 521,
+      "pv": "30...Bxg2 31. Qxf5",
+      "played_pv": "30...Bd4 31. g6 Be8 32. Qh7+ Kf8 33. g7+ Ke7 34. g8=Q Qc5 35. Qg5+",
+      "fen": "rr4k1/qpp2p2/p1b5/P1b1PpP1/5N2/3Pp2Q/2P1K1P1/R7 b - - 2 30",
+      "deep_best": {
+        "score": "+332",
+        "cp": 332,
+        "pv": "30...Bxg2 31. Qxf5",
+        "move": "Bxg2"
+      },
+      "deep_played": {
+        "score": "+909",
+        "cp": 909,
+        "pv": "30...Bd4 31. g6 Be8 32. Qh7+ Kf8 33. g7+ Ke7 34. g8=Q Qc5 35. Qg5+ Kd7 36. Qgxf5+ Kd8",
+        "move": "Bd4"
+      },
+      "native_replay": {
+        "native": {
+          "6": {
+            "best": "Bd4",
+            "score_white": "-946",
+            "nodes": 71448
+          },
+          "7": {
+            "best": "Bd4",
+            "score_white": "-930",
+            "nodes": 185770
+          },
+          "8": {
+            "best": "Bd4",
+            "score_white": "-897",
+            "nodes": 734733
+          }
+        },
+        "no_lmr_or_root_probe": {
+          "6": {
+            "best": "Bd4",
+            "score_white": "-927",
+            "nodes": 172006
+          },
+          "7": {
+            "best": "Bd4",
+            "score_white": "-911",
+            "nodes": 1138212
+          },
+          "8": {
+            "best": "Bd4",
+            "score_white": "-886",
+            "nodes": 3646670
+          }
+        }
+      }
+    },
+    {
+      "move": 31,
+      "side": "black",
+      "played": "fxg6",
+      "best": "Be8",
+      "before": 669,
+      "played_cp": 9994,
+      "loss_cp": 9325,
+      "pv": "31...Be8 32. Qh7+",
+      "played_pv": "31...fxg6 32. Rh1 Bf3+ 33. gxf3 Kf7 34. Qh7+ Ke8 35. Qg8+ Kd7 36. Rh7+",
+      "fen": "rr4k1/qpp2p2/p1b3P1/P3Pp2/3b1N2/3Pp2Q/2P1K1P1/R7 b - - 0 31",
+      "deep_best": {
+        "score": "#+6",
+        "cp": 9994,
+        "pv": "31...Be8 32. Ne6 fxe6 33. Qh7+ Kf8 34. g7+ Ke7 35. g8=Q+ Kd8 36. Qhf7 Bxa1 37. Qfxe8#",
+        "move": "Be8"
+      },
+      "deep_played": {
+        "score": "#+6",
+        "cp": 9994,
+        "pv": "31...fxg6 32. Rh1 Bf3+ 33. gxf3 Kf7 34. Qh7+ Ke8 35. Qg8+ Kd7 36. Rh7+ Kc6 37. Qd5#",
+        "move": "fxg6"
+      },
+      "native_replay": {
+        "native": {
+          "6": {
+            "best": "fxg6",
+            "score_white": "-897",
+            "nodes": 51674
+          },
+          "7": {
+            "best": "fxg6",
+            "score_white": "-891",
+            "nodes": 93464
+          },
+          "8": {
+            "best": "Kf8",
+            "score_white": "-563",
+            "nodes": 573916
+          }
+        },
+        "no_lmr_or_root_probe": {
+          "6": {
+            "best": "fxg6",
+            "score_white": "-897",
+            "nodes": 119788
+          },
+          "7": {
+            "best": "fxg6",
+            "score_white": "-891",
+            "nodes": 408311
+          },
+          "8": {
+            "best": "fxg6",
+            "score_white": "-404",
+            "nodes": 2266509
+          }
+        }
+      }
+    }
+  ]
+}

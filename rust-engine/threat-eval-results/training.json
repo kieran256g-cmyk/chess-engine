@@ -1,0 +1,10 @@
+{
+  "points": 850,
+  "pairs": 150,
+  "base_mae": 291.11,
+  "threat_mae": 284.78,
+  "base_pair_fraction": 0.4733,
+  "threat_pair_fraction": 0.4933,
+  "base_pair_mae": 221.4,
+  "threat_pair_mae": 218.82
+}

@@ -1,0 +1,2140 @@
+{
+  "teacher": "Stockfish 19; 4500 nodes chronological scan, 85000 unrestricted and 60000 played-move rechecks, scores from deeper-search perspective; mate scores capped at 2500; approximate rather than ground truth",
+  "games": [
+    {
+      "game": 1,
+      "opening": "accuracy-202612106141-0-7",
+      "color": "black",
+      "result": "1-0",
+      "quick_opening_cp": -110,
+      "selection": "clear drop",
+      "turning": {
+        "ply": 33,
+        "san": "17...Be6",
+        "uci": "g4e6",
+        "best": "17...g6",
+        "best_uci": "g7g6",
+        "best_cp": -179,
+        "played_cp": -312,
+        "loss_cp": 133,
+        "fen": "r4rk1/ppq1bppp/8/2p1P2n/3p2b1/1N1P1N2/PPPBQPPP/4RRK1 b - - 1 17",
+        "best_pv": [
+          "g7g6",
+          "d2h6",
+          "h5g7",
+          "b3d2",
+          "f8e8"
+        ],
+        "played_pv": [
+          "g4e6",
+          "f3g5"
+        ],
+        "quick_next_5_cp": [
+          -301,
+          -179,
+          -225,
+          -268,
+          -236
+        ],
+        "best_pv_san": "17...g6 18. Bh6 Ng7 19. Nbd2 Rfe8",
+        "played_pv_san": "17...Be6 18. Ng5"
+      },
+      "alternatives": [
+        {
+          "ply": 15,
+          "san": "8...O-O",
+          "uci": "e8g8",
+          "best": "8...Nxe4",
+          "best_uci": "f6e4",
+          "best_cp": -47,
+          "played_cp": -108,
+          "loss_cp": 61,
+          "fen": "r1bqk2r/ppp1bppp/3p1n2/1N6/4P3/5N2/PPPP1PPP/R1BQ1RK1 b kq - 3 8",
+          "best_pv": [
+            "f6e4",
+            "f1e1"
+          ],
+          "played_pv": [
+            "e8g8",
+            "d2d3"
+          ],
+          "quick_next_5_cp": [
+            -103,
+            -109,
+            -108,
+            -115,
+            -140
+          ]
+        },
+        {
+          "ply": 29,
+          "san": "15...Bg4",
+          "uci": "d7g4",
+          "best": "15...d4",
+          "best_uci": "d5d4",
+          "best_cp": -67,
+          "played_cp": -157,
+          "loss_cp": 90,
+          "fen": "r4rk1/ppqbbppp/8/2ppP2n/8/1N1PBN2/PPP1QPPP/R4RK1 b - - 3 15",
+          "best_pv": [
+            "d5d4",
+            "e3d2"
+          ],
+          "played_pv": [
+            "d7g4",
+            "h2h3",
+            "g4c8",
+            "f1e1",
+            "f7f5"
+          ],
+          "quick_next_5_cp": [
+            -159,
+            -132,
+            -138,
+            -150,
+            -301
+          ]
+        },
+        {
+          "ply": 33,
+          "san": "17...Be6",
+          "uci": "g4e6",
+          "best": "17...g6",
+          "best_uci": "g7g6",
+          "best_cp": -179,
+          "played_cp": -312,
+          "loss_cp": 133,
+          "fen": "r4rk1/ppq1bppp/8/2p1P2n/3p2b1/1N1P1N2/PPPBQPPP/4RRK1 b - - 1 17",
+          "best_pv": [
+            "g7g6",
+            "d2h6",
+            "h5g7",
+            "b3d2",
+            "f8e8"
+          ],
+          "played_pv": [
+            "g4e6",
+            "f3g5"
+          ],
+          "quick_next_5_cp": [
+            -301,
+            -179,
+            -225,
+            -268,
+            -236
+          ]
+        },
+        {
+          "ply": 39,
+          "san": "20...Bxg5",
+          "uci": "e7g5",
+          "best": "20...g6",
+          "best_uci": "g7g6",
+          "best_cp": -236,
+          "played_cp": -414,
+          "loss_cp": 178,
+          "fen": "r4rk1/1pq1bppp/8/p1p1P1Nn/3p4/1P1P3P/1PPBQPP1/4RRK1 b - - 0 20",
+          "best_pv": [
+            "g7g6",
+            "e2g4",
+            "h5g7",
+            "g5e4",
+            "c7e5"
+          ],
+          "played_pv": [
+            "e7g5",
+            "d2g5",
+            "g7g6",
+            "g2g4",
+            "h5g7"
+          ],
+          "quick_next_5_cp": [
+            -394,
+            -373,
+            -377,
+            -260,
+            -434
+          ]
+        },
+        {
+          "ply": 43,
+          "san": "22...fxe6",
+          "uci": "f7e6",
+          "best": "22...f6",
+          "best_uci": "f7f6",
+          "best_cp": -296,
+          "played_cp": -423,
+          "loss_cp": 127,
+          "fen": "r4rk1/1pq2p1p/4P1p1/p1p3Bn/3p4/1P1P3P/1PP1QPP1/4RRK1 b - - 0 22",
+          "best_pv": [
+            "f7f6",
+            "e6e7"
+          ],
+          "played_pv": [
+            "f7e6",
+            "e2e6",
+            "c7f7",
+            "e6d6",
+            "a8a6"
+          ],
+          "quick_next_5_cp": [
+            -434,
+            -459,
+            -468,
+            -432,
+            -430
+          ]
+        },
+        {
+          "ply": 61,
+          "san": "31...a4",
+          "uci": "a5a4",
+          "best": "31...Kg8",
+          "best_uci": "h8g8",
+          "best_cp": -341,
+          "played_cp": -556,
+          "loss_cp": 215,
+          "fen": "r6k/1r5p/1p1R2p1/p1p3Bn/8/1PPP3P/5PP1/4R1K1 b - - 2 31",
+          "best_pv": [
+            "h8g8",
+            "d6c6",
+            "h5g7",
+            "e1e5",
+            "g8f7"
+          ],
+          "played_pv": [
+            "a5a4",
+            "b3a4",
+            "h8g8",
+            "g2g4",
+            "h5g7"
+          ],
+          "quick_next_5_cp": [
+            -518,
+            -548,
+            -484,
+            -329,
+            -257
+          ]
+        },
+        {
+          "ply": 159,
+          "san": "80...Ke7",
+          "uci": "f8e7",
+          "best": "80...Ke7",
+          "best_uci": "f8e7",
+          "best_cp": -2494,
+          "played_cp": -2494,
+          "loss_cp": 0,
+          "fen": "5k1R/5P2/6P1/8/8/7p/7K/8 b - - 2 80",
+          "best_pv": [
+            "f8e7",
+            "f7f8q",
+            "e7e6",
+            "g6g7",
+            "e6d5"
+          ],
+          "played_pv": [
+            "f8e7",
+            "f7f8q",
+            "e7e6",
+            "g6g7",
+            "e6d5"
+          ],
+          "quick_next_5_cp": [
+            -2492,
+            -2495,
+            -2495,
+            -2496,
+            -2496
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "Be6",
+          "uci": "g4e6",
+          "engine_cp": -58,
+          "teacher_cp": -312,
+          "nodes": 375588,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "Be6",
+          "uci": "g4e6",
+          "engine_cp": -58,
+          "teacher_cp": -312,
+          "nodes": 343745,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "Be6",
+          "uci": "g4e6",
+          "engine_cp": -58,
+          "teacher_cp": -312,
+          "nodes": 170860,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "Be6",
+          "uci": "g4e6",
+          "engine_cp": -58,
+          "teacher_cp": -312,
+          "nodes": 279408,
+          "depth": 6
+        },
+        "native6": {
+          "san": "Be6",
+          "uci": "g4e6",
+          "engine_cp": -58,
+          "teacher_cp": -312,
+          "nodes": 128538,
+          "depth": 6
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "game": 3,
+      "opening": "accuracy-202612106141-0-9",
+      "color": "black",
+      "result": "1-0",
+      "quick_opening_cp": -73,
+      "selection": "persistent crossing",
+      "turning": {
+        "ply": 61,
+        "san": "31...Rxf3",
+        "uci": "f8f3",
+        "best": "31...Re8",
+        "best_uci": "f8e8",
+        "best_cp": 44,
+        "played_cp": -299,
+        "loss_cp": 343,
+        "fen": "5r2/2p3k1/p2q2pp/1p1Pb3/2p5/P4B1P/1P2QPP1/4R1K1 b - - 3 31",
+        "best_pv": [
+          "f8e8",
+          "g2g3",
+          "e8e7",
+          "e2c2",
+          "e5d4"
+        ],
+        "played_pv": [
+          "f8f3",
+          "e2f3"
+        ],
+        "quick_next_5_cp": [
+          -244,
+          -235,
+          -447,
+          -97,
+          -99
+        ],
+        "best_pv_san": "31...Re8 32. g3 Re7 33. Qc2 Bd4",
+        "played_pv_san": "31...Rxf3 32. Qxf3"
+      },
+      "alternatives": [
+        {
+          "ply": 19,
+          "san": "10...h6",
+          "uci": "h7h6",
+          "best": "10...exd4",
+          "best_uci": "e5d4",
+          "best_cp": 4,
+          "played_cp": -89,
+          "loss_cp": 93,
+          "fen": "r2q1rk1/pbpn1pbp/1p1p1np1/4p3/2PPP3/P1NBBN2/1PQ2PPP/R4RK1 b - - 0 10",
+          "best_pv": [
+            "e5d4",
+            "e3d4"
+          ],
+          "played_pv": [
+            "h7h6",
+            "d4d5",
+            "b7c8",
+            "d3e2",
+            "a7a5"
+          ],
+          "quick_next_5_cp": [
+            -83,
+            -31,
+            -41,
+            -6,
+            -42
+          ]
+        },
+        {
+          "ply": 29,
+          "san": "15...dxc5",
+          "uci": "d6c5",
+          "best": "15...bxc5",
+          "best_uci": "b6c5",
+          "best_cp": -24,
+          "played_cp": -105,
+          "loss_cp": 81,
+          "fen": "r4rk1/p1p1qpb1/1p1p1npp/2BP4/4P3/P2B1N1P/1PQ2PP1/R4RK1 b - - 0 15",
+          "best_pv": [
+            "b6c5",
+            "b2b4",
+            "f8b8",
+            "a1b1",
+            "f6d7"
+          ],
+          "played_pv": [
+            "d6c5",
+            "f1e1",
+            "a7a6",
+            "a1d1",
+            "f8e8"
+          ],
+          "quick_next_5_cp": [
+            -93,
+            -113,
+            -134,
+            -90,
+            -187
+          ]
+        },
+        {
+          "ply": 33,
+          "san": "17...Nd7",
+          "uci": "f6d7",
+          "best": "17...Rfe8",
+          "best_uci": "f8e8",
+          "best_cp": -76,
+          "played_cp": -48,
+          "loss_cp": -28,
+          "fen": "r4rk1/2p1qpb1/pp3npp/2pP4/4P3/P2B1N1P/1PQ2PP1/2R1R1K1 b - - 1 17",
+          "best_pv": [
+            "f8e8",
+            "a3a4"
+          ],
+          "played_pv": [
+            "f6d7",
+            "b2b3",
+            "e7d6",
+            "g2g3"
+          ],
+          "quick_next_5_cp": [
+            -187,
+            -17,
+            -46,
+            13,
+            1
+          ]
+        },
+        {
+          "ply": 61,
+          "san": "31...Rxf3",
+          "uci": "f8f3",
+          "best": "31...Re8",
+          "best_uci": "f8e8",
+          "best_cp": 44,
+          "played_cp": -299,
+          "loss_cp": 343,
+          "fen": "5r2/2p3k1/p2q2pp/1p1Pb3/2p5/P4B1P/1P2QPP1/4R1K1 b - - 3 31",
+          "best_pv": [
+            "f8e8",
+            "g2g3",
+            "e8e7",
+            "e2c2",
+            "e5d4"
+          ],
+          "played_pv": [
+            "f8f3",
+            "e2f3"
+          ],
+          "quick_next_5_cp": [
+            -244,
+            -235,
+            -447,
+            -97,
+            -99
+          ]
+        },
+        {
+          "ply": 63,
+          "san": "32...Bxb2",
+          "uci": "e5b2",
+          "best": "32...Qf6",
+          "best_uci": "d6f6",
+          "best_cp": -317,
+          "played_cp": -436,
+          "loss_cp": 119,
+          "fen": "8/2p3k1/p2q2pp/1p1Pb3/2p5/P4Q1P/1P3PP1/4R1K1 b - - 0 32",
+          "best_pv": [
+            "d6f6",
+            "f3d1"
+          ],
+          "played_pv": [
+            "e5b2",
+            "e1e6",
+            "d6d7",
+            "f3e4",
+            "b2f6"
+          ],
+          "quick_next_5_cp": [
+            -447,
+            -97,
+            -99,
+            -39,
+            -92
+          ]
+        },
+        {
+          "ply": 111,
+          "san": "56...Kg6",
+          "uci": "g7g6",
+          "best": "56...Kf7",
+          "best_uci": "g7f7",
+          "best_cp": -3,
+          "played_cp": -525,
+          "loss_cp": 522,
+          "fen": "8/3P2k1/8/8/2pQ2K1/8/1p6/4q3 b - - 2 56",
+          "best_pv": [
+            "g7f7",
+            "d7d8q"
+          ],
+          "played_pv": [
+            "g7g6",
+            "d7d8q",
+            "e1e6",
+            "g4f4",
+            "e6f7"
+          ],
+          "quick_next_5_cp": [
+            -162,
+            -260,
+            -404,
+            -313,
+            -419
+          ]
+        },
+        {
+          "ply": 119,
+          "san": "60...b1=Q",
+          "uci": "b2b1q",
+          "best": "60...Qe1+",
+          "best_uci": "e6e1",
+          "best_cp": 0,
+          "played_cp": -2494,
+          "loss_cp": 2494,
+          "fen": "3Q4/8/4q1k1/8/2pQ3K/8/1p6/8 b - - 6 60",
+          "best_pv": [
+            "e6e1",
+            "h4h3"
+          ],
+          "played_pv": [
+            "b2b1q",
+            "d8g5",
+            "g6f7",
+            "d4a7",
+            "f7e8"
+          ],
+          "quick_next_5_cp": [
+            -2495,
+            -2496,
+            -2496,
+            -2496,
+            -2496
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "Bd4",
+          "uci": "e5d4",
+          "engine_cp": 59,
+          "teacher_cp": 24,
+          "nodes": 141926,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "Bd4",
+          "uci": "e5d4",
+          "engine_cp": 59,
+          "teacher_cp": 24,
+          "nodes": 118079,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "Bd4",
+          "uci": "e5d4",
+          "engine_cp": 59,
+          "teacher_cp": 24,
+          "nodes": 125309,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "Rxf3",
+          "uci": "f8f3",
+          "engine_cp": 45,
+          "teacher_cp": -299,
+          "nodes": 106325,
+          "depth": 6
+        },
+        "native6": {
+          "san": "Rxf3",
+          "uci": "f8f3",
+          "engine_cp": 45,
+          "teacher_cp": -299,
+          "nodes": 78464,
+          "depth": 6
+        },
+        "native8": {
+          "san": "Rxf3",
+          "uci": "f8f3",
+          "engine_cp": 45,
+          "teacher_cp": -299,
+          "nodes": 644682,
+          "depth": 8
+        },
+        "current8": {
+          "san": "Rxf3",
+          "uci": "f8f3",
+          "engine_cp": 45,
+          "teacher_cp": -299,
+          "nodes": 888416,
+          "depth": 8
+        },
+        "strict_control6": {
+          "san": "Bf6",
+          "uci": "e5f6",
+          "engine_cp": 49,
+          "nodes": 520673
+        },
+        "strict_root_probe6": {
+          "san": "Bf6",
+          "uci": "e5f6",
+          "engine_cp": 49,
+          "nodes": 469262
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "game": 4,
+      "opening": "accuracy-202612106141-0-9",
+      "color": "white",
+      "result": "0-1",
+      "quick_opening_cp": 73,
+      "selection": "persistent crossing",
+      "turning": {
+        "ply": 52,
+        "san": "27.Na5",
+        "uci": "c6a5",
+        "best": "27.Nxd4",
+        "best_uci": "c6d4",
+        "best_cp": -131,
+        "played_cp": -272,
+        "loss_cp": 141,
+        "fen": "4rrk1/2p2pb1/p1Nq2p1/1ppP3p/P2nP3/7P/QP3PP1/3BRRK1 w - - 2 27",
+        "best_pv": [
+          "c6d4",
+          "g7d4",
+          "a4b5",
+          "a6b5",
+          "g1h1"
+        ],
+        "played_pv": [
+          "c6a5",
+          "c5c4",
+          "a2a3",
+          "e8e7",
+          "a3d6"
+        ],
+        "quick_next_5_cp": [
+          -236,
+          -245,
+          -428,
+          -382,
+          -370
+        ],
+        "best_pv_san": "27. Nxd4 Bxd4 28. axb5 axb5 29. Kh1",
+        "played_pv_san": "27. Na5 c4 28. Qa3 Re7 29. Qxd6"
+      },
+      "alternatives": [
+        {
+          "ply": 42,
+          "san": "22.Qa2",
+          "uci": "b3a2",
+          "best": "22.Qe3",
+          "best_uci": "b3e3",
+          "best_cp": -79,
+          "played_cp": -257,
+          "loss_cp": 178,
+          "fen": "r4rk1/p1p2pb1/1p1q2p1/2pP3p/2NnP3/PQ5P/1P2BPP1/4RRK1 w - - 6 22",
+          "best_pv": [
+            "b3e3",
+            "d6d7",
+            "e2d1",
+            "b6b5",
+            "c4a5"
+          ],
+          "played_pv": [
+            "b3a2",
+            "d6f4"
+          ],
+          "quick_next_5_cp": [
+            -181,
+            -109,
+            -95,
+            -80,
+            -74
+          ]
+        },
+        {
+          "ply": 48,
+          "san": "25.a4",
+          "uci": "a3a4",
+          "best": "25.f4",
+          "best_uci": "f2f4",
+          "best_cp": -107,
+          "played_cp": -121,
+          "loss_cp": 14,
+          "fen": "r4rk1/p1p2pb1/3q2p1/NppP3p/3nP3/P6P/QP3PP1/3BRRK1 w - - 2 25",
+          "best_pv": [
+            "f2f4",
+            "d6b6"
+          ],
+          "played_pv": [
+            "a3a4",
+            "a7a6"
+          ],
+          "quick_next_5_cp": [
+            -151,
+            -155,
+            -205,
+            -142,
+            -236
+          ]
+        },
+        {
+          "ply": 52,
+          "san": "27.Na5",
+          "uci": "c6a5",
+          "best": "27.Nxd4",
+          "best_uci": "c6d4",
+          "best_cp": -131,
+          "played_cp": -272,
+          "loss_cp": 141,
+          "fen": "4rrk1/2p2pb1/p1Nq2p1/1ppP3p/P2nP3/7P/QP3PP1/3BRRK1 w - - 2 27",
+          "best_pv": [
+            "c6d4",
+            "g7d4",
+            "a4b5",
+            "a6b5",
+            "g1h1"
+          ],
+          "played_pv": [
+            "c6a5",
+            "c5c4",
+            "a2a3",
+            "e8e7",
+            "a3d6"
+          ],
+          "quick_next_5_cp": [
+            -236,
+            -245,
+            -428,
+            -382,
+            -370
+          ]
+        },
+        {
+          "ply": 54,
+          "san": "28.axb5",
+          "uci": "a4b5",
+          "best": "28.Qa3",
+          "best_uci": "a2a3",
+          "best_cp": -384,
+          "played_cp": -396,
+          "loss_cp": 12,
+          "fen": "4rrk1/2p2pb1/p2q2p1/Np1P3p/P1pnP3/7P/QP3PP1/3BRRK1 w - - 0 28",
+          "best_pv": [
+            "a2a3",
+            "d6a3"
+          ],
+          "played_pv": [
+            "a4b5",
+            "a6b5",
+            "a5c6",
+            "d4c6",
+            "d5c6"
+          ],
+          "quick_next_5_cp": [
+            -428,
+            -382,
+            -370,
+            -395,
+            -415
+          ]
+        },
+        {
+          "ply": 60,
+          "san": "31.Rc3",
+          "uci": "e3c3",
+          "best": "31.Qa3",
+          "best_uci": "a2a3",
+          "best_cp": -490,
+          "played_cp": -664,
+          "loss_cp": 174,
+          "fen": "4rrk1/2p2p2/3q2p1/Np1P3p/2pnPb2/4R2P/QP3PP1/3B1R1K w - - 4 31",
+          "best_pv": [
+            "a2a3",
+            "d6a3",
+            "e3a3",
+            "e8e4",
+            "a5c6"
+          ],
+          "played_pv": [
+            "e3c3",
+            "e8e4",
+            "a5c4",
+            "b5c4",
+            "a2c4"
+          ],
+          "quick_next_5_cp": [
+            -590,
+            -614,
+            -635,
+            -657,
+            -752
+          ]
+        },
+        {
+          "ply": 64,
+          "san": "33.dxc6",
+          "uci": "d5c6",
+          "best": "33.dxc6",
+          "best_uci": "d5c6",
+          "best_cp": -628,
+          "played_cp": -604,
+          "loss_cp": -24,
+          "fen": "5rk1/2p2p2/2nq2p1/1p1P3p/2p1rb2/2R4P/QP3PP1/3B1R1K w - - 0 33",
+          "best_pv": [
+            "d5c6",
+            "e4d4",
+            "d1f3",
+            "d4d2",
+            "a2b1"
+          ],
+          "played_pv": [
+            "d5c6",
+            "e4d4",
+            "d1f3",
+            "f8d8",
+            "c3c2"
+          ],
+          "quick_next_5_cp": [
+            -752,
+            -641,
+            -573,
+            -628,
+            -671
+          ]
+        },
+        {
+          "ply": 86,
+          "san": "44.Bg4",
+          "uci": "f3g4",
+          "best": "44.Qe1",
+          "best_uci": "a1e1",
+          "best_cp": -896,
+          "played_cp": -909,
+          "loss_cp": 13,
+          "fen": "5rk1/2p2p2/6p1/8/2pq3p/1pR2B1P/1Pr3P1/Q6K w - - 2 44",
+          "best_pv": [
+            "a1e1",
+            "c2c3",
+            "e1c3",
+            "d4c3",
+            "b2c3"
+          ],
+          "played_pv": [
+            "f3g4",
+            "c2c3",
+            "b2c3",
+            "d4d2",
+            "a1f1"
+          ],
+          "quick_next_5_cp": [
+            -939,
+            -941,
+            -910,
+            -935,
+            -950
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "Re3",
+          "uci": "e1e3",
+          "engine_cp": -3,
+          "teacher_cp": -340,
+          "nodes": 174935,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "Re3",
+          "uci": "e1e3",
+          "engine_cp": -3,
+          "teacher_cp": -340,
+          "nodes": 155912,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "Na5",
+          "uci": "c6a5",
+          "engine_cp": -13,
+          "teacher_cp": -272,
+          "nodes": 146558,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "Re3",
+          "uci": "e1e3",
+          "engine_cp": -3,
+          "teacher_cp": -340,
+          "nodes": 165444,
+          "depth": 6
+        },
+        "native6": {
+          "san": "Na5",
+          "uci": "c6a5",
+          "engine_cp": -13,
+          "teacher_cp": -272,
+          "nodes": 108019,
+          "depth": 6
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "game": 6,
+      "opening": "accuracy-202612106141-1-7",
+      "color": "white",
+      "result": "0-1",
+      "quick_opening_cp": 111,
+      "selection": "persistent crossing",
+      "turning": {
+        "ply": 54,
+        "san": "28.d5",
+        "uci": "d4d5",
+        "best": "28.g4",
+        "best_uci": "g3g4",
+        "best_cp": 52,
+        "played_cp": -296,
+        "loss_cp": 348,
+        "fen": "2kr3r/p2q1pb1/Ppp3p1/4P1n1/2PP3p/2B3P1/2B1Q2P/3R2KR w - - 0 28",
+        "best_pv": [
+          "g3g4",
+          "c6c5"
+        ],
+        "played_pv": [
+          "d4d5",
+          "h4g3",
+          "d5c6",
+          "d7h3",
+          "d1d8"
+        ],
+        "quick_next_5_cp": [
+          -184,
+          -215,
+          -299,
+          -375,
+          -475
+        ],
+        "best_pv_san": "28. g4 c5",
+        "played_pv_san": "28. d5 hxg3 29. dxc6 Qh3 30. Rxd8+"
+      },
+      "alternatives": [
+        {
+          "ply": 54,
+          "san": "28.d5",
+          "uci": "d4d5",
+          "best": "28.g4",
+          "best_uci": "g3g4",
+          "best_cp": 52,
+          "played_cp": -296,
+          "loss_cp": 348,
+          "fen": "2kr3r/p2q1pb1/Ppp3p1/4P1n1/2PP3p/2B3P1/2B1Q2P/3R2KR w - - 0 28",
+          "best_pv": [
+            "g3g4",
+            "c6c5"
+          ],
+          "played_pv": [
+            "d4d5",
+            "h4g3",
+            "d5c6",
+            "d7h3",
+            "d1d8"
+          ],
+          "quick_next_5_cp": [
+            -184,
+            -215,
+            -299,
+            -375,
+            -475
+          ]
+        },
+        {
+          "ply": 56,
+          "san": "29.hxg3",
+          "uci": "h2g3",
+          "best": "29.dxc6",
+          "best_uci": "d5c6",
+          "best_cp": -353,
+          "played_cp": -491,
+          "loss_cp": 138,
+          "fen": "2kr3r/p2q1pb1/Ppp3p1/3PP1n1/2P5/2B3p1/2B1Q2P/3R2KR w - - 0 29",
+          "best_pv": [
+            "d5c6",
+            "d7h3"
+          ],
+          "played_pv": [
+            "h2g3",
+            "h8h1"
+          ],
+          "quick_next_5_cp": [
+            -299,
+            -375,
+            -475,
+            -400,
+            -600
+          ]
+        },
+        {
+          "ply": 58,
+          "san": "30.Kxh1",
+          "uci": "g1h1",
+          "best": "30.Kxh1",
+          "best_uci": "g1h1",
+          "best_cp": -528,
+          "played_cp": -530,
+          "loss_cp": 2,
+          "fen": "2kr4/p2q1pb1/Ppp3p1/3PP1n1/2P5/2B3P1/2B1Q3/3R2Kr w - - 0 30",
+          "best_pv": [
+            "g1h1",
+            "d7h3"
+          ],
+          "played_pv": [
+            "g1h1",
+            "d7h3",
+            "h1g1",
+            "h3g3",
+            "e2g2"
+          ],
+          "quick_next_5_cp": [
+            -475,
+            -400,
+            -600,
+            -666,
+            -670
+          ]
+        },
+        {
+          "ply": 60,
+          "san": "31.Qh2",
+          "uci": "e2h2",
+          "best": "31.Qh2",
+          "best_uci": "e2h2",
+          "best_cp": -573,
+          "played_cp": -608,
+          "loss_cp": 35,
+          "fen": "2kr4/p4pb1/Ppp3p1/3PP1n1/2P5/2B3Pq/2B1Q3/3R3K w - - 1 31",
+          "best_pv": [
+            "e2h2",
+            "h3g4",
+            "d1d4",
+            "g4f3",
+            "h2g2"
+          ],
+          "played_pv": [
+            "e2h2",
+            "h3g4"
+          ],
+          "quick_next_5_cp": [
+            -600,
+            -666,
+            -670,
+            -511,
+            -630
+          ]
+        },
+        {
+          "ply": 64,
+          "san": "33.Qxh8+",
+          "uci": "h2h8",
+          "best": "33.Qxh8+",
+          "best_uci": "h2h8",
+          "best_cp": -699,
+          "played_cp": -627,
+          "loss_cp": -72,
+          "fen": "2k4r/p4pb1/Ppp1P1p1/3P2n1/2P3q1/2B3P1/2B4Q/3R3K w - - 1 33",
+          "best_pv": [
+            "h2h8",
+            "g7h8",
+            "c3h8",
+            "f7e6",
+            "d5d6"
+          ],
+          "played_pv": [
+            "h2h8",
+            "g7h8",
+            "d5d6",
+            "g4h3",
+            "h1g1"
+          ],
+          "quick_next_5_cp": [
+            -630,
+            -631,
+            -661,
+            -698,
+            -673
+          ]
+        },
+        {
+          "ply": 72,
+          "san": "37.Bxg6",
+          "uci": "c2g6",
+          "best": "37.Re1",
+          "best_uci": "d1e1",
+          "best_cp": -706,
+          "played_cp": -733,
+          "loss_cp": 27,
+          "fen": "2k4q/p4n2/Ppp3p1/3P4/2P5/6P1/2B5/3R2K1 w - - 0 37",
+          "best_pv": [
+            "d1e1",
+            "h8d4",
+            "g1h1",
+            "d4c4",
+            "e1e8"
+          ],
+          "played_pv": [
+            "c2g6",
+            "h8e5",
+            "d1d3",
+            "f7d6",
+            "g3g4"
+          ],
+          "quick_next_5_cp": [
+            -764,
+            -679,
+            -733,
+            -819,
+            -827
+          ]
+        },
+        {
+          "ply": 108,
+          "san": "55.Ke3",
+          "uci": "f4e3",
+          "best": "55.Ke3",
+          "best_uci": "f4e3",
+          "best_cp": -884,
+          "played_cp": -897,
+          "loss_cp": 13,
+          "fen": "qk6/p7/P1pP4/1pP5/5K2/8/8/8 w - - 15 55",
+          "best_pv": [
+            "f4e3",
+            "b8c8",
+            "d6d7",
+            "c8d8",
+            "e3f2"
+          ],
+          "played_pv": [
+            "f4e3",
+            "b8c8",
+            "e3e2",
+            "c8d7",
+            "e2f2"
+          ],
+          "quick_next_5_cp": [
+            -858,
+            -898,
+            -870,
+            -844,
+            -877
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 28,
+          "teacher_cp": -296,
+          "nodes": 170935,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 28,
+          "teacher_cp": -296,
+          "nodes": 149523,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 28,
+          "teacher_cp": -296,
+          "nodes": 147596,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 28,
+          "teacher_cp": -296,
+          "nodes": 194817,
+          "depth": 6
+        },
+        "native6": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 28,
+          "teacher_cp": -296,
+          "nodes": 136444,
+          "depth": 6
+        },
+        "native8": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 53,
+          "teacher_cp": -296,
+          "nodes": 1807795,
+          "depth": 8
+        },
+        "current8": {
+          "san": "d5",
+          "uci": "d4d5",
+          "engine_cp": 53,
+          "teacher_cp": -296,
+          "nodes": 2827574,
+          "depth": 8
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "game": 7,
+      "opening": "accuracy-202612106141-1-8",
+      "color": "black",
+      "result": "1-0",
+      "quick_opening_cp": -100,
+      "selection": "clear drop",
+      "turning": {
+        "ply": 15,
+        "san": "8...Nbc6",
+        "uci": "b8c6",
+        "best": "8...Bd7",
+        "best_uci": "c8d7",
+        "best_cp": -139,
+        "played_cp": -682,
+        "loss_cp": 543,
+        "fen": "rnbqkb1r/pp2n1pp/5p2/3pp3/Q3P3/2N1BN2/PPP2PPP/R3KB1R b KQkq - 1 8",
+        "best_pv": [
+          "c8d7",
+          "c3b5"
+        ],
+        "played_pv": [
+          "b8c6",
+          "e4d5",
+          "e7d5",
+          "e1c1",
+          "d5c3"
+        ],
+        "quick_next_5_cp": [
+          -570,
+          -638,
+          -679,
+          -691,
+          -809
+        ],
+        "best_pv_san": "8...Bd7 9. Nb5",
+        "played_pv_san": "8...Nbc6 9. exd5 Nxd5 10. O-O-O Nxc3"
+      },
+      "alternatives": [
+        {
+          "ply": 15,
+          "san": "8...Nbc6",
+          "uci": "b8c6",
+          "best": "8...Bd7",
+          "best_uci": "c8d7",
+          "best_cp": -139,
+          "played_cp": -682,
+          "loss_cp": 543,
+          "fen": "rnbqkb1r/pp2n1pp/5p2/3pp3/Q3P3/2N1BN2/PPP2PPP/R3KB1R b KQkq - 1 8",
+          "best_pv": [
+            "c8d7",
+            "c3b5"
+          ],
+          "played_pv": [
+            "b8c6",
+            "e4d5",
+            "e7d5",
+            "e1c1",
+            "d5c3"
+          ],
+          "quick_next_5_cp": [
+            -570,
+            -638,
+            -679,
+            -691,
+            -809
+          ]
+        },
+        {
+          "ply": 19,
+          "san": "10...Bd7",
+          "uci": "c8d7",
+          "best": "10...Nxe3",
+          "best_uci": "d5e3",
+          "best_cp": -773,
+          "played_cp": -710,
+          "loss_cp": -63,
+          "fen": "r1bqkb1r/pp4pp/2n2p2/3np3/Q7/2N1BN2/PPP2PPP/2KR1B1R b kq - 1 10",
+          "best_pv": [
+            "d5e3",
+            "d1d8",
+            "e8d8",
+            "f2e3",
+            "a7a6"
+          ],
+          "played_pv": [
+            "c8d7",
+            "d1d5",
+            "d8c8",
+            "f1c4",
+            "a7a6"
+          ],
+          "quick_next_5_cp": [
+            -809,
+            -764,
+            -781,
+            -737,
+            -708
+          ]
+        },
+        {
+          "ply": 27,
+          "san": "14...Bc6",
+          "uci": "a4c6",
+          "best": "14...Bc6",
+          "best_uci": "a4c6",
+          "best_cp": -668,
+          "played_cp": -682,
+          "loss_cp": 14,
+          "fen": "3rkb1r/pp4pp/4Np2/4p3/b7/2N1B3/PPP2PPP/2K2B1R b k - 1 14",
+          "best_pv": [
+            "a4c6",
+            "e6d8",
+            "e8d8",
+            "e3a7",
+            "h7h5"
+          ],
+          "played_pv": [
+            "a4c6",
+            "e6d8",
+            "e8d8",
+            "e3a7",
+            "f8b4"
+          ],
+          "quick_next_5_cp": [
+            -742,
+            -694,
+            -670,
+            -641,
+            -683
+          ]
+        },
+        {
+          "ply": 61,
+          "san": "31...Bg7",
+          "uci": "f8g7",
+          "best": "31...Kb8",
+          "best_uci": "a7b8",
+          "best_cp": -661,
+          "played_cp": -694,
+          "loss_cp": 33,
+          "fen": "5b2/k7/1p5p/p2Bp1p1/P1P1K3/1P6/3B2PP/8 b - - 1 31",
+          "best_pv": [
+            "a7b8",
+            "h2h4",
+            "g5h4",
+            "c4c5",
+            "f8c5"
+          ],
+          "played_pv": [
+            "f8g7",
+            "b3b4",
+            "a5b4",
+            "d2b4",
+            "a7b8"
+          ],
+          "quick_next_5_cp": [
+            -667,
+            -678,
+            -712,
+            -684,
+            -726
+          ]
+        },
+        {
+          "ply": 77,
+          "san": "39...h5",
+          "uci": "h6h5",
+          "best": "39...b5",
+          "best_uci": "b6b5",
+          "best_cp": -1351,
+          "played_cp": -1418,
+          "loss_cp": 67,
+          "fen": "8/2k5/1pP4p/p2BK1p1/P5P1/1P6/7P/8 b - - 0 39",
+          "best_pv": [
+            "b6b5",
+            "a4b5",
+            "a5a4",
+            "b3a4",
+            "h6h5"
+          ],
+          "played_pv": [
+            "h6h5",
+            "g4h5",
+            "b6b5",
+            "h5h6",
+            "c7b6"
+          ],
+          "quick_next_5_cp": [
+            -1086,
+            -1101,
+            -1206,
+            -1320,
+            -1491
+          ]
+        },
+        {
+          "ply": 85,
+          "san": "43...a4",
+          "uci": "a5a4",
+          "best": "43...Kb6",
+          "best_uci": "c7b6",
+          "best_cp": -2493,
+          "played_cp": -2494,
+          "loss_cp": 1,
+          "fen": "8/2k5/2P4P/pP1BK3/8/1P4P1/8/8 b - - 0 43",
+          "best_pv": [
+            "c7b6",
+            "h6h7",
+            "b6b5",
+            "h7h8q",
+            "b5b4"
+          ],
+          "played_pv": [
+            "a5a4",
+            "b3a4",
+            "c7b6",
+            "e5d6",
+            "b6a5"
+          ],
+          "quick_next_5_cp": [
+            -1294,
+            -2493,
+            -2493,
+            -2496,
+            -2496
+          ]
+        },
+        {
+          "ply": 93,
+          "san": "47...Ka3",
+          "uci": "a4a3",
+          "best": "47...Ka3",
+          "best_uci": "a4a3",
+          "best_cp": -2495,
+          "played_cp": -2495,
+          "loss_cp": 0,
+          "fen": "8/2P4P/8/1P2K3/k1B5/6P1/8/8 b - - 1 47",
+          "best_pv": [
+            "a4a3",
+            "h7h8q",
+            "a3b2",
+            "h8h2",
+            "b2c3"
+          ],
+          "played_pv": [
+            "a4a3",
+            "h7h8q",
+            "a3b2",
+            "h8h2",
+            "b2c1"
+          ],
+          "quick_next_5_cp": [
+            -2493,
+            -2495,
+            -2495,
+            -2496,
+            -2496
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "Nbc6",
+          "uci": "b8c6",
+          "engine_cp": -113,
+          "teacher_cp": -682,
+          "nodes": 100841,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "Nbc6",
+          "uci": "b8c6",
+          "engine_cp": -113,
+          "teacher_cp": -682,
+          "nodes": 87480,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "Nbc6",
+          "uci": "b8c6",
+          "engine_cp": -113,
+          "teacher_cp": -682,
+          "nodes": 114354,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "Nbc6",
+          "uci": "b8c6",
+          "engine_cp": -113,
+          "teacher_cp": -682,
+          "nodes": 149161,
+          "depth": 6
+        },
+        "native6": {
+          "san": "Nbc6",
+          "uci": "b8c6",
+          "engine_cp": -113,
+          "teacher_cp": -682,
+          "nodes": 104850,
+          "depth": 6
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "game": 17,
+      "opening": "accuracy-202612106141-3-9",
+      "color": "black",
+      "result": "1-0",
+      "quick_opening_cp": -21,
+      "selection": "persistent crossing",
+      "turning": {
+        "ply": 25,
+        "san": "13...Rxe2",
+        "uci": "e8e2",
+        "best": "13...c4",
+        "best_uci": "c5c4",
+        "best_cp": 54,
+        "played_cp": -187,
+        "loss_cp": 241,
+        "fen": "r2qr1k1/pp3ppp/1n1b1n2/2pP2B1/6b1/1QN2N2/PP2BPPP/R4RK1 b - - 8 13",
+        "best_pv": [
+          "c5c4",
+          "b3c2",
+          "d6b4",
+          "a1d1",
+          "b4c3"
+        ],
+        "played_pv": [
+          "e8e2",
+          "c3e2"
+        ],
+        "quick_next_5_cp": [
+          -149,
+          -109,
+          -181,
+          -133,
+          -131
+        ],
+        "best_pv_san": "13...c4 14. Qc2 Bb4 15. Rad1 Bxc3",
+        "played_pv_san": "13...Rxe2 14. Nxe2"
+      },
+      "alternatives": [
+        {
+          "ply": 25,
+          "san": "13...Rxe2",
+          "uci": "e8e2",
+          "best": "13...c4",
+          "best_uci": "c5c4",
+          "best_cp": 54,
+          "played_cp": -187,
+          "loss_cp": 241,
+          "fen": "r2qr1k1/pp3ppp/1n1b1n2/2pP2B1/6b1/1QN2N2/PP2BPPP/R4RK1 b - - 8 13",
+          "best_pv": [
+            "c5c4",
+            "b3c2",
+            "d6b4",
+            "a1d1",
+            "b4c3"
+          ],
+          "played_pv": [
+            "e8e2",
+            "c3e2"
+          ],
+          "quick_next_5_cp": [
+            -149,
+            -109,
+            -181,
+            -133,
+            -131
+          ]
+        },
+        {
+          "ply": 27,
+          "san": "14...c4",
+          "uci": "c5c4",
+          "best": "14...h6",
+          "best_uci": "h7h6",
+          "best_cp": -172,
+          "played_cp": -206,
+          "loss_cp": 34,
+          "fen": "r2q2k1/pp3ppp/1n1b1n2/2pP2B1/6b1/1Q3N2/PP2NPPP/R4RK1 b - - 0 14",
+          "best_pv": [
+            "h7h6",
+            "g5f6"
+          ],
+          "played_pv": [
+            "c5c4",
+            "b3c2"
+          ],
+          "quick_next_5_cp": [
+            -181,
+            -133,
+            -131,
+            -120,
+            -195
+          ]
+        },
+        {
+          "ply": 31,
+          "san": "16...Qf5",
+          "uci": "f6f5",
+          "best": "16...Nxd5",
+          "best_uci": "b6d5",
+          "best_cp": -151,
+          "played_cp": -196,
+          "loss_cp": 45,
+          "fen": "r5k1/pp3ppp/1n1b1q2/3P4/2p3b1/2Q2N2/PP2NPPP/R4RK1 b - - 1 16",
+          "best_pv": [
+            "b6d5",
+            "c3f6",
+            "d5f6",
+            "h2h3",
+            "g4f3"
+          ],
+          "played_pv": [
+            "f6f5",
+            "e2g3",
+            "f5f4",
+            "a1d1",
+            "b6a4"
+          ],
+          "quick_next_5_cp": [
+            -195,
+            -196,
+            -414,
+            -482,
+            -454
+          ]
+        },
+        {
+          "ply": 33,
+          "san": "17...Qd3",
+          "uci": "f5d3",
+          "best": "17...Qf4",
+          "best_uci": "f5f4",
+          "best_cp": -181,
+          "played_cp": -514,
+          "loss_cp": 333,
+          "fen": "r5k1/pp3ppp/1n1b4/3P1q2/2p3b1/2Q2NN1/PP3PPP/R4RK1 b - - 3 17",
+          "best_pv": [
+            "f5f4",
+            "f1d1"
+          ],
+          "played_pv": [
+            "f5d3",
+            "c3d3",
+            "c4d3",
+            "f1d1",
+            "g4f3"
+          ],
+          "quick_next_5_cp": [
+            -414,
+            -482,
+            -454,
+            -371,
+            -491
+          ]
+        },
+        {
+          "ply": 37,
+          "san": "19...Bxf3",
+          "uci": "g4f3",
+          "best": "19...Bd7",
+          "best_uci": "g4d7",
+          "best_cp": -368,
+          "played_cp": -524,
+          "loss_cp": 156,
+          "fen": "r5k1/pp3ppp/1n1b4/3P4/6b1/3p1NN1/PP3PPP/3R1RK1 b - - 1 19",
+          "best_pv": [
+            "g4d7",
+            "f3d4",
+            "b6d5",
+            "d1d3",
+            "d5f4"
+          ],
+          "played_pv": [
+            "g4f3",
+            "g2f3",
+            "a8d8",
+            "d1d3",
+            "g7g6"
+          ],
+          "quick_next_5_cp": [
+            -491,
+            -512,
+            -525,
+            -543,
+            -545
+          ]
+        },
+        {
+          "ply": 43,
+          "san": "22...Rxd5",
+          "uci": "d8d5",
+          "best": "22...Bd6",
+          "best_uci": "e5d6",
+          "best_cp": -554,
+          "played_cp": -718,
+          "loss_cp": 164,
+          "fen": "3r2k1/pp3ppp/1n6/3Pb3/8/1P1R1PN1/P4P1P/5RK1 b - - 0 22",
+          "best_pv": [
+            "e5d6",
+            "g3e4",
+            "g7g6",
+            "e4d6",
+            "d8d6"
+          ],
+          "played_pv": [
+            "d8d5",
+            "d3d5",
+            "b6d5",
+            "f1d1",
+            "a7a6"
+          ],
+          "quick_next_5_cp": [
+            -651,
+            -664,
+            -650,
+            -682,
+            -694
+          ]
+        },
+        {
+          "ply": 77,
+          "san": "39...Bf6",
+          "uci": "b2f6",
+          "best": "39...Bf6",
+          "best_uci": "b2f6",
+          "best_cp": -2496,
+          "played_cp": -2496,
+          "loss_cp": 0,
+          "fen": "5Q2/6pk/1R5p/5p2/1P3P2/8/1b2NP1P/6K1 b - - 1 39",
+          "best_pv": [
+            "b2f6",
+            "b6b7",
+            "h7g6",
+            "f8f7",
+            "g6h7"
+          ],
+          "played_pv": [
+            "b2f6",
+            "b6b7",
+            "h7g6",
+            "f8f7",
+            "g6h7"
+          ],
+          "quick_next_5_cp": [
+            -2494,
+            -2497,
+            -2497,
+            -2498,
+            -2498
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "Rxe2",
+          "uci": "e8e2",
+          "engine_cp": 87,
+          "teacher_cp": -187,
+          "nodes": 353634,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "Rxe2",
+          "uci": "e8e2",
+          "engine_cp": 87,
+          "teacher_cp": -187,
+          "nodes": 295678,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "Rxe2",
+          "uci": "e8e2",
+          "engine_cp": 87,
+          "teacher_cp": -187,
+          "nodes": 378240,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "Rxe2",
+          "uci": "e8e2",
+          "engine_cp": 87,
+          "teacher_cp": -187,
+          "nodes": 324154,
+          "depth": 6
+        },
+        "native6": {
+          "san": "Rxe2",
+          "uci": "e8e2",
+          "engine_cp": 87,
+          "teacher_cp": -187,
+          "nodes": 288996,
+          "depth": 6
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "game": 19,
+      "opening": "accuracy-202612106141-4-8",
+      "color": "black",
+      "result": "1-0",
+      "quick_opening_cp": -33,
+      "selection": "persistent crossing",
+      "turning": {
+        "ply": 13,
+        "san": "7...Nxd5",
+        "uci": "f6d5",
+        "best": "7...exd4",
+        "best_uci": "e5d4",
+        "best_cp": -40,
+        "played_cp": -489,
+        "loss_cp": 449,
+        "fen": "r1bqk2r/ppp2ppp/2np1n2/2bNp3/Q1PP4/5NP1/PP2PP1P/R1B1KB1R b KQkq - 0 7",
+        "best_pv": [
+          "e5d4",
+          "b2b4"
+        ],
+        "played_pv": [
+          "f6d5",
+          "c4d5",
+          "b7b5",
+          "a4b5",
+          "a8b8"
+        ],
+        "quick_next_5_cp": [
+          -351,
+          -470,
+          -540,
+          -577,
+          -599
+        ],
+        "best_pv_san": "7...exd4 8. b4",
+        "played_pv_san": "7...Nxd5 8. cxd5 b5 9. Qxb5 Rb8"
+      },
+      "alternatives": [
+        {
+          "ply": 13,
+          "san": "7...Nxd5",
+          "uci": "f6d5",
+          "best": "7...exd4",
+          "best_uci": "e5d4",
+          "best_cp": -40,
+          "played_cp": -489,
+          "loss_cp": 449,
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2bNp3/Q1PP4/5NP1/PP2PP1P/R1B1KB1R b KQkq - 0 7",
+          "best_pv": [
+            "e5d4",
+            "b2b4"
+          ],
+          "played_pv": [
+            "f6d5",
+            "c4d5",
+            "b7b5",
+            "a4b5",
+            "a8b8"
+          ],
+          "quick_next_5_cp": [
+            -351,
+            -470,
+            -540,
+            -577,
+            -599
+          ]
+        },
+        {
+          "ply": 27,
+          "san": "14...Bc3",
+          "uci": "b4c3",
+          "best": "14...Bc5",
+          "best_uci": "b4c5",
+          "best_cp": -418,
+          "played_cp": -577,
+          "loss_cp": 159,
+          "fen": "2bqk2r/p1p2ppp/1rPp4/8/Qb1P4/P3PpP1/1P3P1P/R1BK1B1R b k - 0 14",
+          "best_pv": [
+            "b4c5",
+            "d4c5",
+            "d6c5",
+            "d1e1",
+            "c8e6"
+          ],
+          "played_pv": [
+            "b4c3",
+            "b2c3",
+            "c8f5",
+            "d4d5",
+            "d8f6"
+          ],
+          "quick_next_5_cp": [
+            -561,
+            -611,
+            -613,
+            -595,
+            -759
+          ]
+        },
+        {
+          "ply": 55,
+          "san": "28...Qe5",
+          "uci": "e6e5",
+          "best": "28...Qe5",
+          "best_uci": "e6e5",
+          "best_cp": -451,
+          "played_cp": -457,
+          "loss_cp": 6,
+          "fen": "6k1/2p2pp1/1pPpq3/3r3p/2Q3PP/P3Pp2/1P3P2/2R1K1R1 b - - 1 28",
+          "best_pv": [
+            "e6e5",
+            "c1c3",
+            "d5c5",
+            "c4d4",
+            "c5c3"
+          ],
+          "played_pv": [
+            "e6e5",
+            "c1c3"
+          ],
+          "quick_next_5_cp": [
+            -418,
+            -360,
+            -459,
+            -381,
+            -607
+          ]
+        },
+        {
+          "ply": 57,
+          "san": "29...b5",
+          "uci": "b6b5",
+          "best": "29...Qh2",
+          "best_uci": "e5h2",
+          "best_cp": -533,
+          "played_cp": -557,
+          "loss_cp": 24,
+          "fen": "6k1/2p2pp1/1pPp4/3rq2p/1PQ3PP/P3Pp2/5P2/2R1K1R1 b - - 0 29",
+          "best_pv": [
+            "e5h2",
+            "g1f1"
+          ],
+          "played_pv": [
+            "b6b5",
+            "c4b3",
+            "e5h2",
+            "g1f1",
+            "h2e5"
+          ],
+          "quick_next_5_cp": [
+            -459,
+            -381,
+            -607,
+            -501,
+            -619
+          ]
+        },
+        {
+          "ply": 59,
+          "san": "30...Qh2",
+          "uci": "e5h2",
+          "best": "30...Rd4",
+          "best_uci": "d5d4",
+          "best_cp": -508,
+          "played_cp": -549,
+          "loss_cp": 41,
+          "fen": "6k1/2p2pp1/2Pp4/1p1rq2p/1P4PP/PQ2Pp2/5P2/2R1K1R1 b - - 1 30",
+          "best_pv": [
+            "d5d4",
+            "g4h5",
+            "d4h4",
+            "h5h6",
+            "h4c4"
+          ],
+          "played_pv": [
+            "e5h2",
+            "g1f1",
+            "h2e5",
+            "g4h5",
+            "g8f8"
+          ],
+          "quick_next_5_cp": [
+            -607,
+            -501,
+            -619,
+            -549,
+            -548
+          ]
+        },
+        {
+          "ply": 65,
+          "san": "33...Qxh4",
+          "uci": "h2h4",
+          "best": "33...Qh3",
+          "best_uci": "h2h3",
+          "best_cp": -506,
+          "played_cp": -608,
+          "loss_cp": 102,
+          "fen": "6k1/2p2p2/2Pp2p1/1p2r1Pp/1P5P/P3Pp2/5P1q/2RQKR2 b - - 1 33",
+          "best_pv": [
+            "h2h3",
+            "d1d3",
+            "h3h4",
+            "e1d2",
+            "h4g5"
+          ],
+          "played_pv": [
+            "h2h4",
+            "d1f3",
+            "h4g5",
+            "e1d2",
+            "e5d5"
+          ],
+          "quick_next_5_cp": [
+            -615,
+            -514,
+            -542,
+            -519,
+            -455
+          ]
+        },
+        {
+          "ply": 91,
+          "san": "46...Kf8",
+          "uci": "g8f8",
+          "best": "46...Qxe4+",
+          "best_uci": "e5e4",
+          "best_cp": -872,
+          "played_cp": -2497,
+          "loss_cp": 1625,
+          "fen": "6k1/2p2p2/2Pp2p1/1p2qP2/1P2Q2R/P7/3RKP2/8 b - - 2 46",
+          "best_pv": [
+            "e5e4",
+            "h4e4",
+            "g6f5",
+            "e4e8",
+            "g8h7"
+          ],
+          "played_pv": [
+            "g8f8",
+            "e4e5",
+            "d6e5",
+            "f5f6",
+            "f8g8"
+          ],
+          "quick_next_5_cp": [
+            -2497,
+            -2498,
+            -2498,
+            -2499,
+            -2499
+          ]
+        }
+      ],
+      "ablation": {
+        "current6": {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "engine_cp": 4,
+          "teacher_cp": -489,
+          "nodes": 84069,
+          "depth": 6
+        },
+        "cache6": {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "engine_cp": 4,
+          "teacher_cp": -489,
+          "nodes": 70138,
+          "depth": 6
+        },
+        "ordering6": {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "engine_cp": 4,
+          "teacher_cp": -489,
+          "nodes": 83182,
+          "depth": 6
+        },
+        "root_probe6": {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "engine_cp": 4,
+          "teacher_cp": -489,
+          "nodes": 71993,
+          "depth": 6
+        },
+        "native6": {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "engine_cp": 4,
+          "teacher_cp": -489,
+          "nodes": 57735,
+          "depth": 6
+        },
+        "native8": {
+          "san": "Bxd4",
+          "uci": "c5d4",
+          "engine_cp": -62,
+          "teacher_cp": -56,
+          "nodes": 830267,
+          "depth": 8
+        },
+        "current8": {
+          "san": "Bxd4",
+          "uci": "c5d4",
+          "engine_cp": -62,
+          "teacher_cp": -56,
+          "nodes": 1229173,
+          "depth": 8
+        }
+      },
+      "reproduced": true
+    }
+  ],
+  "ablation_protocol": "Same native-optimized Rust binary with frozen neural evaluator, no book, authentic PGN history. Same-depth flags independently disabled or enabled. Teacher scores for alternate moves 75000 nodes forced."
+}

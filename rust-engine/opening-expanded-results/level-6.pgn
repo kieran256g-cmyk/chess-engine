@@ -1,0 +1,59 @@
+[Event "Book comparison from move one; skill 6; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "No book"]
+[Black "Stockfish skill 6"]
+[Result "*"]
+
+1. e4 c5 2. Bc4 a6 3. d3 e6 4. Nc3 b5 5. Bb3 Bb7 6. Bf4 Nf6 7. Nh3 h6 8. a3 d5 9. exd5 Nxd5 10. Nxd5 Bxd5 11. O-O Be7 12. c4 bxc4 13. dxc4 Bb7 14. Qe2 Bf6 15. Rad1 Qb6 16. Rd3 Nc6 17. Ba4 Kf8 18. Rd6 Ke7 19. Qe4 Rhc8 20. Bd1 Rd8 21. Rxd8 Rxd8 22. b4 Ba8 23. bxc5 Qxc5 24. Qc2 Nd4 25. Qa2 a5 26. Bd2 Nf5 27. Bc1 Nd6 28. Be3 Bd4 29. Bxd4 Qxd4 30. c5 Nb5 31. Qb3 Qxc5 32. Qb2 Rd4 33. Kh1 Nxa3 34. Ng1 Qd6 35. Be2 Nc4 36. Bxc4 Rxc4 37. Qxg7 Qd2 38. Qg3 Bd5 39. Qa3+ Qb4 40. Qa1 Qc3 41. Qd1 a4 42. Ne2 Qb4 43. Qa1 Qa5 44. h3 Qd2 45. Qa3+ Qb4 46. Qa1 Qd2 47. Qa3+ Kd7 48. Ng1 Ke8 49. Kh2 Qb4 50. Qxb4 Rxb4 51. Ne2 a3 52. Ra1 Ra4 53. Nc3 Ra5 54. Nxd5 exd5 55. Re1+ Kd7 56. Ra1 Kc6 57. Rc1+ Kd7 58. Ra1 a2 59. Kg3 Kd6 60. Kf3 Ra3+ 61. Kg4 d4 62. Kf4 h5 63. Ke4 d3 64. Ke3 Kd5 65. Kd2 Kd4 66. f3 Ra4 67. f4 h4 68. f5 Ra6 69. f6 Kc4 70. Rc1+ Kd4 71. Ra1 Ra8 72. Kd1 Ra7 73. Kd2 Ra3 74. Kd1 Kc3 75. Rc1+ Kb2 76. Kd2 a1=Q 77. Rxa1 Kxa1 78. Ke3 Kb2 79. Kd2 Rc3 80. Kd1 Rc2 81. Ke1 Kc1 82. Kf1 d2 83. Ke2 d1=Q+ 84. Ke3 Qe2+ 85. Kf4 Rc4+ *
+
+[Event "Book comparison from move one; skill 6; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish skill 6"]
+[Black "No book"]
+[Result "*"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Be6 4. e4 Nf6 5. Nc3 c6 6. h3 h6 7. Be2 Nbd7 8. d5 cxd5 9. exd5 Bf5 10. O-O Nb6 11. g4 Bd3 12. Ne5 Bxe2 13. Qxe2 Nfxd5 14. Qf3 Nf6 15. Be3 Qc7 16. Rfe1 e6 17. Bf4 Qe7 18. Bh2 Rc8 19. a4 a5 20. Rab1 Rc7 21. Nb5 Rc5 22. Red1 Rd5 23. b3 cxb3 24. Rdc1 Rd2 25. Rxb3 Nfd5 26. Bf4 Ra2 27. Nc7+ Kd8 28. Nxd5 Nxd5 29. Bg3 f5 30. Rd3 Ra3 31. Rxd5+ exd5 32. Qxd5+ Qd6 33. Bh4+ g5 34. Nf7+ Kd7 35. Nxd6 Bxd6 36. Qf7+ Be7 37. Qxf5+ Kd6 38. Qc5+ Kd7 39. Qd5+ Bd6 40. Qxb7+ Ke6 41. Re1+ Be5 42. Rxe5+ Kxe5 43. Qe7+ Kd5 44. Qxa3 Kc4 45. Qa2+ Kc5 46. Qc2+ Kd6 47. Qg6+ Kc5 48. Qf5+ Kb4 49. Qb1+ Kxa4 50. Qc2+ Kb5 51. Bg3 Ra8 52. Qb2+ Kc5 53. Qe5+ Kb6 54. Qf6+ Kb5 55. Qf5+ Kb6 56. f3 Ra6 57. Qe5 Kc6 58. Qe4+ Kb6 59. Bf2+ Kc7 60. Bg3+ Kb6 61. Qe2 Kb7 62. f4 Rb6 63. Qe4+ Rc6 64. fxg5 hxg5 65. Bh2 Kb6 66. Qd4+ Ka6 67. Qd1 Ka7 68. Bd6 Kb7 69. Qd2 Kb6 70. Be5 Ka6 71. Bc3 Rc5 72. Qd3+ Kb7 73. Qb1+ Kc6 74. Qe4+ Kb5 75. Qc2 Kc6 76. Qa4+ Kd5 77. Qd1+ Kc4 78. Be1 Kb5 79. Qd6 Rc1 80. Qd5+ Rc5 81. Qb3+ Ka6 82. Qa3 Rd5 83. Qc3 Kb7 84. h4 Rb5 85. Qg7+ Kb6 *
+
+[Event "Book comparison from move one; skill 6; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Standard book"]
+[Black "Stockfish skill 6"]
+[Result "0-1"]
+
+1. e4 { Opening book; no search. } 1... c5 2. Nc3 { Opening book; no search. } 2... Nc6 3. Nge2 { Opening book; no search. } 3... Nf6 4. e5 Nxe5 5. d4 Nc6 6. d5 Na5 7. Nf4 d6 8. Bb5+ Bd7 9. Qe2 g6 10. Bxd7+ Qxd7 11. O-O b6 12. Be3 Rb8 13. Rae1 Rb7 14. h4 Bg7 15. h5 Kd8 16. Kh1 Qg4 17. Qb5 g5 18. h6 gxf4 19. hxg7 Rg8 20. Bxf4 Qxf4 21. Qe2 Qh6+ 22. Kg1 Rd7 23. g3 Qxg7 24. Qa6 Qg5 25. Rd1 e5 26. dxe6 fxe6 27. Ne2 Ke7 28. Nc1 d5 29. Rd3 h5 30. Rc3 Nc4 31. b3 Na5 32. Qe2 d4 33. Rd3 c4 34. bxc4 Rd6 35. c3 Rc8 36. cxd4 Nxc4 37. Nb3 Rcc6 38. a4 Na5 39. Nd2 Qg4 40. Qe1 Qg6 41. Re3 Ng4 42. Re4 Nf6 43. Rf4 Nd5 44. Rh4 Rc8 45. Ne4 Rd7 46. Qa1 Nb7 47. a5 Rc6 48. a6 Nd6 49. Qa3 Rd8 50. Re1 Rcc8 51. Rf1 Rc6 52. Re1 Rcc8 53. Nxd6 Rc3 54. Nc8+ Kf7 55. Qb2 Rdxc8 56. Ree4 Rf3 57. Kg2 Rf5 58. Qb3 Kg7 59. Qa3 Qf7 60. Kg1 Rc2 61. Qd6 Rc1+ 62. Re1 Rxe1+ 63. Kg2 Rxf2+ 64. Kh3 Nf4+ 65. gxf4 Re3# 0-1
+
+[Event "Book comparison from move one; skill 6; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish skill 6"]
+[Black "Standard book"]
+[Result "*"]
+
+1. e4 e6 { Opening book; no search. } 2. Nf3 d5 { Opening book; no search. } 3. e5 c5 { Opening book; no search. } 4. Na3 Nc6 5. h3 a6 6. b3 Ra7 7. c3 Qb6 8. Nc2 Be7 9. d4 cxd4 10. Ncxd4 Nxd4 11. cxd4 Nh6 12. g4 Bb4+ 13. Bd2 O-O 14. Rc1 Bd7 15. Bd3 Raa8 16. Bxb4 Qxb4+ 17. Qd2 Qxd2+ 18. Kxd2 Rae8 19. Rhf1 a5 20. Rc5 a4 21. b4 a3 22. Rc3 Ra8 23. Rc7 Bc8 24. Ke2 Ra4 25. Rfc1 Ra8 26. Ng5 b6 27. Ke3 Ba6 28. Bxh7+ Kh8 29. Bb1 Bc4 30. Rb7 b5 31. Rc3 Ra4 32. Bc2 Rxb4 33. Kd2 Bxa2 34. Rxa3 Bb1 35. Bxb1 Rxb1 36. Raa7 Rb2+ 37. Ke3 Rb3+ 38. Ke2 Rb2+ 39. Kf3 Re8 40. Ke3 Rb3+ 41. Ke2 Rg8 42. Re7 Rb2+ 43. Kf3 Rf8 44. Reb7 Rb3+ 45. Ke2 Rg8 46. Kf1 Rb1+ 47. Kg2 Rb2 48. Ra5 b4 49. Ra4 b3 50. Ra3 Rd2 51. Raxb3 Rxd4 52. Nxf7+ Nxf7 53. Rxf7 Re4 54. f4 d4 55. Kg3 Kh7 56. Re7 Re3+ 57. Rxe3 dxe3 58. Kf3 Rb8 59. Rxe6 Rb2 60. Kxe3 Rb3+ 61. Ke4 Rb4+ 62. Kf5 Ra4 63. Rd6 Ra5 64. Rd3 Rb5 65. h4 Rc5 66. Ra3 Rd5 67. Rf3 Rc5 68. Ra3 Rd5 69. Rc3 Rb5 70. Kg5 Ra5 71. Rc4 Ra1 72. h5 Ra6 73. Rb4 Rc6 74. Rb7 Re6 75. Kf5 Re8 76. g5 Rf8+ 77. Kg4 Kh8 78. Rb3 Re8 79. g6 Rf8 80. Rd3 Kg8 81. Rd4 Re8 82. Rd3 Kf8 83. Ra3 Ke7 84. Kg3 Rg8 85. Ra1 Ke6 *
+
+[Event "Book comparison from move one; skill 6; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Aggressive book"]
+[Black "Stockfish skill 6"]
+[Result "0-1"]
+
+1. e4 { Opening book; no search. } 1... e6 2. d4 { Opening book; no search. } 2... Be7 3. Bd3 { Opening book; no search. } 3... d5 4. e5 Bd7 5. Be3 c5 6. Nc3 c4 7. Be2 Qb6 8. b3 Bb4 9. Qd2 Qa5 10. Kd1 a6 11. bxc4 Bxc3 12. Qc1 dxc4 13. Rb1 Nc6 14. Nf3 b5 15. a3 Nce7 16. Rb2 f5 17. Rf1 Nd5 18. Bd2 Bxd2 19. Nxd2 Nge7 20. Bf3 h6 21. Qa1 Qd8 22. c3 Qb6 23. Nxc4 Qc7 24. Nd6+ Kf8 25. c4 bxc4 26. Rb7 Qd8 27. Nxc4 g5 28. Ke1 Bc6 29. Rb2 Kg8 30. Qd1 Rh7 31. Qb3 Bb5 32. Rc2 Rg7 33. Bd1 Nc6 34. Rd2 Rb8 35. Rh1 Nce7 36. Qc2 Nc8 37. Nb2 g4 38. h4 Nf4 39. f3 Ne7 40. fxg4 Bc6 41. Rf1 Be4 42. Qc4 Rc8 43. Qb4 Ned5 44. Qd6 Rd7 45. Qxa6 Nc7 46. Qb6 Qxh4+ 47. Rdf2 Bxg2 48. Rg1 fxg4 49. Qb4 Rf7 50. Qb3 Qh2 51. Rgxg2 Nxg2+ 52. Rxg2 Qh1+ 53. Ke2 Qxg2+ 54. Kd3 Nd5 55. Nc4 Qf1+ 56. Be2 Qf4 57. Qa2 g3 58. Qa1 Rfc7 59. Qf1 Qxf1 60. Bxf1 Re7 61. Nd6 Rd8 62. Ke2 Ra8 63. Ne4 Rxa3 64. Nf6+ Kg7 65. Nxd5 exd5 66. Bh3 Kg6 67. e6 Kh5 68. Kf1 Kh4 69. Bg2 Ra1+ 70. Ke2 Ra2+ 71. Ke3 Rxe6+ 72. Be4 g2 73. Kd3 dxe4+ 74. Kc4 Rf2 75. d5 Rg6 76. Kd4 e3 77. Kxe3 Rf1 78. Kd3 Rg3+ 79. Kc4 g1=Q 80. Kb5 Rc1 81. d6 Qa7 82. Kb4 Rg8 83. Kb5 Rb8# 0-1
+
+[Event "Book comparison from move one; skill 6; repetition 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish skill 6"]
+[Black "Aggressive book"]
+[Result "1-0"]
+
+1. e3 e5 { Opening book; no search. } 2. d4 exd4 { Opening book; no search. } 3. Qxd4 Nf6 { Opening book; no search. } 4. c4 Bb4+ { Opening book; no search. } 5. Nc3 Nc6 6. Qf4 d5 7. a3 Bxc3+ 8. bxc3 O-O 9. Bb2 Be6 10. c5 Ne4 11. c4 Nxc5 12. Rd1 Na4 13. Ba1 Nb6 14. Nf3 Qe7 15. Qg3 d4 16. Be2 Rae8 17. c5 Qxc5 18. O-O Qxa3 19. h4 Bc4 20. Nxd4 Bxe2 21. Nf5 Qxa1 22. Rxa1 g6 23. Rfc1 Kh8 24. Rxc6 bxc6 25. Nd4 Bb5 26. h5 Nd5 27. Rxa7 Bc4 28. Ra5 Rb8 29. e4 Nf6 30. Qe5 Rb1+ 31. Kh2 Kg7 32. h6+ Kxh6 33. Qxf6 Rb5 34. Rxb5 cxb5 35. Nf5+ Kh5 36. Qh4# 1-0

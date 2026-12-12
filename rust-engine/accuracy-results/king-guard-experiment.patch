@@ -1,0 +1,56 @@
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -14,6 +14,7 @@
+     pub pvs: bool,
+     pub deep_ordering: bool,
+     pub root_probe: bool,
++    pub guard_king_pressure: bool,
+     pub transposition_entries: usize,
+     pub score_cache: bool,
+     pub compact_score_cache: bool,
+@@ -44,6 +45,7 @@
+             pvs: false,
+             deep_ordering: false,
+             root_probe: false,
++            guard_king_pressure: false,
+             transposition_entries: 131_072,
+             score_cache: false,
+             compact_score_cache: false,
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -59,6 +59,19 @@
+     score
+ }
+ 
++// Root-only check: a queen already attacking the king's flight squares
++// is a reason to use a wide search rather than a narrow verification probe.
++fn king_ring_under_pressure(b: &Board) -> bool {
++    use chess::{get_bishop_moves, get_king_moves, get_rook_moves};
++    let us = b.side_to_move();
++    let ring = get_king_moves(b.king_square(us));
++    let enemy_queens = *b.pieces(Piece::Queen) & *b.color_combined(!us);
++    let occ = *b.combined();
++    enemy_queens
++        .into_iter()
++        .any(|q| ((get_bishop_moves(q, occ) | get_rook_moves(q, occ)) & ring).0 != 0)
++}
++
+ pub(crate) fn next_clock(b: &Board, m: ChessMove, clock: u16) -> u16 {
+     if b.piece_on(m.get_source()) == Some(Piece::Pawn) || is_tactical(b, m) {
+         0
+@@ -493,12 +506,14 @@
+         }
+         let mut best = prev;
+         let mut alpha = -INF;
++        let root_probe = self.config.root_probe
++            && (!self.config.guard_king_pressure || !king_ring_under_pressure(b));
+         for (m, geometric_extension) in moves {
+             let child = b.make_move_new(m);
+             let next = next_clock(b, m, clock);
+             self.push_path(child.get_hash(), next);
+             let result = (|| {
+-                if self.config.root_probe
++                if root_probe
+                     && depth >= 4
+                     && alpha.abs() < MATE - 100
+                     && !self.config.tactical_verify

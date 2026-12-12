@@ -1,0 +1,593 @@
+{
+  "budget_ms": 55,
+  "games": [
+    {
+      "profile": "No book",
+      "level": 0,
+      "bot_color": "white",
+      "result": "draw",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 0,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 0,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "book_moves": 6
+    },
+    {
+      "profile": "Standard book",
+      "level": 0,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 0,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "book_moves": 5
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 0,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4,
+        6
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "No book",
+      "level": 1,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 1,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 1,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "Standard book",
+      "level": 1,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 1,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3,
+        5
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 1,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4,
+        6
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "No book",
+      "level": 2,
+      "bot_color": "white",
+      "result": "draw",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 2,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 2,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "book_moves": 5
+    },
+    {
+      "profile": "Standard book",
+      "level": 2,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 2,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 2,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "No book",
+      "level": 3,
+      "bot_color": "white",
+      "result": "draw",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 3,
+      "bot_color": "black",
+      "result": "draw",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 3,
+      "bot_color": "white",
+      "result": "win",
+      "book_plies": [
+        1,
+        3,
+        5
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Standard book",
+      "level": 3,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 3,
+      "bot_color": "white",
+      "result": "draw",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 3,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [
+        2
+      ],
+      "book_moves": 1
+    },
+    {
+      "profile": "No book",
+      "level": 4,
+      "bot_color": "white",
+      "result": "unfinished",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 4,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 4,
+      "bot_color": "white",
+      "result": "draw",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Standard book",
+      "level": 4,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 4,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [
+        1,
+        3
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 4,
+      "bot_color": "black",
+      "result": "loss",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "No book",
+      "level": 5,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 5,
+      "bot_color": "black",
+      "result": "draw",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 5,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [
+        1,
+        3
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "Standard book",
+      "level": 5,
+      "bot_color": "black",
+      "result": "win",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 5,
+      "bot_color": "white",
+      "result": "unfinished",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 5,
+      "bot_color": "black",
+      "result": "loss",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "No book",
+      "level": 6,
+      "bot_color": "white",
+      "result": "unfinished",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 6,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 6,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [
+        1,
+        3,
+        5
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Standard book",
+      "level": 6,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [
+        2,
+        4,
+        6
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 6,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [
+        1,
+        3,
+        5
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 6,
+      "bot_color": "black",
+      "result": "loss",
+      "book_plies": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "No book",
+      "level": 7,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 7,
+      "bot_color": "black",
+      "result": "loss",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 7,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [
+        1,
+        3,
+        5
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Standard book",
+      "level": 7,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [
+        2,
+        4
+      ],
+      "book_moves": 2
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 7,
+      "bot_color": "white",
+      "result": "unfinished",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "book_moves": 4
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 7,
+      "bot_color": "black",
+      "result": "loss",
+      "book_plies": [
+        2,
+        4,
+        6
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "No book",
+      "level": 8,
+      "bot_color": "white",
+      "result": "loss",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "No book",
+      "level": 8,
+      "bot_color": "black",
+      "result": "draw",
+      "book_plies": [],
+      "book_moves": 0
+    },
+    {
+      "profile": "Standard book",
+      "level": 8,
+      "bot_color": "white",
+      "result": "unfinished",
+      "book_plies": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "book_moves": 6
+    },
+    {
+      "profile": "Standard book",
+      "level": 8,
+      "bot_color": "black",
+      "result": "loss",
+      "book_plies": [
+        2,
+        4,
+        6
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 8,
+      "bot_color": "white",
+      "result": "unfinished",
+      "book_plies": [
+        1,
+        3,
+        5
+      ],
+      "book_moves": 3
+    },
+    {
+      "profile": "Aggressive book",
+      "level": 8,
+      "bot_color": "black",
+      "result": "unfinished",
+      "book_plies": [
+        2,
+        4
+      ],
+      "book_moves": 2
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "recipe": {
+    "anchor": 0.12,
+    "learning_rate": 0.001,
+    "pair_weight": 0.12,
+    "epoch": 15,
+    "width": 24
+  },
+  "training_static": 1050,
+  "training_pairs": 74,
+  "development": {
+    "incumbent": {
+      "n": 90,
+      "mae": 146.12222222222223,
+      "near_count": 58,
+      "near_mae": 98.82758620689656,
+      "pair_count": 52,
+      "pair_accuracy": 0.8846153846153846,
+      "pair_gap_mae": 142.01923076923077
+    },
+    "candidate": {
+      "n": 90,
+      "mae": 141.24444444444444,
+      "near_count": 58,
+      "near_mae": 86.53448275862068,
+      "pair_count": 52,
+      "pair_accuracy": 0.9038461538461539,
+      "pair_gap_mae": 126.82692307692308
+    }
+  },
+  "fresh_test": {
+    "incumbent": {
+      "n": 220,
+      "mae": 134.86363636363637,
+      "near_count": 154,
+      "near_mae": 98.25324675324676,
+      "pair_count": 133,
+      "pair_accuracy": 0.8646616541353384,
+      "pair_gap_mae": 171.30827067669173
+    },
+    "candidate": {
+      "n": 220,
+      "mae": 118.14090909090909,
+      "near_count": 154,
+      "near_mae": 88.44805194805195,
+      "pair_count": 133,
+      "pair_accuracy": 0.8796992481203008,
+      "pair_gap_mae": 164.33082706766916
+    }
+  }
+}

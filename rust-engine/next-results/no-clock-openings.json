@@ -1,0 +1,266 @@
+[
+  {
+    "opening_id": "accuracy-202612106141-4-8",
+    "label_from_longest_named_prefix": [
+      "A27",
+      "English Opening: King's English Variation, Three Knights System"
+    ],
+    "anchor": 1550,
+    "moves": [
+      "c2c4",
+      "e7e5",
+      "b1c3",
+      "b8c6",
+      "g1f3",
+      "g8f6",
+      "g2g3",
+      "f8b4",
+      "c3d5",
+      "d7d6",
+      "d1a4",
+      "b4c5"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-0-9",
+    "label_from_longest_named_prefix": [
+      "A15",
+      "English Opening: Anglo-Indian Defense"
+    ],
+    "anchor": 1550,
+    "moves": [
+      "c2c4",
+      "g8f6",
+      "d2d4",
+      "b7b6",
+      "b1c3",
+      "d7d6",
+      "g1f3",
+      "c8b7",
+      "d1c2",
+      "b8d7",
+      "e2e4",
+      "g7g6"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-1-7",
+    "label_from_longest_named_prefix": [
+      "A54",
+      "Old Indian Defense: Two Knights Variation"
+    ],
+    "anchor": 1550,
+    "moves": [
+      "d2d4",
+      "g8f6",
+      "c2c4",
+      "d7d6",
+      "b1c3",
+      "e7e5",
+      "g1f3",
+      "e5e4",
+      "f3d2",
+      "d6d5",
+      "c4d5",
+      "e4e3"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-3-8",
+    "label_from_longest_named_prefix": [
+      "B23",
+      "Sicilian Defense: Closed, Chameleon Variation"
+    ],
+    "anchor": 1850,
+    "moves": [
+      "e2e4",
+      "c7c5",
+      "b1c3",
+      "b8c6",
+      "g1e2",
+      "c6d4",
+      "a2a4",
+      "a7a6",
+      "a4a5",
+      "e7e6",
+      "e2d4",
+      "c5d4"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-0-7",
+    "label_from_longest_named_prefix": [
+      "C48",
+      "Four Knights Game: Spanish Variation, Rubinstein Variation"
+    ],
+    "anchor": 1850,
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "b1c3",
+      "g8f6",
+      "f1b5",
+      "c6d4",
+      "f3e5",
+      "d4b5",
+      "c3b5",
+      "d7d6"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-5-7",
+    "label_from_longest_named_prefix": [
+      "A20",
+      "English Opening: King's English Variation, Nimzowitsch-Flohr Variation"
+    ],
+    "anchor": 1850,
+    "moves": [
+      "c2c4",
+      "e7e5",
+      "g1f3",
+      "e5e4",
+      "f3g1",
+      "g8f6",
+      "b1c3",
+      "f8b4",
+      "d1c2",
+      "d7d5",
+      "c3d5",
+      "f6d5"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-3-7",
+    "label_from_longest_named_prefix": [
+      "C00",
+      "French Defense: Normal Variation"
+    ],
+    "anchor": 2150,
+    "moves": [
+      "e2e4",
+      "e7e6",
+      "d2d4",
+      "h7h6",
+      "b1c3",
+      "a7a6",
+      "f1d3",
+      "d7d5",
+      "c1e3",
+      "g8f6",
+      "e4e5",
+      "f6d7"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-2-7",
+    "label_from_longest_named_prefix": [
+      "C00",
+      "French Defense: Knight Variation"
+    ],
+    "anchor": 2150,
+    "moves": [
+      "e2e4",
+      "e7e6",
+      "g1f3",
+      "d7d5",
+      "d2d3",
+      "b7b6",
+      "e4d5",
+      "e6d5",
+      "g2g3",
+      "g8f6",
+      "a2a4",
+      "f8d6"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-3-9",
+    "label_from_longest_named_prefix": [
+      "D02",
+      "Queen's Pawn Game: Zukertort Variation"
+    ],
+    "anchor": 2150,
+    "moves": [
+      "d2d4",
+      "d7d5",
+      "g1f3",
+      "e7e6",
+      "c2c4",
+      "d5c4",
+      "d1a4",
+      "b8d7",
+      "e2e4",
+      "g8f6",
+      "b1c3",
+      "c7c5"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-2-8",
+    "label_from_longest_named_prefix": [
+      "A21",
+      "English Opening: King's English Variation"
+    ],
+    "anchor": 2450,
+    "moves": [
+      "c2c4",
+      "e7e5",
+      "b1c3",
+      "d7d6",
+      "g1f3",
+      "f8e7",
+      "d2d4",
+      "e5d4",
+      "f3d4",
+      "b8c6",
+      "d4c6",
+      "b7c6"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-1-8",
+    "label_from_longest_named_prefix": [
+      "B40",
+      "Sicilian Defense: Marshall Counterattack"
+    ],
+    "anchor": 2450,
+    "moves": [
+      "e2e4",
+      "c7c5",
+      "g1f3",
+      "e7e6",
+      "d2d4",
+      "d7d5",
+      "b1c3",
+      "c5d4",
+      "d1d4",
+      "g8e7",
+      "c1g5",
+      "f7f6"
+    ]
+  },
+  {
+    "opening_id": "accuracy-202612106141-5-9",
+    "label_from_longest_named_prefix": [
+      "C64",
+      "Ruy Lopez: Classical Variation, Central Variation"
+    ],
+    "anchor": 2450,
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "f8c5",
+      "c2c3",
+      "a7a6",
+      "b5c4",
+      "d8e7",
+      "e1g1",
+      "d7d6"
+    ]
+  }
+]

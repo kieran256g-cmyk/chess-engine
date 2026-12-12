@@ -1,0 +1,20 @@
+{
+  "incumbent": {
+    "static_positions": 220,
+    "mae_cp": 134.86,
+    "near_equal_positions": 154,
+    "near_equal_mae_cp": 98.25,
+    "pairs": 133,
+    "pairs_correct": 115,
+    "max_rust_diff_cp": 0.0
+  },
+  "candidate": {
+    "static_positions": 220,
+    "mae_cp": 117.86,
+    "near_equal_positions": 154,
+    "near_equal_mae_cp": 88.04,
+    "pairs": 133,
+    "pairs_correct": 117,
+    "max_rust_diff_cp": 0.0
+  }
+}

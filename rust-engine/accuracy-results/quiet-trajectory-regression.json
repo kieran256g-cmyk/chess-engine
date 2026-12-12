@@ -1,0 +1,15 @@
+{
+  "fen": "q4rk1/p4pp1/1p3b2/7p/3R3P/1P2Pb2/PBQ2P1P/5BK1 w - - 4 24",
+  "rows": [
+    {
+      "model": "incumbent",
+      "cp_white": 5,
+      "pv": "24. Rf4 Rc8"
+    },
+    {
+      "model": "trajectory4",
+      "cp_white": -598,
+      "pv": "24. Rd7 Bxb2 25. Qxb2 Qc6 26. Bh3 Qg6+ 27. Kf1 Bc6"
+    }
+  ]
+}

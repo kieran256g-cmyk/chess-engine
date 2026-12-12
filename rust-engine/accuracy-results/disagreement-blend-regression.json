@@ -1,0 +1,17 @@
+[
+  {
+    "blend": 0.5,
+    "move": "Bb5",
+    "required": "Bd4"
+  },
+  {
+    "blend": 0.25,
+    "move": "Bb5",
+    "required": "Bd4"
+  },
+  {
+    "blend": 0.125,
+    "move": "Bd4",
+    "required": "Bd4"
+  }
+]

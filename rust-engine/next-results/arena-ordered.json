@@ -1,0 +1,1 @@
+{"position_model": "/workspace/scratch/caeeddb560a2/chess-engine/rust-engine/model/teacher-quiet.json", "opening_max_plies": 24, "aggressive": true, "value_head": "/workspace/scratch/caeeddb560a2/chess-engine/rust-engine/model/neural-value-sound.json", "score_cache": true, "compact_score_cache": true, "deep_ordering": true, "root_probe": true}

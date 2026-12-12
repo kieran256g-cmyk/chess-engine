@@ -1,0 +1,20 @@
+[
+  {
+    "move": "Bd4",
+    "white_cp": -518,
+    "pv": "29...Bd4 30. g6 fxg6 31. Qh6 Bxe5 32. Rh1 Bg7 33. Qh7+",
+    "nodes": 350082
+  },
+  {
+    "move": "Bb5",
+    "white_cp": 522,
+    "pv": "29...Bb5 30. Qh5",
+    "nodes": 350353
+  },
+  {
+    "move": "Bc6",
+    "white_cp": 475,
+    "pv": "29...Bc6 30. Qh5",
+    "nodes": 350053
+  }
+]

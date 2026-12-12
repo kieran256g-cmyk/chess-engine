@@ -1,0 +1,569 @@
+{
+  "search_depth": 6,
+  "clock": null,
+  "ply_cap": null,
+  "stockfish_anchors": [
+    2550,
+    2750,
+    2950,
+    3190
+  ],
+  "results": {
+    "native": {
+      "estimate": 2710,
+      "rough_95_pct_cluster_bootstrap": [
+        2477,
+        2916
+      ],
+      "wins": 6,
+      "draws": 5,
+      "losses": 13,
+      "unfinished": 0,
+      "anchors": {
+        "2550": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "2750": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "2950": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "3190": [
+          0,
+          1,
+          5,
+          0
+        ]
+      }
+    },
+    "neural": {
+      "estimate": 2688,
+      "rough_95_pct_cluster_bootstrap": [
+        2556,
+        2834
+      ],
+      "wins": 4,
+      "draws": 8,
+      "losses": 12,
+      "unfinished": 0,
+      "anchors": {
+        "2550": [
+          2,
+          4,
+          0,
+          0
+        ],
+        "2750": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "2950": [
+          0,
+          2,
+          4,
+          0
+        ],
+        "3190": [
+          1,
+          0,
+          5,
+          0
+        ]
+      }
+    }
+  },
+  "games": [
+    {
+      "build": "native",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-0-9",
+      "color": "black",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 86,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-0-9",
+      "color": "white",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 99,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-1-7",
+      "color": "black",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 116,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-1-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 145,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-4-8",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 93,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-4-8",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 76,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-0-7",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 205,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-0-7",
+      "color": "white",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 141,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-3-8",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 193,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-3-8",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 153,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-5-7",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 211,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-5-7",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 64,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-2-7",
+      "color": "black",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 230,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-2-7",
+      "color": "white",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 95,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-7",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 235,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-7",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 138,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-9",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 127,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-9",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 205,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-1-8",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 75,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-1-8",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 212,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-2-8",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 169,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-2-8",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 80,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-5-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 148,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "native",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-5-9",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 70,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-0-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 140,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-0-9",
+      "color": "white",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 121,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-1-7",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 254,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-1-7",
+      "color": "white",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 143,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-4-8",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 56,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2550,
+      "opening": "accuracy-202612106141-4-8",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 47,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-0-7",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 100,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-0-7",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 86,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-3-8",
+      "color": "black",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 90,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-3-8",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 79,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-5-7",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 119,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2750,
+      "opening": "accuracy-202612106141-5-7",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 180,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-2-7",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 317,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-2-7",
+      "color": "white",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 272,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-7",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 159,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-7",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 214,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-9",
+      "color": "black",
+      "score": 0.5,
+      "termination": "THREEFOLD_REPETITION",
+      "plies": 76,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 2950,
+      "opening": "accuracy-202612106141-3-9",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 108,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-1-8",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 129,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-1-8",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 100,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-2-8",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 137,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-2-8",
+      "color": "white",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 86,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-5-9",
+      "color": "black",
+      "score": 0.0,
+      "termination": "CHECKMATE",
+      "plies": 137,
+      "benchmark_depth": 6
+    },
+    {
+      "build": "neural",
+      "anchor": 3190,
+      "opening": "accuracy-202612106141-5-9",
+      "color": "white",
+      "score": 1.0,
+      "termination": "CHECKMATE",
+      "plies": 105,
+      "benchmark_depth": 6
+    }
+  ]
+}

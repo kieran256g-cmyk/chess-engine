@@ -1,0 +1,2058 @@
+{
+  "depth": 6,
+  "stats": {
+    "standard": {
+      "positions": 107,
+      "mean_move_loss_cp": 61.79,
+      "big_misses_150cp": 14,
+      "within_30cp": 57,
+      "objective": 68.6444
+    },
+    "full_root": {
+      "positions": 107,
+      "mean_move_loss_cp": 63.79,
+      "big_misses_150cp": 15,
+      "within_30cp": 56,
+      "objective": 70.8467
+    }
+  },
+  "improvement_interval_cp95": [
+    -5.88,
+    -0.04
+  ],
+  "moves": [
+    {
+      "fen": "r2qk2r/pp3ppp/2np1n2/5b2/Q4B2/5N2/PPP1PPPP/R3KB1R b KQkq - 3 11",
+      "game": "accuracy-202612120882-3-3",
+      "teacher_move": "O-O",
+      "choices": {
+        "standard": {
+          "move": "O-O",
+          "uci": "e8g8",
+          "cp": -111,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "O-O",
+          "uci": "e8g8",
+          "cp": -111,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "6k1/p1p2p1p/2Q3p1/2P1q3/1b6/4P3/P3KP2/6R1 w - - 0 27",
+      "game": "accuracy-202612120882-0-0",
+      "teacher_move": "Rd1",
+      "choices": {
+        "standard": {
+          "move": "Qa8+",
+          "uci": "c6a8",
+          "cp": 40,
+          "loss_cp": 48
+        },
+        "full_root": {
+          "move": "Qa8+",
+          "uci": "c6a8",
+          "cp": 40,
+          "loss_cp": 48
+        }
+      }
+    },
+    {
+      "fen": "rnb1k1r1/1p1nbp2/p3p2p/q2pP1B1/3N2QP/2P5/PP1N1PP1/R3KB1R w KQq - 0 13",
+      "game": "accuracy-202612120882-1-0",
+      "teacher_move": "Nxe6",
+      "choices": {
+        "standard": {
+          "move": "Nxe6",
+          "uci": "d4e6",
+          "cp": -238,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nxe6",
+          "uci": "d4e6",
+          "cp": -238,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r4b1k/pppR3p/2n5/3Bp3/3PP1nq/2P5/PP4PP/RN1QN1K1 w - - 1 15",
+      "game": "accuracy-202612120882-5-4",
+      "teacher_move": "Nf3",
+      "choices": {
+        "standard": {
+          "move": "Nf3",
+          "uci": "e1f3",
+          "cp": 541,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nf3",
+          "uci": "e1f3",
+          "cp": 541,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r4r1k/ppp1qpp1/2nb2bp/4p3/P3P1PP/2PP1N2/2Q1BP2/R1B1K2R w KQ - 1 16",
+      "game": "accuracy-202612120882-1-2",
+      "teacher_move": "h5",
+      "choices": {
+        "standard": {
+          "move": "Rb1",
+          "uci": "a1b1",
+          "cp": 38,
+          "loss_cp": 52
+        },
+        "full_root": {
+          "move": "Rb1",
+          "uci": "a1b1",
+          "cp": 38,
+          "loss_cp": 52
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/3pn1p1/2bQp2p/p4P2/2R5/1PNB4/2P2PPP/R5K1 b - - 0 17",
+      "game": "accuracy-202612120882-2-3",
+      "teacher_move": "Nxf5",
+      "choices": {
+        "standard": {
+          "move": "Nxf5",
+          "uci": "e7f5",
+          "cp": -37,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nxf5",
+          "uci": "e7f5",
+          "cp": -37,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "3b2k1/5ppp/4p3/pBp4n/4PqPP/PPB2P2/5Q2/6K1 b - - 0 30",
+      "game": "accuracy-202612120882-1-1",
+      "teacher_move": "c4",
+      "choices": {
+        "standard": {
+          "move": "Nf6",
+          "uci": "h5f6",
+          "cp": -24,
+          "loss_cp": 7
+        },
+        "full_root": {
+          "move": "Nf6",
+          "uci": "h5f6",
+          "cp": -24,
+          "loss_cp": 7
+        }
+      }
+    },
+    {
+      "fen": "3rq1k1/6pp/8/2p2p1n/ppNbP3/5PB1/PP2Q2P/3R1K2 w - - 0 30",
+      "game": "accuracy-202612120882-1-6",
+      "teacher_move": "exf5",
+      "choices": {
+        "standard": {
+          "move": "Ke1",
+          "uci": "f1e1",
+          "cp": -592,
+          "loss_cp": 461
+        },
+        "full_root": {
+          "move": "Ke1",
+          "uci": "f1e1",
+          "cp": -592,
+          "loss_cp": 461
+        }
+      }
+    },
+    {
+      "fen": "1Bbq4/Q2nrpbk/1p3np1/2pB4/2P3p1/2NP4/PP3PPP/R4RK1 b - - 0 18",
+      "game": "accuracy-202612120882-3-5",
+      "teacher_move": "Ne5",
+      "choices": {
+        "standard": {
+          "move": "Ne5",
+          "uci": "d7e5",
+          "cp": -281,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Ne5",
+          "uci": "d7e5",
+          "cp": -281,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2qr1k1/3n1pbp/4p1p1/p2nN3/Np1P1B2/3Q2P1/1P2PPKP/R2R4 w - - 1 20",
+      "game": "accuracy-202612120882-2-6",
+      "teacher_move": "Nc6",
+      "choices": {
+        "standard": {
+          "move": "Qf3",
+          "uci": "d3f3",
+          "cp": -10,
+          "loss_cp": 37
+        },
+        "full_root": {
+          "move": "Qf3",
+          "uci": "d3f3",
+          "cp": -10,
+          "loss_cp": 37
+        }
+      }
+    },
+    {
+      "fen": "2rq1bk1/pp1b1pp1/5n1p/2Pp4/1P1N4/P1NB4/2P2PPP/R3Q1K1 w - - 2 19",
+      "game": "accuracy-202612120882-4-4",
+      "teacher_move": "Bb5",
+      "choices": {
+        "standard": {
+          "move": "Ncb5",
+          "uci": "c3b5",
+          "cp": 112,
+          "loss_cp": 56
+        },
+        "full_root": {
+          "move": "Ncb5",
+          "uci": "c3b5",
+          "cp": 112,
+          "loss_cp": 56
+        }
+      }
+    },
+    {
+      "fen": "2br2k1/1pp1qpp1/r3p3/p3N1R1/3P4/4Q3/PPP2P1P/2KR4 b - - 0 24",
+      "game": "accuracy-202612120882-2-5",
+      "teacher_move": "f6",
+      "choices": {
+        "standard": {
+          "move": "a4",
+          "uci": "a5a4",
+          "cp": -1495,
+          "loss_cp": 600
+        },
+        "full_root": {
+          "move": "a4",
+          "uci": "a5a4",
+          "cp": -1495,
+          "loss_cp": 600
+        }
+      }
+    },
+    {
+      "fen": "2rq1rk1/3nbpp1/3p1nbp/p3p3/Pp1PP2B/1B3NNP/1P3PP1/R2QR1K1 w - - 2 17",
+      "game": "accuracy-202612120882-0-4",
+      "teacher_move": "dxe5",
+      "choices": {
+        "standard": {
+          "move": "Qe2",
+          "uci": "d1e2",
+          "cp": 48,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qe2",
+          "uci": "d1e2",
+          "cp": 48,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r1b2br1/3qn3/p2p1k1p/3Pp2B/1pN1P2p/4B3/1P4PP/2RQ2K1 b - - 5 25",
+      "game": "accuracy-202612120882-4-3",
+      "teacher_move": "Qd8",
+      "choices": {
+        "standard": {
+          "move": "Kg7",
+          "uci": "f6g7",
+          "cp": -10,
+          "loss_cp": 122
+        },
+        "full_root": {
+          "move": "Kg7",
+          "uci": "f6g7",
+          "cp": -10,
+          "loss_cp": 122
+        }
+      }
+    },
+    {
+      "fen": "3R4/p1p2p1p/5kp1/2qQ4/1b6/4P3/P3KP2/8 w - - 4 31",
+      "game": "accuracy-202612120882-0-0",
+      "teacher_move": "Qxc5",
+      "choices": {
+        "standard": {
+          "move": "Qxc5",
+          "uci": "d5c5",
+          "cp": 153,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qxc5",
+          "uci": "d5c5",
+          "cp": 153,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "rn1q1rk1/pb3ppp/3b1n2/8/8/2N1PN2/PP1P2PP/R1BQKB1R b KQ - 0 10",
+      "game": "accuracy-202612120882-1-5",
+      "teacher_move": "Ng4",
+      "choices": {
+        "standard": {
+          "move": "Nbd7",
+          "uci": "b8d7",
+          "cp": -42,
+          "loss_cp": 32
+        },
+        "full_root": {
+          "move": "Nbd7",
+          "uci": "b8d7",
+          "cp": -42,
+          "loss_cp": 32
+        }
+      }
+    },
+    {
+      "fen": "r1r3k1/1b3pp1/4pn1p/1P2B3/8/3B1PP1/p5P1/R2R2K1 w - - 0 32",
+      "game": "accuracy-202612120882-2-2",
+      "teacher_move": "b6",
+      "choices": {
+        "standard": {
+          "move": "Rd2",
+          "uci": "d1d2",
+          "cp": -107,
+          "loss_cp": 43
+        },
+        "full_root": {
+          "move": "Rd2",
+          "uci": "d1d2",
+          "cp": -107,
+          "loss_cp": 43
+        }
+      }
+    },
+    {
+      "fen": "rn1q1rk1/pp3ppp/2b1pn2/6B1/2BP4/P1P2N2/5PPP/R2QR1K1 b - - 2 12",
+      "game": "accuracy-202612120882-5-5",
+      "teacher_move": "Nbd7",
+      "choices": {
+        "standard": {
+          "move": "Nbd7",
+          "uci": "b8d7",
+          "cp": -45,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nbd7",
+          "uci": "b8d7",
+          "cp": -45,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "2r3k1/p2b1rbp/2p2p2/6p1/2qN4/1QB5/PP3PPP/3RR1K1 b - - 2 29",
+      "game": "accuracy-202612120882-1-3",
+      "teacher_move": "Qxb3",
+      "choices": {
+        "standard": {
+          "move": "Qxb3",
+          "uci": "c4b3",
+          "cp": -50,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qxb3",
+          "uci": "c4b3",
+          "cp": -50,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "1r1qr1k1/pp1N1pbp/2n1p1p1/1B1p4/1B1Pn3/1Q2PN2/PP3PPP/2R2RK1 b - - 0 18",
+      "game": "accuracy-202612120882-5-1",
+      "teacher_move": "Qxd7",
+      "choices": {
+        "standard": {
+          "move": "Qxd7",
+          "uci": "d8d7",
+          "cp": -33,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qxd7",
+          "uci": "d8d7",
+          "cp": -33,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "2kr3r/ppp1q1pp/4b3/3pnp2/B3p3/2P2P2/PPPNQ1PP/2KRR3 b - - 5 14",
+      "game": "accuracy-202612120882-2-1",
+      "teacher_move": "Kb8",
+      "choices": {
+        "standard": {
+          "move": "d4",
+          "uci": "d5d4",
+          "cp": 141,
+          "loss_cp": 265
+        },
+        "full_root": {
+          "move": "d4",
+          "uci": "d5d4",
+          "cp": 141,
+          "loss_cp": 265
+        }
+      }
+    },
+    {
+      "fen": "4r1k1/5p1p/p2p2p1/q2Pr3/Pp6/1R1Q3P/1P3PP1/R5K1 w - - 0 27",
+      "game": "accuracy-202612120882-3-0",
+      "teacher_move": "Qc4",
+      "choices": {
+        "standard": {
+          "move": "Qd2",
+          "uci": "d3d2",
+          "cp": -75,
+          "loss_cp": 29
+        },
+        "full_root": {
+          "move": "Qd2",
+          "uci": "d3d2",
+          "cp": -75,
+          "loss_cp": 29
+        }
+      }
+    },
+    {
+      "fen": "r3kb1r/pp1q1pp1/2n1b2p/3p4/3N4/8/PPP2PPP/RNBQR1K1 b kq - 0 12",
+      "game": "accuracy-202612120882-4-5",
+      "teacher_move": "Bd6",
+      "choices": {
+        "standard": {
+          "move": "Nxd4",
+          "uci": "c6d4",
+          "cp": -8,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nxd4",
+          "uci": "c6d4",
+          "cp": -8,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "1k2r3/1p1n1r2/pP1bp1p1/R2p3p/4P3/1N2BP1P/4KP2/3R4 b - - 7 30",
+      "game": "accuracy-202612120882-3-1",
+      "teacher_move": "Bf4",
+      "choices": {
+        "standard": {
+          "move": "Bf4",
+          "uci": "d6f4",
+          "cp": 94,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bf4",
+          "uci": "d6f4",
+          "cp": 94,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r1bq1b1r/4n3/p2p1k1p/3Pp2B/1pN1P2p/4B3/1P4PP/2RQ2K1 b - - 1 23",
+      "game": "accuracy-202612120882-4-3",
+      "teacher_move": "Rg8",
+      "choices": {
+        "standard": {
+          "move": "Kg7",
+          "uci": "f6g7",
+          "cp": 11,
+          "loss_cp": 73
+        },
+        "full_root": {
+          "move": "Kg7",
+          "uci": "f6g7",
+          "cp": 11,
+          "loss_cp": 73
+        }
+      }
+    },
+    {
+      "fen": "rn1q1rk1/pb3ppp/1p2pn2/2bp4/2P5/1P2PN2/PB2BPPP/RN1Q1RK1 w - - 0 10",
+      "game": "accuracy-202612120882-0-2",
+      "teacher_move": "Nbd2",
+      "choices": {
+        "standard": {
+          "move": "cxd5",
+          "uci": "c4d5",
+          "cp": 2,
+          "loss_cp": 5
+        },
+        "full_root": {
+          "move": "cxd5",
+          "uci": "c4d5",
+          "cp": 2,
+          "loss_cp": 5
+        }
+      }
+    },
+    {
+      "fen": "rnbq1rk1/pp3pbp/3p1np1/2pp4/P1B1P3/2N2N2/1PP2PPP/R1BQ1RK1 w - - 0 9",
+      "game": "accuracy-202612120882-3-0",
+      "teacher_move": "Nxd5",
+      "choices": {
+        "standard": {
+          "move": "exd5",
+          "uci": "e4d5",
+          "cp": 39,
+          "loss_cp": 36
+        },
+        "full_root": {
+          "move": "exd5",
+          "uci": "e4d5",
+          "cp": 39,
+          "loss_cp": 36
+        }
+      }
+    },
+    {
+      "fen": "4rr2/p1p5/1p1p2kp/5pp1/2P3n1/3P3R/PP1B3N/R5K1 w - - 3 32",
+      "game": "accuracy-202612120882-5-6",
+      "teacher_move": "Nxg4",
+      "choices": {
+        "standard": {
+          "move": "a4",
+          "uci": "a2a4",
+          "cp": -264,
+          "loss_cp": 195
+        },
+        "full_root": {
+          "move": "a4",
+          "uci": "a2a4",
+          "cp": -264,
+          "loss_cp": 195
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/1b1pnppp/p2Qp3/8/R3P3/2NB4/1PP2PPP/5RK1 b - - 4 13",
+      "game": "accuracy-202612120882-2-3",
+      "teacher_move": "a5",
+      "choices": {
+        "standard": {
+          "move": "Nc8",
+          "uci": "e7c8",
+          "cp": -48,
+          "loss_cp": 41
+        },
+        "full_root": {
+          "move": "Nc8",
+          "uci": "e7c8",
+          "cp": -48,
+          "loss_cp": 41
+        }
+      }
+    },
+    {
+      "fen": "1r1q1rk1/ppp1bpp1/2np2b1/3n3p/2PPp2P/1Q2P1N1/PP2BPP1/R1B1K2R w KQ - 0 13",
+      "game": "accuracy-202612120882-1-4",
+      "teacher_move": "cxd5",
+      "choices": {
+        "standard": {
+          "move": "cxd5",
+          "uci": "c4d5",
+          "cp": 162,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "cxd5",
+          "uci": "c4d5",
+          "cp": 162,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/pp1bppb1/3p1npp/2pP4/PnB1P1P1/2N1BN1P/1PPQ1P2/R3K2R w KQ - 3 14",
+      "game": "accuracy-202612120882-3-6",
+      "teacher_move": "Bxh6",
+      "choices": {
+        "standard": {
+          "move": "O-O",
+          "uci": "e1g1",
+          "cp": 115,
+          "loss_cp": 99
+        },
+        "full_root": {
+          "move": "O-O",
+          "uci": "e1g1",
+          "cp": 115,
+          "loss_cp": 99
+        }
+      }
+    },
+    {
+      "fen": "2r5/B4pkp/8/3B4/3P4/1P2P3/P4K2/1r6 b - - 0 32",
+      "game": "accuracy-202612120882-1-5",
+      "teacher_move": "Rc2+",
+      "choices": {
+        "standard": {
+          "move": "Rb2+",
+          "uci": "b1b2",
+          "cp": 330,
+          "loss_cp": 81
+        },
+        "full_root": {
+          "move": "Rb2+",
+          "uci": "b1b2",
+          "cp": 330,
+          "loss_cp": 81
+        }
+      }
+    },
+    {
+      "fen": "3r1n2/1kb3p1/pp3p2/2p2P1p/P1N4P/4P1P1/1BK5/R7 w - - 1 32",
+      "game": "accuracy-202612120882-3-2",
+      "teacher_move": "Nd2",
+      "choices": {
+        "standard": {
+          "move": "Nd2",
+          "uci": "c4d2",
+          "cp": -265,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nd2",
+          "uci": "c4d2",
+          "cp": -265,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r4b1k/pppR3p/2n2n2/3Bp3/3PP3/2P2N1P/P5P1/qN2Q2K w - - 1 19",
+      "game": "accuracy-202612120882-5-4",
+      "teacher_move": "Rf7",
+      "choices": {
+        "standard": {
+          "move": "Bxc6",
+          "uci": "d5c6",
+          "cp": 264,
+          "loss_cp": 135
+        },
+        "full_root": {
+          "move": "Bxc6",
+          "uci": "d5c6",
+          "cp": 264,
+          "loss_cp": 135
+        }
+      }
+    },
+    {
+      "fen": "1r1q1rk1/pp1b1pbp/2n1pnp1/1BNp4/3P4/1Q2PN2/PP1B1PPP/2R2RK1 b - - 10 16",
+      "game": "accuracy-202612120882-5-1",
+      "teacher_move": "Ne4",
+      "choices": {
+        "standard": {
+          "move": "Kh8",
+          "uci": "g8h8",
+          "cp": -160,
+          "loss_cp": 120
+        },
+        "full_root": {
+          "move": "Kh8",
+          "uci": "g8h8",
+          "cp": -160,
+          "loss_cp": 120
+        }
+      }
+    },
+    {
+      "fen": "r1bqr1k1/1p2bpp1/5n1p/p1P5/1PPNp3/P7/2B2PPP/1RBQ1RK1 w - - 2 17",
+      "game": "accuracy-202612120882-2-0",
+      "teacher_move": "Bb2",
+      "choices": {
+        "standard": {
+          "move": "c6",
+          "uci": "c5c6",
+          "cp": 122,
+          "loss_cp": 159
+        },
+        "full_root": {
+          "move": "c6",
+          "uci": "c5c6",
+          "cp": 122,
+          "loss_cp": 159
+        }
+      }
+    },
+    {
+      "fen": "r3k2r/1p1qb3/p1nppnp1/P1p3Bp/2B1P3/2P2P1P/1P1N1P2/R2QK1R1 b Qkq - 2 16",
+      "game": "accuracy-202612120882-3-1",
+      "teacher_move": "d5",
+      "choices": {
+        "standard": {
+          "move": "d5",
+          "uci": "d6d5",
+          "cp": -32,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "d5",
+          "uci": "d6d5",
+          "cp": -32,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "2rr2k1/pp2qpp1/4pn1p/7R/2bP3B/P1P5/2BQ1PPP/2R3K1 b - - 5 20",
+      "game": "accuracy-202612120882-5-5",
+      "teacher_move": "Rd5",
+      "choices": {
+        "standard": {
+          "move": "Ba6",
+          "uci": "c4a6",
+          "cp": -277,
+          "loss_cp": 254
+        },
+        "full_root": {
+          "move": "Ba6",
+          "uci": "c4a6",
+          "cp": -277,
+          "loss_cp": 254
+        }
+      }
+    },
+    {
+      "fen": "4rrk1/p1pp2p1/1p5p/5p2/5Bn1/2PP2NR/PP6/R5K1 w - - 0 28",
+      "game": "accuracy-202612120882-5-6",
+      "teacher_move": "Rf1",
+      "choices": {
+        "standard": {
+          "move": "Rh5",
+          "uci": "h3h5",
+          "cp": -101,
+          "loss_cp": 87
+        },
+        "full_root": {
+          "move": "Rh5",
+          "uci": "h3h5",
+          "cp": -101,
+          "loss_cp": 87
+        }
+      }
+    },
+    {
+      "fen": "2r4r/pp3pk1/4p3/3b2BP/3P2P1/P1P1R3/2B2P2/6K1 b - - 0 30",
+      "game": "accuracy-202612120882-5-5",
+      "teacher_move": "f6",
+      "choices": {
+        "standard": {
+          "move": "Rcg8",
+          "uci": "c8g8",
+          "cp": -206,
+          "loss_cp": 104
+        },
+        "full_root": {
+          "move": "Rcg8",
+          "uci": "c8g8",
+          "cp": -206,
+          "loss_cp": 104
+        }
+      }
+    },
+    {
+      "fen": "4r1r1/p1p2p2/1pn4k/1R2p2P/P2PP3/2P5/4BP2/5K1R w - - 0 30",
+      "game": "accuracy-202612120882-1-2",
+      "teacher_move": "Rh3",
+      "choices": {
+        "standard": {
+          "move": "d5",
+          "uci": "d4d5",
+          "cp": 6,
+          "loss_cp": 145
+        },
+        "full_root": {
+          "move": "d5",
+          "uci": "d4d5",
+          "cp": 6,
+          "loss_cp": 145
+        }
+      }
+    },
+    {
+      "fen": "3q1rk1/r1pb1pp1/1pn1p2p/5n2/p2P4/P1RBPNB1/1P1Q1PPP/4K2R w K - 0 18",
+      "game": "accuracy-202612120882-4-2",
+      "teacher_move": "O-O",
+      "choices": {
+        "standard": {
+          "move": "Bxf5",
+          "uci": "d3f5",
+          "cp": 58,
+          "loss_cp": 106
+        },
+        "full_root": {
+          "move": "Bxf5",
+          "uci": "d3f5",
+          "cp": 58,
+          "loss_cp": 106
+        }
+      }
+    },
+    {
+      "fen": "1rb2br1/3qnBk1/p2p3p/3Pp3/1pN1P2p/4BQ2/1P4PP/2R3K1 b - - 9 27",
+      "game": "accuracy-202612120882-4-3",
+      "teacher_move": "Qg4",
+      "choices": {
+        "standard": {
+          "move": "Qg4",
+          "uci": "d7g4",
+          "cp": 416,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qg4",
+          "uci": "d7g4",
+          "cp": 416,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "3r3k/R6p/8/1pp1bN2/4P3/2p4P/P1B3P1/7K w - - 1 31",
+      "game": "accuracy-202612120882-5-4",
+      "teacher_move": "Re7",
+      "choices": {
+        "standard": {
+          "move": "Ra5",
+          "uci": "a7a5",
+          "cp": 478,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Ra5",
+          "uci": "a7a5",
+          "cp": 478,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r6k/p4p1p/8/3B4/3P4/BP2P3/P4K2/1r6 b - - 2 30",
+      "game": "accuracy-202612120882-1-5",
+      "teacher_move": "Rc8",
+      "choices": {
+        "standard": {
+          "move": "Rc8",
+          "uci": "a8c8",
+          "cp": 397,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Rc8",
+          "uci": "a8c8",
+          "cp": 397,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "Q1bq4/4rpbk/1p3np1/2pB4/2P3p1/2Nn2B1/PP3PPP/R4RK1 b - - 1 20",
+      "game": "accuracy-202612120882-3-5",
+      "teacher_move": "Nxd5",
+      "choices": {
+        "standard": {
+          "move": "Nxb2",
+          "uci": "d3b2",
+          "cp": -325,
+          "loss_cp": 108
+        },
+        "full_root": {
+          "move": "Nxb2",
+          "uci": "d3b2",
+          "cp": -325,
+          "loss_cp": 108
+        }
+      }
+    },
+    {
+      "fen": "rq3bk1/1p3p2/7p/2P3p1/1PP1R1b1/8/2B2PPK/3RQ3 w - - 1 31",
+      "game": "accuracy-202612120882-2-0",
+      "teacher_move": "g3",
+      "choices": {
+        "standard": {
+          "move": "Kg1",
+          "uci": "h2g1",
+          "cp": 171,
+          "loss_cp": 204
+        },
+        "full_root": {
+          "move": "Kg1",
+          "uci": "h2g1",
+          "cp": 171,
+          "loss_cp": 204
+        }
+      }
+    },
+    {
+      "fen": "3k3r/2n3pp/ppp2p2/2b5/P7/1K3NP1/4PP1P/R3B3 w - - 0 22",
+      "game": "accuracy-202612120882-3-2",
+      "teacher_move": "e3",
+      "choices": {
+        "standard": {
+          "move": "Rd1+",
+          "uci": "a1d1",
+          "cp": -311,
+          "loss_cp": 38
+        },
+        "full_root": {
+          "move": "Rd1+",
+          "uci": "a1d1",
+          "cp": -311,
+          "loss_cp": 38
+        }
+      }
+    },
+    {
+      "fen": "3r4/2p2rp1/1pkp4/4p1P1/R1P1Pn2/2P2PRp/3B1K1P/8 w - - 1 31",
+      "game": "accuracy-202612120882-2-4",
+      "teacher_move": "Bxf4",
+      "choices": {
+        "standard": {
+          "move": "g6",
+          "uci": "g5g6",
+          "cp": -99,
+          "loss_cp": 99
+        },
+        "full_root": {
+          "move": "g6",
+          "uci": "g5g6",
+          "cp": -99,
+          "loss_cp": 99
+        }
+      }
+    },
+    {
+      "fen": "rnb2k2/1p1nb3/p3p1B1/q2pP1p1/3N3P/2P5/PP1N1PP1/R3K2R w KQ - 1 17",
+      "game": "accuracy-202612120882-1-0",
+      "teacher_move": "hxg5",
+      "choices": {
+        "standard": {
+          "move": "Nxe6+",
+          "uci": "d4e6",
+          "cp": -416,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nxe6+",
+          "uci": "d4e6",
+          "cp": -416,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "4q1k1/1ppr2p1/r4pN1/3Ppb2/p1P5/P3Q1R1/1P3P1P/2K3R1 b - - 0 30",
+      "game": "accuracy-202612120882-2-5",
+      "teacher_move": "e4",
+      "choices": {
+        "standard": {
+          "move": "Rb6",
+          "uci": "a6b6",
+          "cp": -224,
+          "loss_cp": 74
+        },
+        "full_root": {
+          "move": "Rb6",
+          "uci": "a6b6",
+          "cp": -224,
+          "loss_cp": 74
+        }
+      }
+    },
+    {
+      "fen": "r1bqk2r/ppp2pp1/4p2p/4N3/3PQn2/3B4/PPP2PPP/2KR3R b kq - 2 14",
+      "game": "accuracy-202612120882-2-5",
+      "teacher_move": "Nxd3+",
+      "choices": {
+        "standard": {
+          "move": "Nd5",
+          "uci": "f4d5",
+          "cp": -283,
+          "loss_cp": 42
+        },
+        "full_root": {
+          "move": "Nd5",
+          "uci": "f4d5",
+          "cp": -283,
+          "loss_cp": 42
+        }
+      }
+    },
+    {
+      "fen": "1r6/pp3pkp/2np1r2/2p5/5P2/2P2B1P/PP3K2/3RR3 b - - 4 24",
+      "game": "accuracy-202612120882-0-1",
+      "teacher_move": "Kf8",
+      "choices": {
+        "standard": {
+          "move": "Kh8",
+          "uci": "g7h8",
+          "cp": 50,
+          "loss_cp": 26
+        },
+        "full_root": {
+          "move": "Kh8",
+          "uci": "g7h8",
+          "cp": 50,
+          "loss_cp": 26
+        }
+      }
+    },
+    {
+      "fen": "r4rk1/ppp2ppp/2nb1q2/4p2b/8/P1PPPN1P/2Q1BPP1/R1B1K2R w KQ - 1 12",
+      "game": "accuracy-202612120882-1-2",
+      "teacher_move": "Rb1",
+      "choices": {
+        "standard": {
+          "move": "Bd2",
+          "uci": "c1d2",
+          "cp": -16,
+          "loss_cp": 47
+        },
+        "full_root": {
+          "move": "Bd2",
+          "uci": "c1d2",
+          "cp": -16,
+          "loss_cp": 47
+        }
+      }
+    },
+    {
+      "fen": "6k1/p4p1p/1n4p1/1qp5/3p1P2/P2Q2PP/1PP3B1/2K5 b - - 1 29",
+      "game": "accuracy-202612120882-5-3",
+      "teacher_move": "Nc4",
+      "choices": {
+        "standard": {
+          "move": "Qe8",
+          "uci": "b5e8",
+          "cp": 0,
+          "loss_cp": 47
+        },
+        "full_root": {
+          "move": "Qd7",
+          "uci": "b5d7",
+          "cp": -4,
+          "loss_cp": 51
+        }
+      }
+    },
+    {
+      "fen": "4rbrk/p1p2p1b/1pn2q2/1R2p2P/P2PP3/2P1QN2/4BP2/2B2K1R w - - 3 26",
+      "game": "accuracy-202612120882-1-2",
+      "teacher_move": "Ng5",
+      "choices": {
+        "standard": {
+          "move": "d5",
+          "uci": "d4d5",
+          "cp": 43,
+          "loss_cp": 60
+        },
+        "full_root": {
+          "move": "d5",
+          "uci": "d4d5",
+          "cp": 43,
+          "loss_cp": 60
+        }
+      }
+    },
+    {
+      "fen": "3Nr1k1/pp2p2p/2p3pQ/P6n/3P4/7q/1PP2P2/R3R1K1 w - - 0 25",
+      "game": "accuracy-202612120882-4-0",
+      "teacher_move": "Qg5",
+      "choices": {
+        "standard": {
+          "move": "Ne6",
+          "uci": "d8e6",
+          "cp": 190,
+          "loss_cp": 281
+        },
+        "full_root": {
+          "move": "Ne6",
+          "uci": "d8e6",
+          "cp": 190,
+          "loss_cp": 281
+        }
+      }
+    },
+    {
+      "fen": "1r1q1rk1/p3bppb/1p1p4/n1pP3B/Q2Pp2P/4P1N1/PP1B1PP1/R3K2R w KQ - 1 17",
+      "game": "accuracy-202612120882-1-4",
+      "teacher_move": "dxc5",
+      "choices": {
+        "standard": {
+          "move": "dxc5",
+          "uci": "d4c5",
+          "cp": 137,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "dxc5",
+          "uci": "d4c5",
+          "cp": 137,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "2r3k1/r1qnbpp1/4pn1p/P6b/Qp1P4/3B1N1P/1P1N1PP1/R1B1R1K1 b - - 2 25",
+      "game": "accuracy-202612120882-0-3",
+      "teacher_move": "Rca8",
+      "choices": {
+        "standard": {
+          "move": "Nd5",
+          "uci": "f6d5",
+          "cp": -86,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nd5",
+          "uci": "f6d5",
+          "cp": -86,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r1b1kb1r/pp2qppp/2n2n2/1Np5/Q1p1p3/2N1P3/PP1PBPPP/R1B2RK1 w kq - 2 10",
+      "game": "accuracy-202612120882-4-6",
+      "teacher_move": "Bxc4",
+      "choices": {
+        "standard": {
+          "move": "f3",
+          "uci": "f2f3",
+          "cp": -37,
+          "loss_cp": 87
+        },
+        "full_root": {
+          "move": "f3",
+          "uci": "f2f3",
+          "cp": -37,
+          "loss_cp": 87
+        }
+      }
+    },
+    {
+      "fen": "4r1k1/6bp/2r1p1p1/p4p2/1p1P3P/1PnN2P1/3BPP2/R2R2K1 w - - 1 30",
+      "game": "accuracy-202612120882-2-6",
+      "teacher_move": "Bxc3",
+      "choices": {
+        "standard": {
+          "move": "Re1",
+          "uci": "d1e1",
+          "cp": 2,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Re1",
+          "uci": "d1e1",
+          "cp": 2,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "2b2r2/4Q1bk/6p1/2p5/2pq2p1/3nN1B1/PP3PPP/R4RK1 b - - 3 26",
+      "game": "accuracy-202612120882-3-5",
+      "teacher_move": "Nxb2",
+      "choices": {
+        "standard": {
+          "move": "Qxb2",
+          "uci": "d4b2",
+          "cp": -358,
+          "loss_cp": 87
+        },
+        "full_root": {
+          "move": "Qxb2",
+          "uci": "d4b2",
+          "cp": -358,
+          "loss_cp": 87
+        }
+      }
+    },
+    {
+      "fen": "r1bqk2r/pp3pbp/2n1p1p1/1B1p3n/3P4/1QN1PN2/PP1B1PPP/R3K2R b KQkq - 2 12",
+      "game": "accuracy-202612120882-5-1",
+      "teacher_move": "Bd7",
+      "choices": {
+        "standard": {
+          "move": "Bd7",
+          "uci": "c8d7",
+          "cp": -22,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bd7",
+          "uci": "c8d7",
+          "cp": -22,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "1r2r1k1/1p3p1p/p2p2p1/q1pP1b2/P1B5/1R5P/1PP2PP1/R4QK1 w - - 1 21",
+      "game": "accuracy-202612120882-3-0",
+      "teacher_move": "Bd3",
+      "choices": {
+        "standard": {
+          "move": "Qd1",
+          "uci": "f1d1",
+          "cp": -76,
+          "loss_cp": 18
+        },
+        "full_root": {
+          "move": "Qd1",
+          "uci": "f1d1",
+          "cp": -76,
+          "loss_cp": 18
+        }
+      }
+    },
+    {
+      "fen": "2r3k1/r1qn1pp1/4p2p/PQ1n4/1p1b1P2/1N1B3P/1P3P2/R1B1R1K1 b - - 1 31",
+      "game": "accuracy-202612120882-0-3",
+      "teacher_move": "Rb7",
+      "choices": {
+        "standard": {
+          "move": "Rb7",
+          "uci": "a7b7",
+          "cp": 99,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Rb7",
+          "uci": "a7b7",
+          "cp": 99,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r3kbnr/1p1b1ppp/1qn1p3/p2pP3/3p1N2/P1PB1N2/1P3PPP/R1BQK2R w KQkq - 0 11",
+      "game": "accuracy-202612120882-5-0",
+      "teacher_move": "O-O",
+      "choices": {
+        "standard": {
+          "move": "cxd4",
+          "uci": "c3d4",
+          "cp": -56,
+          "loss_cp": 112
+        },
+        "full_root": {
+          "move": "cxd4",
+          "uci": "c3d4",
+          "cp": -56,
+          "loss_cp": 112
+        }
+      }
+    },
+    {
+      "fen": "rnbq1rk1/p1p1bppp/1p2p3/3n4/3P4/2N1PN2/PP2BPPP/R1BQK2R w KQ - 0 8",
+      "game": "accuracy-202612120882-5-2",
+      "teacher_move": "Nxd5",
+      "choices": {
+        "standard": {
+          "move": "Bd2",
+          "uci": "c1d2",
+          "cp": 7,
+          "loss_cp": 1
+        },
+        "full_root": {
+          "move": "Bd2",
+          "uci": "c1d2",
+          "cp": 7,
+          "loss_cp": 1
+        }
+      }
+    },
+    {
+      "fen": "r1b1kb1r/pp3ppp/2p2n2/8/2p5/4BNPB/PP2PP1P/R2K3R w kq - 0 12",
+      "game": "accuracy-202612120882-3-2",
+      "teacher_move": "Bxc8",
+      "choices": {
+        "standard": {
+          "move": "Bxc8",
+          "uci": "h3c8",
+          "cp": -43,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bxc8",
+          "uci": "h3c8",
+          "cp": -43,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r1r3k1/1b3pp1/4p2p/4B3/1P2n3/p2B2P1/5PP1/R2R2K1 w - - 0 30",
+      "game": "accuracy-202612120882-2-2",
+      "teacher_move": "f3",
+      "choices": {
+        "standard": {
+          "move": "Re1",
+          "uci": "d1e1",
+          "cp": -322,
+          "loss_cp": 227
+        },
+        "full_root": {
+          "move": "Re1",
+          "uci": "d1e1",
+          "cp": -322,
+          "loss_cp": 227
+        }
+      }
+    },
+    {
+      "fen": "rn3rk1/pb3ppp/3b1q2/8/6n1/2N1PNP1/PP1PB2P/R1BQK2R b KQ - 2 12",
+      "game": "accuracy-202612120882-1-5",
+      "teacher_move": "Qh6",
+      "choices": {
+        "standard": {
+          "move": "Nd7",
+          "uci": "b8d7",
+          "cp": 161,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nd7",
+          "uci": "b8d7",
+          "cp": 161,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "3b2k1/1b3ppp/4p3/pNp5/2B1n2q/PP2PP1P/1B2Q1P1/6K1 b - - 0 24",
+      "game": "accuracy-202612120882-1-1",
+      "teacher_move": "Nf6",
+      "choices": {
+        "standard": {
+          "move": "Nf6",
+          "uci": "e4f6",
+          "cp": -52,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nf6",
+          "uci": "e4f6",
+          "cp": -52,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r1bq1b1r/4nk2/p2p1n1p/3Pp3/1pN1P2p/4B3/1P2B1PP/2RQ1RK1 b - - 1 21",
+      "game": "accuracy-202612120882-4-3",
+      "teacher_move": "Ng6",
+      "choices": {
+        "standard": {
+          "move": "Rb8",
+          "uci": "a8b8",
+          "cp": -153,
+          "loss_cp": 178
+        },
+        "full_root": {
+          "move": "Rb8",
+          "uci": "a8b8",
+          "cp": -153,
+          "loss_cp": 178
+        }
+      }
+    },
+    {
+      "fen": "6k1/p1p2p1p/2Q3p1/2P1r2q/1r1B2R1/b3P3/P3KP2/6R1 w - - 0 25",
+      "game": "accuracy-202612120882-0-0",
+      "teacher_move": "Bxe5",
+      "choices": {
+        "standard": {
+          "move": "Bxe5",
+          "uci": "d4e5",
+          "cp": 73,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bxe5",
+          "uci": "d4e5",
+          "cp": 73,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2qrbk1/1p1b1pp1/5n1p/p1P5/1PPNpB2/P6P/2B2PP1/1R1Q1RK1 w - - 3 19",
+      "game": "accuracy-202612120882-2-0",
+      "teacher_move": "Re1",
+      "choices": {
+        "standard": {
+          "move": "Qd2",
+          "uci": "d1d2",
+          "cp": 248,
+          "loss_cp": 65
+        },
+        "full_root": {
+          "move": "Qd2",
+          "uci": "d1d2",
+          "cp": 248,
+          "loss_cp": 65
+        }
+      }
+    },
+    {
+      "fen": "1rbq1rk1/pp2bppp/2np1n2/2pN4/5N2/4B1P1/PPP2PBP/R2QR1K1 b - - 6 12",
+      "game": "accuracy-202612120882-0-1",
+      "teacher_move": "Re8",
+      "choices": {
+        "standard": {
+          "move": "Nxd5",
+          "uci": "f6d5",
+          "cp": 1,
+          "loss_cp": 9
+        },
+        "full_root": {
+          "move": "Nxd5",
+          "uci": "f6d5",
+          "cp": 1,
+          "loss_cp": 9
+        }
+      }
+    },
+    {
+      "fen": "1r3rk1/p1p2p1p/2p3p1/2b1P3/2P5/4P1R1/PBQ1KP1q/6R1 w - - 0 19",
+      "game": "accuracy-202612120882-0-0",
+      "teacher_move": "Ba1",
+      "choices": {
+        "standard": {
+          "move": "Bd4",
+          "uci": "b2d4",
+          "cp": -461,
+          "loss_cp": 422
+        },
+        "full_root": {
+          "move": "Bd4",
+          "uci": "b2d4",
+          "cp": -461,
+          "loss_cp": 422
+        }
+      }
+    },
+    {
+      "fen": "7r/7k/bB4p1/4b3/P5p1/2p1N3/1n3PPP/RR4K1 b - - 3 32",
+      "game": "accuracy-202612120882-3-5",
+      "teacher_move": "Rc8",
+      "choices": {
+        "standard": {
+          "move": "Bg7",
+          "uci": "e5g7",
+          "cp": -213,
+          "loss_cp": 14
+        },
+        "full_root": {
+          "move": "Nd3",
+          "uci": "b2d3",
+          "cp": -220,
+          "loss_cp": 21
+        }
+      }
+    },
+    {
+      "fen": "r1bq1rk1/1p2bpp1/5n1p/p1P1p3/1PP1B3/P4N2/5PPP/1RBQ1RK1 w - - 2 15",
+      "game": "accuracy-202612120882-2-0",
+      "teacher_move": "Bc2",
+      "choices": {
+        "standard": {
+          "move": "Qc2",
+          "uci": "d1c2",
+          "cp": 109,
+          "loss_cp": 171
+        },
+        "full_root": {
+          "move": "Qc2",
+          "uci": "d1c2",
+          "cp": 109,
+          "loss_cp": 171
+        }
+      }
+    },
+    {
+      "fen": "r4rk1/pp4bp/2p2p2/5bp1/8/2Bq1NQ1/PP3PPP/3RR1K1 b - - 3 25",
+      "game": "accuracy-202612120882-1-3",
+      "teacher_move": "Qc4",
+      "choices": {
+        "standard": {
+          "move": "Qc4",
+          "uci": "d3c4",
+          "cp": -65,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qc4",
+          "uci": "d3c4",
+          "cp": -65,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2q1k1r/p3bppp/4b3/1B1p4/8/8/PP3PPP/R1BQ1RK1 w - - 4 14",
+      "game": "accuracy-202612120882-0-6",
+      "teacher_move": "Be3",
+      "choices": {
+        "standard": {
+          "move": "Qd3",
+          "uci": "d1d3",
+          "cp": 63,
+          "loss_cp": 6
+        },
+        "full_root": {
+          "move": "Qd3",
+          "uci": "d1d3",
+          "cp": 63,
+          "loss_cp": 6
+        }
+      }
+    },
+    {
+      "fen": "2rq1k1r/p3bpp1/2B1b3/3p3p/Q7/8/PP3PPP/R1B2RK1 w - - 0 16",
+      "game": "accuracy-202612120882-0-6",
+      "teacher_move": "Bd2",
+      "choices": {
+        "standard": {
+          "move": "Bb5",
+          "uci": "c6b5",
+          "cp": 30,
+          "loss_cp": 33
+        },
+        "full_root": {
+          "move": "Bb5",
+          "uci": "c6b5",
+          "cp": 30,
+          "loss_cp": 33
+        }
+      }
+    },
+    {
+      "fen": "r1bqr1k1/pp2bpp1/2n2n1p/2Pp4/N7/P2B4/1PP1NPPP/R1BQ1RK1 w - - 1 11",
+      "game": "accuracy-202612120882-4-4",
+      "teacher_move": "b4",
+      "choices": {
+        "standard": {
+          "move": "b4",
+          "uci": "b2b4",
+          "cp": 95,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "b4",
+          "uci": "b2b4",
+          "cp": 95,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r4rk1/1b3pp1/p2ppn1p/8/1p1qP3/3B1Q2/PP1B1PPP/R4RK1 w - - 1 20",
+      "game": "accuracy-202612120882-2-2",
+      "teacher_move": "Rad1",
+      "choices": {
+        "standard": {
+          "move": "Qe3",
+          "uci": "f3e3",
+          "cp": -337,
+          "loss_cp": 150
+        },
+        "full_root": {
+          "move": "Qe3",
+          "uci": "f3e3",
+          "cp": -337,
+          "loss_cp": 150
+        }
+      }
+    },
+    {
+      "fen": "rnb1kb1r/pp3ppp/2p2P2/8/2p5/5NP1/PP2PPBP/R1BK3R w kq - 1 10",
+      "game": "accuracy-202612120882-3-2",
+      "teacher_move": "Be3",
+      "choices": {
+        "standard": {
+          "move": "Be3",
+          "uci": "c1e3",
+          "cp": 8,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bf4",
+          "uci": "c1f4",
+          "cp": -12,
+          "loss_cp": 20
+        }
+      }
+    },
+    {
+      "fen": "r6k/ppp3bp/2n2R2/3B4/3pP3/2P2N1P/P5P1/qN2Q2K w - - 1 21",
+      "game": "accuracy-202612120882-5-4",
+      "teacher_move": "Qh4",
+      "choices": {
+        "standard": {
+          "move": "Rf7",
+          "uci": "f6f7",
+          "cp": 464,
+          "loss_cp": 250
+        },
+        "full_root": {
+          "move": "Rf7",
+          "uci": "f6f7",
+          "cp": 464,
+          "loss_cp": 250
+        }
+      }
+    },
+    {
+      "fen": "4q1k1/1ppr2p1/3r1pR1/3Pp3/p1P5/P4Q2/1P3P1P/2K3R1 b - - 0 32",
+      "game": "accuracy-202612120882-2-5",
+      "teacher_move": "Qf7",
+      "choices": {
+        "standard": {
+          "move": "e4",
+          "uci": "e5e4",
+          "cp": -227,
+          "loss_cp": 26
+        },
+        "full_root": {
+          "move": "e4",
+          "uci": "e5e4",
+          "cp": -227,
+          "loss_cp": 26
+        }
+      }
+    },
+    {
+      "fen": "6k1/1bbq2pp/1p2pp2/8/1B6/P4N1P/4QKP1/8 w - - 1 32",
+      "game": "accuracy-202612120882-0-2",
+      "teacher_move": "Kf1",
+      "choices": {
+        "standard": {
+          "move": "Bc3",
+          "uci": "b4c3",
+          "cp": -610,
+          "loss_cp": 42
+        },
+        "full_root": {
+          "move": "Bc3",
+          "uci": "b4c3",
+          "cp": -610,
+          "loss_cp": 42
+        }
+      }
+    },
+    {
+      "fen": "2kr3r/1p1qb3/p1n1pnp1/P1pp2Bp/B3P3/2P2P1P/1P1N1P2/R2QK1R1 b Q - 1 18",
+      "game": "accuracy-202612120882-3-1",
+      "teacher_move": "Qc7",
+      "choices": {
+        "standard": {
+          "move": "Rdf8",
+          "uci": "d8f8",
+          "cp": -70,
+          "loss_cp": 31
+        },
+        "full_root": {
+          "move": "Rdf8",
+          "uci": "d8f8",
+          "cp": -70,
+          "loss_cp": 31
+        }
+      }
+    },
+    {
+      "fen": "rnbqk2r/pp1pppbp/2p3p1/7n/2PP4/2N2N2/PP1BPPPP/R2QKB1R b KQkq - 9 8",
+      "game": "accuracy-202612120882-5-1",
+      "teacher_move": "d6",
+      "choices": {
+        "standard": {
+          "move": "O-O",
+          "uci": "e8g8",
+          "cp": -44,
+          "loss_cp": 3
+        },
+        "full_root": {
+          "move": "O-O",
+          "uci": "e8g8",
+          "cp": -44,
+          "loss_cp": 3
+        }
+      }
+    },
+    {
+      "fen": "3b2k1/5pp1/4pn1p/pBp5/P3PqPP/1P3P2/5Q2/4B1K1 b - - 1 32",
+      "game": "accuracy-202612120882-1-1",
+      "teacher_move": "Qe5",
+      "choices": {
+        "standard": {
+          "move": "Qe5",
+          "uci": "f4e5",
+          "cp": -36,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Qe5",
+          "uci": "f4e5",
+          "cp": -36,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r1b1kb1r/1p2qppp/p1n5/1Npn4/Q1B1p3/4P3/PP1P1PPP/R1B2RK1 w kq - 0 12",
+      "game": "accuracy-202612120882-4-6",
+      "teacher_move": "Bxd5",
+      "choices": {
+        "standard": {
+          "move": "Bxd5",
+          "uci": "c4d5",
+          "cp": 42,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bxd5",
+          "uci": "c4d5",
+          "cp": 42,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "rn1q1rk1/pp2ppbp/3p1np1/2pP4/P1B1P1b1/2N2N2/1PP2PPP/R1BQK2R w KQ - 4 8",
+      "game": "accuracy-202612120882-3-6",
+      "teacher_move": "h3",
+      "choices": {
+        "standard": {
+          "move": "a5",
+          "uci": "a4a5",
+          "cp": 58,
+          "loss_cp": 14
+        },
+        "full_root": {
+          "move": "a5",
+          "uci": "a4a5",
+          "cp": 58,
+          "loss_cp": 14
+        }
+      }
+    },
+    {
+      "fen": "3rkb1r/1p1b1ppp/4p3/p6N/2q1B3/P1pn4/1B3PPP/1RR1Q2K w k - 4 23",
+      "game": "accuracy-202612120882-5-0",
+      "teacher_move": "Bxd3",
+      "choices": {
+        "standard": {
+          "move": "Bxd3",
+          "uci": "e4d3",
+          "cp": -90,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bxd3",
+          "uci": "e4d3",
+          "cp": -90,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "6k1/pb1nqpp1/1p5p/2r1P3/4P3/5N1P/P1BQ1PP1/5RK1 w - - 2 26",
+      "game": "accuracy-202612120882-5-2",
+      "teacher_move": "Bb3",
+      "choices": {
+        "standard": {
+          "move": "e6",
+          "uci": "e5e6",
+          "cp": 11,
+          "loss_cp": 7
+        },
+        "full_root": {
+          "move": "e6",
+          "uci": "e5e6",
+          "cp": 11,
+          "loss_cp": 7
+        }
+      }
+    },
+    {
+      "fen": "1r2r1k1/pp1q1pNp/2np4/2p5/8/2P1b1PP/PP3PB1/R2QR1K1 b - - 0 18",
+      "game": "accuracy-202612120882-0-1",
+      "teacher_move": "Bxf2+",
+      "choices": {
+        "standard": {
+          "move": "Bxf2+",
+          "uci": "e3f2",
+          "cp": 58,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bxf2+",
+          "uci": "e3f2",
+          "cp": 58,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "4qrk1/p4pp1/2Np4/2rP4/7P/p3PQ2/Pb3PP1/4RRK1 w - - 0 27",
+      "game": "accuracy-202612120882-1-4",
+      "teacher_move": "e4",
+      "choices": {
+        "standard": {
+          "move": "e4",
+          "uci": "e3e4",
+          "cp": 299,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Kh1",
+          "uci": "g1h1",
+          "cp": 115,
+          "loss_cp": 184
+        }
+      }
+    },
+    {
+      "fen": "rnb1k1r1/1p1nb3/p3p3/q2pP1p1/3N3P/2P5/PP1NBPP1/R3K2R w KQq - 0 15",
+      "game": "accuracy-202612120882-1-0",
+      "teacher_move": "Bh5+",
+      "choices": {
+        "standard": {
+          "move": "Bh5+",
+          "uci": "e2h5",
+          "cp": -445,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bh5+",
+          "uci": "e2h5",
+          "cp": -445,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "3qbrk1/r3npp1/1pp1p2p/8/p2PP3/P1RB1NP1/1P1Q1PP1/2R3K1 w - - 1 22",
+      "game": "accuracy-202612120882-4-2",
+      "teacher_move": "Bb1",
+      "choices": {
+        "standard": {
+          "move": "Qe2",
+          "uci": "d2e2",
+          "cp": 127,
+          "loss_cp": 23
+        },
+        "full_root": {
+          "move": "Qe2",
+          "uci": "d2e2",
+          "cp": 127,
+          "loss_cp": 23
+        }
+      }
+    },
+    {
+      "fen": "1r1q1rk1/p3bpp1/1p1p4/n2P1b2/Q2pp2P/4P1N1/PP1B1PP1/R3K2R w KQ - 0 19",
+      "game": "accuracy-202612120882-1-4",
+      "teacher_move": "Nxf5",
+      "choices": {
+        "standard": {
+          "move": "Nxf5",
+          "uci": "g3f5",
+          "cp": 134,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Nxf5",
+          "uci": "g3f5",
+          "cp": 134,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/1b3ppp/p1nppn2/1p6/3P4/4PN2/PP1BBPPP/RQ3RK1 w - - 4 14",
+      "game": "accuracy-202612120882-2-2",
+      "teacher_move": "Rc1",
+      "choices": {
+        "standard": {
+          "move": "Qd3",
+          "uci": "b1d3",
+          "cp": 32,
+          "loss_cp": 3
+        },
+        "full_root": {
+          "move": "Qd3",
+          "uci": "b1d3",
+          "cp": 32,
+          "loss_cp": 3
+        }
+      }
+    },
+    {
+      "fen": "2r3k1/pb1nqpp1/1p5p/4P3/4P3/2b2N1P/PBB1QPP1/5RK1 w - - 1 24",
+      "game": "accuracy-202612120882-5-2",
+      "teacher_move": "Bxc3",
+      "choices": {
+        "standard": {
+          "move": "Bxc3",
+          "uci": "b2c3",
+          "cp": -1,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Bxc3",
+          "uci": "b2c3",
+          "cp": -1,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/1p1b1p1p/p2p2p1/2pP4/P1B5/1R6/1PP1QPPP/2b1R1K1 w - - 0 17",
+      "game": "accuracy-202612120882-3-0",
+      "teacher_move": "Rxc1",
+      "choices": {
+        "standard": {
+          "move": "Rxc1",
+          "uci": "e1c1",
+          "cp": -58,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "Rxc1",
+          "uci": "e1c1",
+          "cp": -58,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/3nbppp/3p1nb1/ppp1p3/3PP3/1BP2NNP/PP3PP1/R1BQR1K1 w - - 0 13",
+      "game": "accuracy-202612120882-0-4",
+      "teacher_move": "a4",
+      "choices": {
+        "standard": {
+          "move": "a4",
+          "uci": "a2a4",
+          "cp": 75,
+          "loss_cp": 0
+        },
+        "full_root": {
+          "move": "a4",
+          "uci": "a2a4",
+          "cp": 75,
+          "loss_cp": 0
+        }
+      }
+    },
+    {
+      "fen": "rnbqk2r/pp3ppp/4pn2/8/1bBP4/2N2N2/PP3PPP/R1BQ1RK1 b kq - 3 8",
+      "game": "accuracy-202612120882-5-5",
+      "teacher_move": "O-O",
+      "choices": {
+        "standard": {
+          "move": "Nc6",
+          "uci": "b8c6",
+          "cp": -74,
+          "loss_cp": 22
+        },
+        "full_root": {
+          "move": "Nc6",
+          "uci": "b8c6",
+          "cp": -74,
+          "loss_cp": 22
+        }
+      }
+    },
+    {
+      "fen": "1rbqr1k1/pp2bppp/2np4/2pN4/8/4B1PP/PPP2PB1/R2QR1K1 b - - 0 14",
+      "game": "accuracy-202612120882-0-1",
+      "teacher_move": "Be6",
+      "choices": {
+        "standard": {
+          "move": "Bf6",
+          "uci": "e7f6",
+          "cp": -55,
+          "loss_cp": 68
+        },
+        "full_root": {
+          "move": "Bf6",
+          "uci": "e7f6",
+          "cp": -55,
+          "loss_cp": 68
+        }
+      }
+    },
+    {
+      "fen": "r3kb1r/1p1q4/p2ppnp1/P1p3Bp/2BnP3/5P1P/1PP2P2/RN1QK1R1 b Qkq - 3 14",
+      "game": "accuracy-202612120882-3-1",
+      "teacher_move": "Be7",
+      "choices": {
+        "standard": {
+          "move": "Qf7",
+          "uci": "d7f7",
+          "cp": -53,
+          "loss_cp": 32
+        },
+        "full_root": {
+          "move": "Qf7",
+          "uci": "d7f7",
+          "cp": -53,
+          "loss_cp": 32
+        }
+      }
+    },
+    {
+      "fen": "r3k2r/ppp1q1pp/2n1b3/3p1p2/4p3/1BP2P2/PPPNQ1PP/2KR3R b kq - 1 12",
+      "game": "accuracy-202612120882-2-1",
+      "teacher_move": "O-O-O",
+      "choices": {
+        "standard": {
+          "move": "O-O",
+          "uci": "e8g8",
+          "cp": 177,
+          "loss_cp": 92
+        },
+        "full_root": {
+          "move": "O-O",
+          "uci": "e8g8",
+          "cp": 177,
+          "loss_cp": 92
+        }
+      }
+    }
+  ]
+}

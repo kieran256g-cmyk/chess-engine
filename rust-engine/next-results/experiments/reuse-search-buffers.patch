@@ -1,0 +1,473 @@
+diff --git a/rust-engine/src/main.rs b/rust-engine/src/main.rs
+index 46461aa..6b3c273 100644
+--- a/rust-engine/src/main.rs
++++ b/rust-engine/src/main.rs
+@@ -12,7 +12,7 @@ use book::Book;
+ use chess::{Board, ChessMove, Color, MoveGen};
+ use config::Config;
+ use models::Models;
+-use search::{Game, Limits, Search};
++use search::{Game, Limits, Search, SearchMemory};
+ use std::{
+     env,
+     io::{self, BufRead, Write},
+@@ -20,7 +20,7 @@ use std::{
+     str::FromStr,
+     sync::{
+         atomic::{AtomicBool, Ordering},
+-        Arc,
++        Arc, Mutex,
+     },
+     thread,
+     time::{Duration, Instant},
+@@ -150,6 +150,7 @@ fn think(
+     detector: Option<&activity_eval::ActivityHead>,
+     g: &Game,
+     halt: &AtomicBool,
++    memory: &mut SearchMemory,
+     mut info: impl FnMut(u8, i32, u64, ChessMove),
+     mut proof_info: impl FnMut(&mate::Proof),
+ ) -> (Option<ChessMove>, (u64, u64)) {
+@@ -165,7 +166,7 @@ fn think(
+     } else if detector.is_some() {
+         limits.deadline = proof_deadline;
+     }
+-    let mut search = Search::new(models, c, halt, limits);
++    let mut search = Search::new_reusing(models, c, halt, limits, memory);
+     let mut found_mate = false;
+     let best = search.best_move(g, |d, score, n, m| {
+         found_mate = score >= 29_900;
+@@ -174,6 +175,7 @@ fn think(
+         }
+     });
+     let stats = search.cache_stats();
++    search.recycle(memory);
+     if let Some(mv) = best {
+         if suspected
+             || detector.is_some_and(|d| {
+@@ -196,13 +198,15 @@ fn think(
+             deadline: proof_deadline.or(original_deadline),
+             ..limits
+         };
+-        let mut retry = Search::new(models, c, halt, remaining);
++        let mut retry = Search::new_reusing(models, c, halt, remaining, memory);
+         let best = retry.best_move(g, |d, score, n, m| {
+             if score < 29_900 {
+                 info(d, score, n, m);
+             }
+         });
+-        return (best, retry.cache_stats());
++        let stats = retry.cache_stats();
++        retry.recycle(memory);
++        return (best, stats);
+     }
+     (best, stats)
+ }
+@@ -215,6 +219,7 @@ fn uci(
+     mut selected_depth: Option<u8>,
+ ) -> io::Result<()> {
+     let mut g = Game::new(Board::default(), 0);
++    let memory = Arc::new(Mutex::new(SearchMemory::default()));
+     let mut worker: Option<(Arc<AtomicBool>, thread::JoinHandle<()>)> = None;
+     let mut left_book = false;
+     let stop = |w: &mut Option<(Arc<AtomicBool>, thread::JoinHandle<()>)>| {
+@@ -301,6 +306,7 @@ fn uci(
+                         let halt = Arc::new(AtomicBool::new(false));
+                         let signal = halt.clone();
+                         let detector = ordinary_go.then(|| detector.clone()).flatten();
++                        let memory = memory.clone();
+                         let t = thread::spawn(move || {
+                             let started = Instant::now();
+                             let report = |proof: &mate::Proof| {
+@@ -352,6 +358,7 @@ fn uci(
+                                     detector.as_deref(),
+                                     &game,
+                                     &signal,
++                                    &mut memory.lock().unwrap_or_else(|e| e.into_inner()),
+                                     |d, score, n, m| {
+                                         let value = if score.abs() >= 29_900 {
+                                             format!(
+@@ -397,6 +404,7 @@ fn terminal(
+     let stop = AtomicBool::new(false);
+     let mut left_book = false;
+     let mut chosen_depth = c.depth;
++    let mut memory = SearchMemory::default();
+     let mut last_times = [None; 32];
+     println!(
+         "You play White. Enter e4, depth 5 to choose a depth, depths to see tested tiers, or quit."
+@@ -475,6 +483,7 @@ fn terminal(
+             detector,
+             &g,
+             &stop,
++            &mut memory,
+             |d, _, _, _| {
+                 completed = d;
+                 last_times[usize::from(d - 1)] = Some(started.elapsed());
+diff --git a/rust-engine/src/search.rs b/rust-engine/src/search.rs
+index 5d07572..c885a30 100644
+--- a/rust-engine/src/search.rs
++++ b/rust-engine/src/search.rs
+@@ -106,6 +106,7 @@ struct Entry {
+     key: u64,
+     depth: u8,
+     best: Option<ChessMove>,
++    epoch: u16,
+ }
+ 
+ #[derive(Clone, Copy, Default, PartialEq, Eq)]
+@@ -117,18 +118,63 @@ struct ScoreKey {
+     depth: u8,
+     mode: u8,
+ }
+-#[derive(Clone, Copy, Default)]
++impl ScoreKey {
++    #[inline]
++    fn tag(self) -> u64 {
++        u64::from(self.halfmove)
++            | (u64::from(self.ply) << 16)
++            | (u64::from(self.depth) << 24)
++            | (u64::from(self.mode) << 32)
++    }
++}
++#[derive(Clone, Copy)]
++#[repr(u8)]
+ enum Bound {
+-    #[default]
+-    Exact,
+-    Lower,
+-    Upper,
++    Exact = 1,
++    Lower = 2,
++    Upper = 3,
+ }
+ #[derive(Clone, Copy, Default)]
+ struct ScoreEntry {
+-    key: ScoreKey,
+-    score: i32,
+-    bound: Bound,
++    board: u64,
++    reversible: u64,
++    packed: u64,
++}
++impl ScoreEntry {
++    const TAG_MASK: u64 = (1 << 34) - 1;
++    const MAX_EPOCH: u16 = (1 << 12) - 1;
++
++    #[inline]
++    fn new(key: ScoreKey, score: i32, bound: Bound, epoch: u16) -> Self {
++        debug_assert!((i16::MIN as i32..=i16::MAX as i32).contains(&score));
++        debug_assert!(key.mode <= 3);
++        Self {
++            board: key.board,
++            reversible: key.reversible,
++            packed: key.tag()
++                | ((score as i16 as u16 as u64) << 34)
++                | ((bound as u64) << 50)
++                | (u64::from(epoch) << 52),
++        }
++    }
++
++    #[inline]
++    fn cutoff(self, key: ScoreKey, alpha: i32, beta: i32, epoch: u16) -> Option<i32> {
++        if self.packed >> 52 != u64::from(epoch)
++            || self.board != key.board
++            || self.reversible != key.reversible
++            || self.packed & Self::TAG_MASK != key.tag()
++        {
++            return None;
++        }
++        let score = i32::from((self.packed >> 34) as u16 as i16);
++        match (self.packed >> 50) & 3 {
++            1 => Some(score),
++            2 if score >= beta => Some(score),
++            3 if score <= alpha => Some(score),
++            _ => None, // includes an uninitialized entry
++        }
++    }
+ }
+ fn mix(mut x: u64) -> u64 {
+     x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+@@ -190,6 +236,38 @@ pub struct Limits {
+     pub deadline: Option<Instant>,
+     pub nodes: Option<u64>,
+ }
++/// Buffers retained between requests. Entries only belong to their search's
++/// epoch, so keeping the allocation never carries moves or scores across games.
++#[derive(Default)]
++pub struct SearchMemory {
++    table: Vec<Entry>,
++    scores: Vec<ScoreEntry>,
++    epoch: u16,
++}
++
++impl SearchMemory {
++    fn start(&mut self, config: &Config) {
++        self.table
++            .resize(config.transposition_entries, Entry::default());
++        let score_entries = if config.score_cache {
++            if config.compact_score_cache {
++                config.transposition_entries.min(32768)
++            } else {
++                config.transposition_entries
++            }
++        } else {
++            0
++        };
++        self.scores.resize(score_entries, ScoreEntry::default());
++        if self.epoch == ScoreEntry::MAX_EPOCH {
++            self.table.fill(Entry::default());
++            self.scores.fill(ScoreEntry::default());
++            self.epoch = 0;
++        }
++        self.epoch += 1;
++    }
++}
++
+ pub struct Search<'a> {
+     models: &'a Models,
+     config: &'a Config,
+@@ -203,6 +281,7 @@ pub struct Search<'a> {
+     reversible: Vec<u64>,
+     score_hits: u64,
+     score_stores: u64,
++    epoch: u16,
+     cutoff_order: Option<CutoffOrdering>,
+ }
+ impl<'a> Search<'a> {
+@@ -212,6 +291,17 @@ impl<'a> Search<'a> {
+         halt: &'a AtomicBool,
+         limits: Limits,
+     ) -> Self {
++        Self::new_reusing(models, config, halt, limits, &mut SearchMemory::default())
++    }
++
++    pub fn new_reusing(
++        models: &'a Models,
++        config: &'a Config,
++        halt: &'a AtomicBool,
++        limits: Limits,
++        memory: &mut SearchMemory,
++    ) -> Self {
++        memory.start(config);
+         Self {
+             models,
+             config,
+@@ -220,25 +310,20 @@ impl<'a> Search<'a> {
+             nodes: 0,
+             verifying: false,
+             history: Vec::new(),
+-            table: vec![Entry::default(); config.transposition_entries],
+-            score_table: if config.score_cache {
+-                vec![
+-                    ScoreEntry::default();
+-                    if config.compact_score_cache {
+-                        config.transposition_entries.min(32768)
+-                    } else {
+-                        config.transposition_entries
+-                    }
+-                ]
+-            } else {
+-                Vec::new()
+-            },
++            table: std::mem::take(&mut memory.table),
++            score_table: std::mem::take(&mut memory.scores),
+             reversible: Vec::new(),
+             score_hits: 0,
+             score_stores: 0,
++            epoch: memory.epoch,
+             cutoff_order: config.deep_ordering.then(CutoffOrdering::new),
+         }
+     }
++    pub fn recycle(&mut self, memory: &mut SearchMemory) {
++        memory.table = std::mem::take(&mut self.table);
++        memory.scores = std::mem::take(&mut self.score_table);
++    }
++
+     pub fn best_move(
+         &mut self,
+         g: &Game,
+@@ -349,21 +434,9 @@ impl<'a> Search<'a> {
+     }
+     fn probe_score(&mut self, key: Option<ScoreKey>, alpha: i32, beta: i32) -> Option<i32> {
+         let key = key?;
+-        let e = self.score_table[self.score_slot(key)];
+-        if e.key != key {
+-            return None;
+-        }
+-        let valid = match e.bound {
+-            Bound::Exact => true,
+-            Bound::Lower => e.score >= beta,
+-            Bound::Upper => e.score <= alpha,
+-        };
+-        if valid {
+-            self.score_hits += 1;
+-            Some(e.score)
+-        } else {
+-            None
+-        }
++        let score = self.score_table[self.score_slot(key)].cutoff(key, alpha, beta, self.epoch)?;
++        self.score_hits += 1;
++        Some(score)
+     }
+     fn store_score(&mut self, key: Option<ScoreKey>, score: i32, alpha: i32, beta: i32) {
+         let Some(key) = key else {
+@@ -377,7 +450,7 @@ impl<'a> Search<'a> {
+             Bound::Exact
+         };
+         let idx = self.score_slot(key);
+-        self.score_table[idx] = ScoreEntry { key, score, bound };
++        self.score_table[idx] = ScoreEntry::new(key, score, bound, self.epoch);
+         self.score_stores += 1;
+     }
+     fn visit(&mut self) -> Result<(), ()> {
+@@ -428,11 +501,22 @@ impl<'a> Search<'a> {
+             -(starting + cutoff.priority(b, m, ply, learned))
+         });
+     }
++    #[inline]
++    fn move_slot(&self, hash: u64) -> usize {
++        let n = self.table.len();
++        if n.is_power_of_two() {
++            (hash as usize) & (n - 1)
++        } else {
++            (hash as usize) % n
++        }
++    }
+     fn cached_move(&self, b: &Board) -> Option<ChessMove> {
+         (!self.table.is_empty())
+             .then(|| {
+-                let e = self.table[(b.get_hash() as usize) % self.table.len()];
+-                (e.key == b.get_hash()).then_some(e.best).flatten()
++                let e = self.table[self.move_slot(b.get_hash())];
++                (e.epoch == self.epoch && e.key == b.get_hash())
++                    .then_some(e.best)
++                    .flatten()
+             })
+             .flatten()
+     }
+@@ -440,12 +524,16 @@ impl<'a> Search<'a> {
+         if self.table.is_empty() {
+             return;
+         }
+-        let idx = (b.get_hash() as usize) % self.table.len();
+-        if self.table[idx].key != b.get_hash() || depth >= self.table[idx].depth {
++        let idx = self.move_slot(b.get_hash());
++        if self.table[idx].epoch != self.epoch
++            || self.table[idx].key != b.get_hash()
++            || depth >= self.table[idx].depth
++        {
+             self.table[idx] = Entry {
+                 key: b.get_hash(),
+                 depth,
+                 best: Some(best),
++                epoch: self.epoch,
+             };
+         }
+     }
+@@ -712,14 +800,7 @@ impl<'a> Search<'a> {
+             let child = b.make_move_new(m);
+             let next = next_clock(b, m, clock);
+             self.push_path(child.get_hash(), next);
+-            let ret = self.quiet(
+-                &child,
+-                next_clock(b, m, clock),
+-                remaining - 1,
+-                ply + 1,
+-                -beta,
+-                -alpha,
+-            );
++            let ret = self.quiet(&child, next, remaining - 1, ply + 1, -beta, -alpha);
+             self.pop_path();
+             best = best.max(-ret?);
+             alpha = alpha.max(best);
+@@ -785,6 +866,90 @@ mod tests {
+         assert_eq!(search.negamax(&mate, 0, 2, 1, -INF, INF), Ok(-MATE + 1));
+         assert_eq!(search.negamax(&draw, 0, 2, 1, -INF, INF), Ok(0));
+     }
++    #[test]
++    fn packed_bounds_preserve_signed_scores_and_full_key() {
++        assert_eq!(std::mem::size_of::<ScoreEntry>(), 24);
++        let key = ScoreKey {
++            board: 123,
++            reversible: 31,
++            halfmove: u16::MAX,
++            depth: 31,
++            ply: 48,
++            mode: 3,
++        };
++        for score in [-32000, -29901, -75, 0, 52, 29991, 32000] {
++            let exact = ScoreEntry::new(key, score, Bound::Exact, 1);
++            assert_eq!(exact.cutoff(key, -12, 12, 1), Some(score));
++            assert_eq!(exact.cutoff(key, -12, 12, 2), None);
++            assert_eq!(exact.cutoff(ScoreKey { ply: 47, ..key }, -12, 12, 1), None);
++            assert_eq!(
++                exact.cutoff(
++                    ScoreKey {
++                        reversible: 32,
++                        ..key
++                    },
++                    -12,
++                    12,
++                    1
++                ),
++                None
++            );
++        }
++        assert_eq!(
++            ScoreEntry::default().cutoff(ScoreKey::default(), -1, 1, 1),
++            None
++        );
++        assert_eq!(
++            ScoreEntry::new(key, 2, Bound::Lower, 1).cutoff(key, -3, 3, 1),
++            None
++        );
++        assert_eq!(
++            ScoreEntry::new(key, 3, Bound::Lower, 1).cutoff(key, -3, 3, 1),
++            Some(3)
++        );
++        assert_eq!(
++            ScoreEntry::new(key, -2, Bound::Upper, 1).cutoff(key, -3, 3, 1),
++            None
++        );
++        assert_eq!(
++            ScoreEntry::new(key, -3, Bound::Upper, 1).cutoff(key, -3, 3, 1),
++            Some(-3)
++        );
++    }
++
++    #[test]
++    fn recycled_search_starts_cold_and_epoch_wrap_clears_entries() {
++        let config = Config {
++            transposition_entries: 128,
++            score_cache: true,
++            ..Config::default()
++        };
++        let model = Models::new(None, None, false).unwrap();
++        let stop = AtomicBool::new(false);
++        let limits = Limits {
++            depth: 2,
++            deadline: None,
++            nodes: None,
++        };
++        let b = Board::default();
++        let mut memory = SearchMemory::default();
++        let mut old = Search::new_reusing(&model, &config, &stop, limits, &mut memory);
++        let m = MoveGen::new_legal(&b).next().unwrap();
++        old.remember(&b, 2, m);
++        assert_eq!(old.cached_move(&b), Some(m));
++        let move_buffer = old.table.as_ptr();
++        old.recycle(&mut memory);
++        let mut fresh = Search::new_reusing(&model, &config, &stop, limits, &mut memory);
++        assert_eq!(fresh.table.as_ptr(), move_buffer);
++        assert_eq!(fresh.cached_move(&b), None);
++        fresh.recycle(&mut memory);
++        memory.epoch = ScoreEntry::MAX_EPOCH;
++        memory.start(&config);
++        assert_eq!(memory.epoch, 1);
++        assert!(memory.table.iter().all(|entry| entry.epoch == 0));
++        assert!(memory.scores.iter().all(|entry| entry.packed == 0));
++    }
++
+     #[test]
+     fn score_cache_keeps_history_clock_depth_and_mode_separate() {
+         let m = Models::new(None, None, true).unwrap();

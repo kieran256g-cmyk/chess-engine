@@ -1,0 +1,19 @@
+{
+  "fresh_positions": 850,
+  "fresh_pairs": 150,
+  "base": {
+    "point_mae": 291.115,
+    "pair_accuracy": 0.4733,
+    "pair_mae": 221.397
+  },
+  "activity-head": {
+    "point_mae": 291.48,
+    "pair_accuracy": 0.5,
+    "pair_mae": 219.025
+  },
+  "activity-net-head": {
+    "point_mae": 288.841,
+    "pair_accuracy": 0.52,
+    "pair_mae": 218.843
+  }
+}

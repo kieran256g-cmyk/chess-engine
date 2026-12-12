@@ -1,0 +1,53 @@
+{
+  "no-root-probe": {
+    "6": {
+      "move": "Bd4",
+      "white_score": "-933",
+      "nodes": 72731
+    },
+    "7": {
+      "move": "Bb5",
+      "white_score": "-920",
+      "nodes": 213226
+    },
+    "8": {
+      "move": "Bc6",
+      "white_score": "-908",
+      "nodes": 729399
+    }
+  },
+  "no-reductions": {
+    "6": {
+      "move": "Bc6",
+      "white_score": "-913",
+      "nodes": 187806
+    },
+    "7": {
+      "move": "Bc6",
+      "white_score": "-901",
+      "nodes": 648053
+    },
+    "8": {
+      "move": "Bd4",
+      "white_score": "-901",
+      "nodes": 7496498
+    }
+  },
+  "no-cutoff-ordering": {
+    "6": {
+      "move": "Bd4",
+      "white_score": "-933",
+      "nodes": 143315
+    },
+    "7": {
+      "move": "Bb5",
+      "white_score": "-924",
+      "nodes": 389841
+    },
+    "8": {
+      "move": "Bc6",
+      "white_score": "-913",
+      "nodes": 1318945
+    }
+  }
+}

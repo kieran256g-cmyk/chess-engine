@@ -1,0 +1,12 @@
+{
+  "replayed_pgns": 96,
+  "unique_openings": 12,
+  "unfinished": 0,
+  "terminations": {
+    "CHECKMATE": 68,
+    "THREEFOLD_REPETITION": 26,
+    "FIFTY_MOVES": 2
+  },
+  "max_plies": 375,
+  "paired_build_opening_color": true
+}

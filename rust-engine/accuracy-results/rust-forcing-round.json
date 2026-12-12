@@ -1,0 +1,61 @@
+{
+  "rust_python_parity": 486,
+  "test_seed": 202612118027,
+  "all": {
+    "count": 220,
+    "before": 134.86,
+    "after": 117.86,
+    "improvement_95pct_game_bootstrap_cp": [
+      4.94,
+      31.51
+    ]
+  },
+  "within_150cp": {
+    "count": 154,
+    "before": 98.25,
+    "after": 88.04,
+    "improvement_95pct_game_bootstrap_cp": [
+      2.22,
+      18.77
+    ]
+  },
+  "incumbent_correct_pairs": 115,
+  "forcing_correct_pairs": 117,
+  "pair_count": 133,
+  "single_loss_regression_only": {
+    "incumbent": [
+      {
+        "turn": 27,
+        "played": "gxf5",
+        "teacher": "Kg7"
+      },
+      {
+        "turn": 29,
+        "played": "Bc6",
+        "teacher": "Bd4"
+      },
+      {
+        "turn": 30,
+        "played": "Bd4",
+        "teacher": "Bxg2"
+      }
+    ],
+    "forcing": [
+      {
+        "turn": 27,
+        "played": "gxf5",
+        "teacher": "Kg7"
+      },
+      {
+        "turn": 29,
+        "played": "Bd4",
+        "teacher": "Bd4"
+      },
+      {
+        "turn": 30,
+        "played": "Bd4",
+        "teacher": "Bxg2"
+      }
+    ]
+  }
+}

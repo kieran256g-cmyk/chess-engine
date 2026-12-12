@@ -62,7 +62,7 @@ def run_uci() -> None:
 
             try:
                 if command == "uci":
-                    print("id name Chess Engine Starter\nid author Project contributors\nuciok", flush=True)
+                    print("id name Chess Engine Hybrid\nid author Project contributors\nuciok", flush=True)
                 elif command == "isready":
                     print("readyok", flush=True)
                 elif command == "position":

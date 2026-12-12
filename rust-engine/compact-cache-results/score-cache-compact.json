@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "win": 7,
+    "loss": 9,
+    "draw": 8
+  },
+  "starts": [
+    [
+      "e2e4",
+      "e7e5",
+      "b1c3",
+      "b8c6",
+      "g1h3",
+      "c6d4",
+      "c3d5",
+      "g8h6",
+      "c2c3",
+      "c7c6",
+      "d5e3",
+      "f8d6",
+      "c3d4"
+    ],
+    [
+      "b1c3",
+      "d7d5",
+      "d2d4",
+      "c8e6",
+      "c1f4",
+      "b8c6",
+      "c3b5",
+      "a8c8",
+      "g1h3",
+      "c6d4",
+      "b5d4",
+      "e6h3"
+    ],
+    [
+      "e2e4",
+      "e7e5",
+      "c2c4",
+      "b8c6",
+      "b1c3",
+      "g8h6",
+      "c3d5",
+      "c6d4",
+      "g1e2",
+      "c7c6",
+      "d5e3"
+    ],
+    [
+      "d2d4",
+      "g8f6",
+      "b1c3",
+      "d7d5",
+      "c1e3",
+      "b8c6",
+      "h2h4",
+      "d8d6",
+      "h4h5",
+      "f6g4",
+      "e3c1",
+      "d6b4",
+      "e2e3"
+    ],
+    [
+      "e2e4",
+      "d7d5",
+      "e4e5",
+      "b8c6",
+      "d2d4",
+      "c8e6",
+      "c1e3",
+      "h7h5",
+      "e3f4",
+      "h5h4",
+      "b1c3"
+    ],
+    [
+      "e2e4",
+      "d7d5",
+      "e4e5",
+      "b8c6",
+      "d2d4",
+      "c8e6",
+      "c1e3",
+      "h7h5",
+      "b1c3",
+      "g8h6",
+      "d1h5"
+    ],
+    [
+      "b2b3",
+      "e7e5",
+      "b1c3",
+      "b8c6",
+      "e2e4",
+      "g8h6",
+      "c3d5",
+      "c6d4",
+      "g1h3",
+      "c7c6"
+    ],
+    [
+      "e2e4",
+      "g8f6",
+      "e4e5",
+      "f6e4",
+      "d2d4",
+      "e7e6",
+      "g1h3",
+      "b8c6",
+      "f2f3"
+    ],
+    [
+      "e2e4",
+      "g8f6",
+      "e4e5",
+      "f6e4",
+      "d2d4",
+      "e7e6",
+      "c1f4",
+      "b8c6",
+      "g1h3",
+      "f8c5",
+      "d4c5",
+      "e4c5",
+      "f1b5"
+    ],
+    [
+      "e2e4",
+      "c7c6",
+      "b1c3",
+      "d7d5",
+      "e4e5",
+      "d5d4",
+      "c3e2",
+      "f7f5",
+      "e2f4"
+    ],
+    [
+      "d2d4",
+      "d7d5",
+      "c1e3",
+      "c8e6",
+      "b1c3",
+      "b8c6",
+      "h2h4",
+      "h7h5",
+      "g1h3",
+      "e6h3",
+      "h1h3",
+      "g8h6",
+      "e3f4"
+    ],
+    [
+      "e2e4",
+      "e7e5",
+      "b1c3",
+      "b8c6",
+      "g1h3",
+      "c6d4",
+      "c3d5",
+      "g8h6",
+      "c2c3",
+      "c7c6",
+      "d5e3"
+    ]
+  ],
+  "games": [
+    {
+      "pair": 1,
+      "result": "win",
+      "color": "white"
+    },
+    {
+      "pair": 1,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 2,
+      "result": "win",
+      "color": "white"
+    },
+    {
+      "pair": 2,
+      "result": "draw",
+      "color": "black"
+    },
+    {
+      "pair": 3,
+      "result": "win",
+      "color": "white"
+    },
+    {
+      "pair": 3,
+      "result": "draw",
+      "color": "black"
+    },
+    {
+      "pair": 4,
+      "result": "draw",
+      "color": "white"
+    },
+    {
+      "pair": 4,
+      "result": "win",
+      "color": "black"
+    },
+    {
+      "pair": 5,
+      "result": "draw",
+      "color": "white"
+    },
+    {
+      "pair": 5,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 6,
+      "result": "loss",
+      "color": "white"
+    },
+    {
+      "pair": 6,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 7,
+      "result": "win",
+      "color": "white"
+    },
+    {
+      "pair": 7,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 8,
+      "result": "win",
+      "color": "white"
+    },
+    {
+      "pair": 8,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 9,
+      "result": "draw",
+      "color": "white"
+    },
+    {
+      "pair": 9,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 10,
+      "result": "draw",
+      "color": "white"
+    },
+    {
+      "pair": 10,
+      "result": "draw",
+      "color": "black"
+    },
+    {
+      "pair": 11,
+      "result": "draw",
+      "color": "white"
+    },
+    {
+      "pair": 11,
+      "result": "loss",
+      "color": "black"
+    },
+    {
+      "pair": 12,
+      "result": "loss",
+      "color": "white"
+    },
+    {
+      "pair": 12,
+      "result": "win",
+      "color": "black"
+    }
+  ]
+}

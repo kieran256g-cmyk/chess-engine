@@ -1,0 +1,830 @@
+{
+  "summary": {
+    "fresh": {
+      "control": {
+        "gap": 41.7,
+        "blunders": 3,
+        "depth": 6.0
+      },
+      "vision-lite": {
+        "gap": 60.6,
+        "blunders": 5,
+        "depth": 6.0
+      },
+      "vision-deep": {
+        "gap": 71.2,
+        "blunders": 5,
+        "depth": 5.0
+      },
+      "vision-probe": {
+        "gap": 71.2,
+        "blunders": 5,
+        "depth": 5.0
+      }
+    },
+    "historical": {
+      "control": {
+        "gap": 182.3,
+        "blunders": 1,
+        "depth": 5.0
+      },
+      "vision-lite": {
+        "gap": 96,
+        "blunders": 0,
+        "depth": 5.0
+      },
+      "vision-deep": {
+        "gap": 87.5,
+        "blunders": 0,
+        "depth": 4.0
+      },
+      "vision-probe": {
+        "gap": 87.5,
+        "blunders": 0,
+        "depth": 5.0
+      }
+    }
+  },
+  "positions": [
+    {
+      "case": "level 4, white, move 23",
+      "group": "historical",
+      "profiles": {
+        "control": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 176
+        },
+        "vision-lite": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 176
+        },
+        "vision-deep": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 176
+        },
+        "vision-probe": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 176
+        }
+      }
+    },
+    {
+      "case": "level 4, black, move 10",
+      "group": "historical",
+      "profiles": {
+        "control": {
+          "san": "Qb6",
+          "depth": 5,
+          "gap": 118
+        },
+        "vision-lite": {
+          "san": "Qb6",
+          "depth": 4,
+          "gap": 118
+        },
+        "vision-deep": {
+          "san": "Bd7",
+          "depth": 3,
+          "gap": 67
+        },
+        "vision-probe": {
+          "san": "Bd7",
+          "depth": 3,
+          "gap": 67
+        }
+      }
+    },
+    {
+      "case": "level 5, black, move 10",
+      "group": "historical",
+      "profiles": {
+        "control": {
+          "san": "dxe4",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "dxe4",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "dxe4",
+          "depth": 4,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "dxe4",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "level 6, white, move 9",
+      "group": "historical",
+      "profiles": {
+        "control": {
+          "san": "Bd2",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Bd2",
+          "depth": 6,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "level 6, black, move 20",
+      "group": "historical",
+      "profiles": {
+        "control": {
+          "san": "Bxe2",
+          "depth": 5,
+          "gap": 601
+        },
+        "vision-lite": {
+          "san": "Nxd4",
+          "depth": 5,
+          "gap": 83
+        },
+        "vision-deep": {
+          "san": "Nxd4",
+          "depth": 4,
+          "gap": 83
+        },
+        "vision-probe": {
+          "san": "Nxd4",
+          "depth": 4,
+          "gap": 83
+        }
+      }
+    },
+    {
+      "case": "level 7, black, move 11",
+      "group": "historical",
+      "profiles": {
+        "control": {
+          "san": "d4",
+          "depth": 5,
+          "gap": 199
+        },
+        "vision-lite": {
+          "san": "d4",
+          "depth": 5,
+          "gap": 199
+        },
+        "vision-deep": {
+          "san": "d4",
+          "depth": 4,
+          "gap": 199
+        },
+        "vision-probe": {
+          "san": "d4",
+          "depth": 5,
+          "gap": 199
+        }
+      }
+    },
+    {
+      "case": "fresh 1",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Nh6",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Nh6",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Nh6",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Nh6",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 2",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Qxd7",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Qxd7",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Qxd7",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Qxd7",
+          "depth": 6,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 3",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Rxf5",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Rxf5",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Rxf5",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Rxf5",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 4",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Kd3",
+          "depth": 8,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Kd3",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Kd3",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Kd3",
+          "depth": 7,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 5",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "c3",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Nc5",
+          "depth": 5,
+          "gap": 257
+        },
+        "vision-deep": {
+          "san": "Nc5",
+          "depth": 5,
+          "gap": 257
+        },
+        "vision-probe": {
+          "san": "Nc5",
+          "depth": 5,
+          "gap": 257
+        }
+      }
+    },
+    {
+      "case": "fresh 6",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "dxe6",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "dxe6",
+          "depth": 8,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "dxe6",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "dxe6",
+          "depth": 8,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 7",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Bd2",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Bd2",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Bd2",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 8",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "fxe5",
+          "depth": 8,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "fxe5",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "c5",
+          "depth": 7,
+          "gap": 328
+        },
+        "vision-probe": {
+          "san": "c5",
+          "depth": 6,
+          "gap": 328
+        }
+      }
+    },
+    {
+      "case": "fresh 9",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Nxe5",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Nxe5",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Nxe5",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Nxe5",
+          "depth": 6,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 10",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "axb4",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "axb4",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "axb4",
+          "depth": 4,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "axb4",
+          "depth": 4,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 11",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Qe7",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Qe7",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Qxg4",
+          "depth": 6,
+          "gap": 123
+        },
+        "vision-probe": {
+          "san": "Qxg4",
+          "depth": 6,
+          "gap": 123
+        }
+      }
+    },
+    {
+      "case": "fresh 12",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Kh1",
+          "depth": 6,
+          "gap": 249
+        },
+        "vision-lite": {
+          "san": "Kh1",
+          "depth": 6,
+          "gap": 249
+        },
+        "vision-deep": {
+          "san": "Kh1",
+          "depth": 6,
+          "gap": 249
+        },
+        "vision-probe": {
+          "san": "Kh1",
+          "depth": 5,
+          "gap": 249
+        }
+      }
+    },
+    {
+      "case": "fresh 13",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "h5",
+          "depth": 5,
+          "gap": 380
+        },
+        "vision-lite": {
+          "san": "Na4",
+          "depth": 5,
+          "gap": 342
+        },
+        "vision-deep": {
+          "san": "h5",
+          "depth": 4,
+          "gap": 380
+        },
+        "vision-probe": {
+          "san": "h5",
+          "depth": 4,
+          "gap": 380
+        }
+      }
+    },
+    {
+      "case": "fresh 14",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Kh2",
+          "depth": 7,
+          "gap": 55
+        },
+        "vision-lite": {
+          "san": "Kh2",
+          "depth": 6,
+          "gap": 55
+        },
+        "vision-deep": {
+          "san": "Kh2",
+          "depth": 5,
+          "gap": 55
+        },
+        "vision-probe": {
+          "san": "Kh2",
+          "depth": 5,
+          "gap": 55
+        }
+      }
+    },
+    {
+      "case": "fresh 15",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Bxf2+",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Bxf2+",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Bxf2+",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Bxf2+",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 16",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Qxd4+",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Qxd4+",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Qxd4+",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Qxd4+",
+          "depth": 6,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 17",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Bb5+",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Bb5+",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Bb5+",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Bb5+",
+          "depth": 6,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 18",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Bh6",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Bh6",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Bh6",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Bh6",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 19",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Kxd7",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Kxd7",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Kxd7",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Kxd7",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 20",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Qxe7+",
+          "depth": 5,
+          "gap": 316
+        },
+        "vision-lite": {
+          "san": "Qxe7+",
+          "depth": 5,
+          "gap": 316
+        },
+        "vision-deep": {
+          "san": "Qxe7+",
+          "depth": 5,
+          "gap": 316
+        },
+        "vision-probe": {
+          "san": "Qxe7+",
+          "depth": 5,
+          "gap": 316
+        }
+      }
+    },
+    {
+      "case": "fresh 21",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Nxc4",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Nxc4",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Nxc4",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Nxc4",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 22",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Kc4",
+          "depth": 9,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Kc4",
+          "depth": 8,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Kc4",
+          "depth": 7,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Kc4",
+          "depth": 7,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 23",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Nc6",
+          "depth": 6,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Nc6",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-deep": {
+          "san": "Nc6",
+          "depth": 4,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Nc6",
+          "depth": 4,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "case": "fresh 24",
+      "group": "fresh",
+      "profiles": {
+        "control": {
+          "san": "Bxc1",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-lite": {
+          "san": "Bg7",
+          "depth": 5,
+          "gap": 235
+        },
+        "vision-deep": {
+          "san": "Bxc1",
+          "depth": 5,
+          "gap": 0
+        },
+        "vision-probe": {
+          "san": "Bxc1",
+          "depth": 5,
+          "gap": 0
+        }
+      }
+    }
+  ]
+}
