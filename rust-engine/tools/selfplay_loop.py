@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import json
+import os
 from itertools import count
 from pathlib import Path
 import random
@@ -150,7 +151,31 @@ def matches(binary, champion, challenger, depth, pairs, generation, workers):
     return rows
 
 
+def limit_cpu():
+    """Restrict this controller before it starts workers or engines."""
+    if sys.platform != "win32":
+        return None
+    import ctypes as ct
+    raw = os.environ.get("CHESS_CPU_PERCENT", "20")
+    percent = int(raw) if raw.isdecimal() and int(raw) <= 100 else 20
+    if not percent:
+        return None
+    kernel = ct.WinDLL("kernel32", use_last_error=True)
+    process = ct.c_void_p(-1)
+    allowed, system = ct.c_size_t(), ct.c_size_t()
+    if not kernel.GetProcessAffinityMask(process, ct.byref(allowed), ct.byref(system)):
+        raise ct.WinError(ct.get_last_error())
+    budget = max(1, system.value.bit_count() * percent // 100)
+    mask = allowed.value
+    while mask.bit_count() > budget:
+        mask ^= 1 << (mask.bit_length() - 1)
+    if not kernel.SetProcessAffinityMask(process, ct.c_size_t(mask)):
+        raise ct.WinError(ct.get_last_error())
+    return mask.bit_count()
+
+
 def main():
+    budget = limit_cpu()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
@@ -164,6 +189,8 @@ def main():
     parser.add_argument("--pairs", type=int, choices=range(16, 33), default=24)
     parser.add_argument("--max-rounds", type=int, help="Stop after at most this many rounds")
     args = parser.parse_args()
+    if budget:
+        args.jobs = min(args.jobs, budget)
     if args.depth is not None and not 1 <= args.depth <= 32:
         parser.error("depth must be 1–32")
     if args.jobs < 1 or args.games < 1 or (args.max_rounds is not None and args.max_rounds < 1):

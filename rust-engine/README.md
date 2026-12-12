@@ -1,5 +1,7 @@
 # Kieran Chess: Rust engine
 
+On Windows, the Rust engine and Python self-play loop share a CPU budget of **20%** by default. They use the same logical processors, rounding down to whole processors with a minimum of one (3 of 16 here). Self-play also caps worker count. Set `$env:CHESS_CPU_PERCENT = "0"` to disable this limit or use an integer from 1 to 100 before launching. This limits processor affinity within one Windows processor group. It does not limit unrelated programs.
+
 The engine plays standard chess via UCI or in a terminal. Rust runs search, feature extraction, linear fitting and NNUE training. Python coordinates [self-play and challenger matches](SELFPLAY.md), manages compressed data and saves results. The Rust executable runs standalone for play.
 
 ## Build and play

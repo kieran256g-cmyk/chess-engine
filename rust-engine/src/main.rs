@@ -1,6 +1,7 @@
 mod activity_eval;
 mod book;
 mod config;
+mod cpu;
 mod depth;
 mod mate;
 mod models;
@@ -558,6 +559,7 @@ fn run() -> Result<(), String> {
     .map_err(|e| e.to_string())
 }
 fn main() {
+    cpu::limit();
     if let Err(e) = run() {
         eprintln!("{e}");
         std::process::exit(2);
