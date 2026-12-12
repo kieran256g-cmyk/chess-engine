@@ -33,6 +33,7 @@
   "iterative_deepening": true,
   "alpha_beta": true,
   "quiescence": true,
+  "check_evasions": true,
   "qdepth": 5,
   "transposition_table": true,
   "transposition_entries": 32768,

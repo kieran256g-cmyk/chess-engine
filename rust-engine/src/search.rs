@@ -621,7 +621,7 @@ impl<'a> Search<'a> {
             } else {
                 0
             };
-            return self.quiet(b, clock, remaining, ply, alpha, beta);
+            return self.quiet(b, clock, i16::from(remaining), ply, alpha, beta);
         }
         self.visit()?;
         let key = self.score_key(b, clock, depth, ply, false);
@@ -750,13 +750,14 @@ impl<'a> Search<'a> {
         &mut self,
         b: &Board,
         clock: u16,
-        remaining: u8,
+        remaining: i16,
         ply: u8,
         mut alpha: i32,
         beta: i32,
     ) -> Score {
         self.visit()?;
-        let key = self.score_key(b, clock, remaining, ply, true);
+        // Extra evasions have no cache entry, just like the normal depth-zero leaf.
+        let key = self.score_key(b, clock, remaining.max(0) as u8, ply, true);
         let alpha_initial = alpha;
         if !self.config.compact_score_cache {
             if let Some(value) = self.probe_score(key, alpha, beta) {
@@ -771,7 +772,11 @@ impl<'a> Search<'a> {
         if drawn(b, clock, &self.history) {
             return Ok(0);
         }
-        if remaining == 0 {
+        // A final checking capture may simply lose the attacker. Allow a reply
+        // and one countercheck response, without restarting capture search.
+        let extend =
+            checked && self.config.quiescence && self.config.check_evasions && remaining > -2;
+        if remaining <= 0 && !extend {
             return Ok(self.models.evaluate(b).clamp(-MATE + 100, MATE - 100));
         }
         // Static stand pat is illegal in check and the old result was discarded.
@@ -811,7 +816,11 @@ impl<'a> Search<'a> {
         let ending = self.config.endgame_mate_scan && b.combined().popcnt() <= 5;
         let probe = self.config.horizon_checks
             && (!self.config.horizon_checks_probe_only || self.verifying);
-        if (ending || probe) && !checked && remaining == self.config.qdepth && remaining >= 2 {
+        if (ending || probe)
+            && !checked
+            && remaining == i16::from(self.config.qdepth)
+            && remaining >= 2
+        {
             let mut added = 0;
             for m in MoveGen::new_legal(b).filter(|&m| !is_tactical(b, m)) {
                 let child = b.make_move_new(m);
@@ -835,14 +844,7 @@ impl<'a> Search<'a> {
             let child = b.make_move_new(m);
             let next = next_clock(b, m, clock);
             self.push_path(child.get_hash(), next);
-            let ret = self.quiet(
-                &child,
-                next_clock(b, m, clock),
-                remaining - 1,
-                ply + 1,
-                -beta,
-                -alpha,
-            );
+            let ret = self.quiet(&child, next, remaining - 1, ply + 1, -beta, -alpha);
             self.pop_path();
             best = best.max(-ret?);
             if !self.config.alpha_beta {
@@ -878,6 +880,33 @@ mod tests {
             },
         );
         s.best_move(&Game::new(b, 0), |_, _, _, _| {})
+    }
+    #[test]
+    fn hanging_checking_queen_is_taken_at_the_horizon() {
+        let board = Board::from_str("6k1/5Q2/8/8/8/8/8/K7 b - - 0 1").unwrap();
+        let models = Models::new(None, None, true).unwrap();
+        let stop = AtomicBool::new(false);
+        for (quiescence, check_evasions) in [(true, true), (true, false), (false, true)] {
+            let config = Config {
+                quiescence,
+                check_evasions,
+                qdepth: 0,
+                ..Config::default()
+            };
+            let limits = Limits {
+                depth: 1,
+                deadline: None,
+                nodes: None,
+            };
+            let mut search = Search::new(&models, &config, &stop, limits);
+            let score = search.negamax(&board, 0, 0, 1, -INF, INF).unwrap();
+            if quiescence && check_evasions {
+                assert_eq!(score, 0); // Kxf7 leaves bare kings.
+            } else {
+                assert!(score < -400);
+            }
+            assert!(search.history.is_empty());
+        }
     }
     #[test]
     fn depth_four_sees_the_final_quiet_check() {
