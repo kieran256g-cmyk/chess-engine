@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cap": 90,
+  "features": [
+    "king_pins",
+    "king_pinned_value",
+    "queen_pins",
+    "queen_pinned_value",
+    "queen_attacked",
+    "knight_fork_squares",
+    "queen_on_king_ray",
+    "potential_queen_pin",
+    "king_attackers"
+  ],
+  "middle": [
+    -0.238064,
+    0.0,
+    -1.272284,
+    -3.966501,
+    -6.241597,
+    0.0,
+    0.0,
+    0.0,
+    -1.030649
+  ],
+  "end": [
+    -0.881627,
+    -1.152685,
+    -0.991983,
+    -2.465745,
+    -1.63098,
+    0.0,
+    -0.117153,
+    0.0,
+    -0.981205
+  ],
+  "fit": {
+    "pair_weight": 2.3,
+    "ridge": 500,
+    "shrink": 1.0
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "conditions": "16 deterministic legal KQK/KRK positions, both colours; candidate 20 ms/move, Stockfish 19 depth 8 defense; stopped after 40 moves per side",
+  "summary": {
+    "latest_nnue_off": {
+      "mate": 16
+    },
+    "latest_nnue_on": {
+      "mate": 16
+    }
+  },
+  "positions": [
+    {
+      "fen": "2k5/6R1/8/8/8/8/8/K7 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 23,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 23
+    },
+    {
+      "fen": "8/k6K/6R1/8/8/8/8/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 17,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 17
+    },
+    {
+      "fen": "8/8/8/5K2/3Q4/8/7k/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 7,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 7
+    },
+    {
+      "fen": "8/1k6/8/4Q3/8/7K/8/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 17,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 15
+    },
+    {
+      "fen": "2r5/8/8/8/8/8/8/K6k b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 17,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 17
+    },
+    {
+      "fen": "1r6/4K3/8/8/8/1k6/8/8 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 17,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 17
+    },
+    {
+      "fen": "8/8/8/6k1/1K6/8/8/6q1 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 13,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 13
+    },
+    {
+      "fen": "6q1/8/8/8/8/4k3/1K6/8 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 7,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 7
+    },
+    {
+      "fen": "8/6R1/4K3/8/8/5k2/8/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 17,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 19
+    },
+    {
+      "fen": "4R3/8/7k/8/5K2/8/8/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 13,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 13
+    },
+    {
+      "fen": "8/8/8/2K5/8/2Q5/k7/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 7,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 7
+    },
+    {
+      "fen": "8/8/8/8/5k2/8/2QK4/8 w - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 9,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 9
+    },
+    {
+      "fen": "6r1/k7/8/8/8/8/2K5/8 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 21,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 23
+    },
+    {
+      "fen": "2K5/8/8/8/7r/8/5k2/8 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 15,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 15
+    },
+    {
+      "fen": "8/5K2/2q5/8/1k6/8/8/8 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 11,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 15
+    },
+    {
+      "fen": "8/8/8/1k4q1/8/8/8/5K2 b - - 0 1",
+      "latest_nnue_off": "mate",
+      "latest_nnue_off_plies": 11,
+      "latest_nnue_on": "mate",
+      "latest_nnue_on_plies": 11
+    }
+  ]
+}

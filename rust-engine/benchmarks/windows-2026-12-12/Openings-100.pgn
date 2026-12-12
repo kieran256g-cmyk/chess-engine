@@ -1,0 +1,1199 @@
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C02"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Be3 Qb6 6. Qd2 cxd4 7. cxd4 Nge7 8.
+Bd3 Nf5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A45"]
+
+1. d4 Nf6 2. Bg5 g6 3. Bxf6 exf6 4. e3 f5 5. Ne2 d6 6. g3 Nd7 7. Bg2 Nf6 8.
+O-O Bh6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A10"]
+
+1. c4 g6 2. Nc3 Bg7 3. g3 e5 4. Bg2 d6 5. e4 Nc6 6. d3 h5 7. h4 Bg4 8. f3
+Be6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E10"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4 5. Bg5 Nbd7 6. cxd5 exd5 7. Qc2 c5
+8. g3 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B90"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 e6 7. Be3 b5 8.
+g4 h6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B10"]
+
+1. e4 c6 2. c4 d5 3. exd5 cxd5 4. cxd5 Nf6 5. Nc3 Nxd5 6. Bc4 Nb6 7. Bb3
+Nc6 8. Nf3 Bf5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B30"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 e6 4. Bxc6 bxc6 5. d3 Ne7 6. Qe2 Qc7 7. O-O e5
+8. Nh4 Ng6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A04"]
+
+1. Nf3 g6 2. g3 Bg7 3. d4 c5 4. c3 Na6 5. Bg2 Nf6 6. O-O O-O 7. Nbd2 d5 8.
+e3 Bf5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C16"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 Ne7 5. Qg4 c5 6. dxc5 Nbc6 7. Bd2 O-O 8.
+Nf3 Bxc5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D01"]
+
+1. d4 d5 2. Nc3 Nf6 3. Bg5 Nbd7 4. Qd3 e6 5. e4 dxe4 6. Nxe4 Be7 7. Nxf6+
+Nxf6 8. Nf3 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D35"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 c6 7. Qc2 Bg4 8.
+h3 Be6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E47"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 c5 6. a3 Bxc3+ 7. bxc3 Nc6
+8. Ne2 e5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A05"]
+
+1. Nf3 Nf6 2. c4 b6 3. g3 c5 4. Bg2 Bb7 5. O-O g6 6. e3 Bg7 7. d4 O-O 8.
+Re1 Nc6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D10"]
+
+1. d4 d5 2. c4 c6 3. e3 e6 4. Nf3 Bd6 5. Bd3 f5 6. O-O Nf6 7. b3 O-O 8. Bb2
+Ne4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D30"]
+
+1. d4 d5 2. c4 e6 3. Nf3 a6 4. cxd5 exd5 5. Nc3 Be7 6. Qb3 Nf6 7. Bg5 c6 8.
+e3 Nbd7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C50"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3 d6 6. Bg5 h6 7. Be3 Bb6 8.
+Qd2 Be6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A05"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. Qb3 Nb6 6. d4 Bg7 7. Bg5 h6
+8. Bh4 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E32"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. Nf3 c5 6. dxc5 Na6 7. c6 bxc6
+8. g3 d5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D97"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3 dxc4 6. Qxc4 O-O 7. e4 Na6
+8. Be3 c5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D15"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 a6 5. Bg5 Ne4 6. h4 Nxc3 7. bxc3 dxc4
+8. e4 b5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D02"]
+
+1. d4 d5 2. Nf3 e6 3. g3 Nf6 4. Bg2 b5 5. O-O c5 6. Nbd2 Bb7 7. dxc5 Bxc5
+8. Nb3 Be7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E12"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. a3 Ba6 5. Qc2 Bb7 6. Nc3 c5 7. dxc5 bxc5 8.
+Bf4 Bxf3 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A45"]
+
+1. d4 Nf6 2. Bg5 Ne4 3. Bf4 d5 4. e3 Bf5 5. f3 Nd6 6. Nd2 e6 7. c4 Nxc4 8.
+Nxc4 dxc4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B25"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. Nge2 Nf6 7. O-O O-O 8.
+Bg5 h6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B08"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be3 O-O 6. Qd2 d5 7. exd5 Nxd5
+8. Bh6 Bf5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B40"]
+
+1. e4 c5 2. Nf3 e6 3. c3 d5 4. exd5 Qxd5 5. d4 Nf6 6. Bd3 Nc6 7. O-O Be7 8.
+dxc5 Qxc5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C02"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Bd7 6. Be2 Rc8 7. O-O a6 8. Kh1
+Nge7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A30"]
+
+1. c4 c5 2. g3 g6 3. Bg2 Bg7 4. Nf3 Nc6 5. O-O e6 6. Nc3 Nge7 7. d3 O-O 8.
+Bg5 b6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E10"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 c5 4. g3 cxd4 5. Nxd4 Qc7 6. Nc3 a6 7. Bg2 Be7 8.
+Qd3 Nc6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E15"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb4+ 5. Bd2 Be7 6. Bg2 c6 7. O-O d5 8.
+cxd5 cxd5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C00"]
+
+1. e4 e6 2. b3 d5 3. Bb2 Nf6 4. e5 Nfd7 5. Qg4 c5 6. f4 Nc6 7. Nf3 a6 8.
+Be2 b5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D30"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 dxc4 5. Bg2 Nc6 6. Qa4 Bb4+ 7. Bd2 Bd6
+8. Na3 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.04"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D30"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 dxc4 5. Bg2 a6 6. Ne5 Bb4+ 7. Nc3 Nd5 8.
+Bd2 b5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A46"]
+
+1. d4 Nf6 2. Nf3 e6 3. c4 b6 4. Nc3 Bb7 5. Bg5 Bb4 6. Qb3 c5 7. e3 h6 8.
+Bh4 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D30"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 Be7 5. g3 Nbd7 6. Bg2 O-O 7. O-O dxc4
+8. e4 a6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D00"]
+
+1. d4 d5 2. Bf4 c5 3. e3 Nc6 4. Nf3 Nf6 5. Be2 e6 6. O-O a6 7. a3 b5 8.
+Nbd2 Bb7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B32"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 e6 5. Nc3 d6 6. g3 Be7 7. Bg2 a6 8.
+O-O Bd7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D11"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 e6 5. Nbd2 c5 6. dxc5 Bxc5 7. a3 a5 8.
+Qc2 Bd6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C15"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. Bd3 dxe4 5. Bxe4 Nf6 6. Bd3 c5 7. Nf3 cxd4
+8. Nxd4 e5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E60"]
+
+1. d4 Nf6 2. c4 g6 3. g3 Bg7 4. Bg2 O-O 5. Nf3 d6 6. O-O c5 7. dxc5 dxc5 8.
+Ne5 Qc7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A25"]
+
+1. c4 e5 2. Nc3 Nc6 3. g3 d6 4. Bg2 f5 5. d3 Nf6 6. e3 g6 7. Nge2 Bg7 8.
+Rb1 a5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E38"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 c5 5. e3 Nc6 6. Nf3 d6 7. Bd2 O-O 8.
+a3 Ba5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D96"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3 c6 6. cxd5 cxd5 7. Bg5 e6 8.
+e4 dxe4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A04"]
+
+1. Nf3 f5 2. c4 Nf6 3. g3 d6 4. d4 e6 5. Bg2 Be7 6. O-O O-O 7. Nc3 Ne4 8.
+Nxe4 fxe4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A04"]
+
+1. Nf3 c5 2. g3 Nc6 3. Bg2 g6 4. c3 Bg7 5. d4 cxd4 6. cxd4 d5 7. Nc3 e6 8.
+h4 h6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B12"]
+
+1. e4 c6 2. d4 d5 3. e5 c5 4. dxc5 e6 5. Nf3 Bxc5 6. Bd3 Ne7 7. O-O Ng6 8.
+a3 Nc6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B91"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. g3 e5 7. Nde2 Be7 8.
+Bg5 Nbd7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E45"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 b6 5. Ne2 Ba6 6. a3 Be7 7. Nf4 d5 8. b3
+O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D31"]
+
+1. d4 d5 2. c4 e6 3. Nc3 c6 4. cxd5 exd5 5. Nf3 Bf5 6. Bg5 Be7 7. Bxe7 Qxe7
+8. e3 Nf6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C16"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 Ne7 5. a3 Bxc3+ 6. bxc3 c5 7. Nf3 Qa5 8.
+Qd2 b6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B51"]
+
+1. e4 c5 2. Nf3 d6 3. Bb5+ Nd7 4. d4 cxd4 5. Qxd4 h6 6. Nc3 Nf6 7. O-O e5
+8. Qd3 a6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E46"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Ne2 d5 6. a3 Be7 7. cxd5 Nxd5 8.
+g3 b6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C64"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. Bxc6 bxc6 5. O-O Qe7 6. c3 Ba6 7. d3 Nf6
+8. b4 Bd6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C12"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Bb4 5. e5 h6 6. Bc1 Ne4 7. Qg4 g6 8.
+Ne2 Nxc3 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B14"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 g6 6. Qb3 Bg7 7. cxd5 O-O
+8. Nge2 Na6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A48"]
+
+1. d4 Nf6 2. Nf3 g6 3. Bg5 Bg7 4. Nbd2 d6 5. e4 O-O 6. Bd3 h6 7. Bh4 Nh5 8.
+O-O Nf4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B12"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Be3 e6 5. Nd2 Nd7 6. g4 Bg6 7. Ne2 Ne7 8.
+Ng3 c5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E32"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Nf3 Bb7
+8. Bg5 c5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E71"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. h3 Nbd7 6. Bd3 O-O 7. Bg5 c5 8.
+d5 Ne5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E14"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. e3 Bb7 5. Bd3 d5 6. O-O dxc4 7. Bxc4 a6 8.
+Qe2 c5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B23"]
+
+1. e4 c5 2. Nc3 Nc6 3. f4 g6 4. Nf3 Bg7 5. Bb5 Nd4 6. Bc4 d6 7. O-O e6 8.
+e5 Nxf3+ 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B12"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 e6 5. g4 Bg6 6. Nge2 c5 7. h4 h5 8. Nf4
+Nc6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C67"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. dxe5 Nxb5 7. a4
+Nbd4 8. Nxd4 d6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C67"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1
+Nxe5 8. Rxe5 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B56"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. f3 Nxd4 7. Qxd4 g6
+8. Be3 Bg7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A00"]
+
+1. g3 d5 2. Bg2 Nf6 3. Nf3 Bf5 4. d3 e6 5. O-O h6 6. Qe1 Be7 7. Nc3 O-O 8.
+e4 Bh7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B51"]
+
+1. e4 c5 2. Nf3 d6 3. Bb5+ Nc6 4. O-O Bd7 5. Re1 e5 6. c3 a6 7. Bxc6 Bxc6
+8. d4 Qc7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C05"]
+
+1. e4 e6 2. d4 d5 3. Nd2 Nf6 4. e5 Nfd7 5. f4 c5 6. c3 Nc6 7. Ndf3 Qb6 8.
+a3 cxd4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C45"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nxc6 bxc6 6. Bd3 d6 7. Nd2
+Ne7 8. Qh5 Ng6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E35"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 d5 5. cxd5 exd5 6. Bg5 c5 7. e3 cxd4
+8. exd4 Nc6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.04"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D53"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. cxd5 Nxd5 7. Bxe7 Qxe7
+8. Rc1 Nxc3 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C16"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 b6 5. a3 Bxc3+ 6. bxc3 Qd7 7. Nh3 Ba6 8.
+Bxa6 Nxa6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A05"]
+
+1. Nf3 Nf6 2. b3 d5 3. Bb2 Bg4 4. d3 Bxf3 5. exf3 e6 6. f4 Be7 7. g3 O-O 8.
+Bg2 Nfd7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E00"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 d5 4. Bg5 Be7 5. e3 O-O 6. Rc1 h6 7. Bh4 b6 8.
+cxd5 exd5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D02"]
+
+1. d4 d5 2. Nf3 c6 3. e3 Bf5 4. Bd3 Bxd3 5. cxd3 Nf6 6. O-O e6 7. Nc3 Be7
+8. e4 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B00"]
+
+1. e4 d6 2. d4 g6 3. Nf3 Bg7 4. Bc4 Nf6 5. Nc3 O-O 6. Qe2 c6 7. e5 Nd5 8.
+O-O Nxc3 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E10"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. g3 Bb4+ 5. Nbd2 dxc4 6. Bg2 a5 7. Qc2 b5 8.
+a4 c6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C18"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Qc7 7. Qg4 f5 8.
+Qh5+ g6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A53"]
+
+1. d4 Nf6 2. c4 d6 3. Nf3 g6 4. Nc3 Bf5 5. Nh4 Bd7 6. e4 e5 7. Nf3 Bg7 8.
+Be2 exd4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D11"]
+
+1. d4 d5 2. c4 c6 3. Nf3 e6 4. e3 f5 5. g4 fxg4 6. Ne5 Nf6 7. Nxg4 Be7 8.
+Bd3 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B23"]
+
+1. e4 c5 2. Nc3 e6 3. Nf3 a6 4. d4 cxd4 5. Nxd4 d6 6. Be2 b5 7. f4 b4 8.
+Na4 Qa5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E81"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 Nbd7 7. Qd2 c5 8.
+dxc5 dxc5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C77"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. Qe2 b5 6. Bb3 Bc5 7. d3 O-O 8.
+Bg5 Be7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E61"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 O-O 5. Bg5 d6 6. e3 Nbd7 7. Qc2 c6 8.
+Rd1 Re8 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.04"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B23"]
+
+1. e4 c5 2. Nc3 d6 3. g3 Nc6 4. Bg2 g6 5. Nge2 Bg7 6. O-O e6 7. a3 Nge7 8.
+Rb1 O-O 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D06"]
+
+1. d4 d5 2. c4 c5 3. e3 e6 4. Nf3 Nf6 5. Bd3 Nc6 6. O-O dxc4 7. Bxc4 Be7 8.
+Qe2 cxd4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A46"]
+
+1. d4 Nf6 2. Nf3 e6 3. g3 b5 4. Nbd2 Bb7 5. Nb3 a5 6. a4 bxa4 7. Rxa4 Bc6
+8. Ra1 a4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A40"]
+
+1. d4 e6 2. c4 Bb4+ 3. Bd2 Qe7 4. g3 Bxd2+ 5. Qxd2 Nf6 6. Bg2 d6 7. Nc3 O-O
+8. Nf3 c5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A46"]
+
+1. d4 Nf6 2. Nf3 d5 3. c4 c6 4. Nc3 dxc4 5. a4 Bf5 6. Nh4 Bg6 7. Nxg6 hxg6
+8. e4 e6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E20"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. g3 d5 5. Bg2 O-O 6. Nf3 dxc4 7. O-O Nd5 8.
+Bg5 Be7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "E87"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 e5 7. d5 Ne8 8. Qd2
+f5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D17"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. Nh4 Bd7 7. e4 b5 8.
+axb5 cxb5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C77"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. Qe2 b5 6. Bb3 Bc5 7. d3 h6 8.
+h3 d6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C00"]
+
+1. e4 e6 2. b3 d5 3. Bb2 Nf6 4. e5 Nfd7 5. f4 c5 6. Nc3 Nc6 7. Nf3 a6 8. g3
+b5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "B31"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. c3 Nf6 6. Re1 Qb6 7. Ba4 O-O 8.
+e5 Nd5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Bd3 Bd6 5. Nc3 c6 6. Nf3 Nf6 7. O-O O-O
+8. h3 Be6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A05"]
+
+1. Nf3 Nf6 2. c4 b6 3. Nc3 Bb7 4. d4 e6 5. a3 d5 6. Bg5 Be7 7. Rc1 O-O 8.
+e3 dxc4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.02"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "D10"]
+
+1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 a6 5. Bd3 Bg4 6. Nge2 e6 7. Qc2 dxc4 8.
+Bxc4 c5 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "A45"]
+
+1. d4 Nf6 2. Nd2 d5 3. e3 Bf5 4. Ngf3 e6 5. Ne5 Nfd7 6. Ndf3 Nxe5 7. Nxe5
+Nd7 8. Nxd7 Qxd7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2013.11.03"]
+[Round "1"]
+[White "Stockfish"]
+[Black "Stockfish"]
+[Result "1/2-1/2"]
+[Eco "C44"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. O-O d6 6. c3 Bg4 7. Qb3 Qd7 8.
+Nxd4 Na5 1/2-1/2

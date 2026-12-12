@@ -1,0 +1,109 @@
+{
+  "Candidate": "Kieran Rust afe81d7",
+  "Build": "afe81d7ff6185da2e19a34af5efc51539d37ed51",
+  "Clock": "10+0.1",
+  "Concurrency": 6,
+  "GamesPerOpponent": 40,
+  "EngineBook": "book-gauntlet-extensions.json",
+  "Anchors": {
+    "ccrlSource": "https://computerchess.org.uk/404/rating_list_all.html",
+    "ccrlDate": "2026-12-12",
+    "ccrlReferenceClock": "2+1 minutes/seconds, normalized",
+    "openings": "Openings-100.pgn",
+    "openingSource": "https://raw.githubusercontent.com/official-stockfish/books/2ec69181c0b1367c5c58bcf5304a79c7b198b655/8moves_v3.pgn.zip",
+    "opponents": [
+      {
+        "id": "wyldchess",
+        "name": "WyldChess 1.51",
+        "ccrl": 2602,
+        "publishedError": 12,
+        "exe": "opponents\\wyldchess\\wyldchess_win64\\wyldchess1.51_bmi.exe",
+        "options": [],
+        "release": "https://github.com/Mk-Chan/WyldChess/releases/download/v1.51/WyldChess_v1.51_win64.zip",
+        "binarySha": "AE51AC6CCBBBE1FA1473DFF8666F2FD6575ED298162A28C9F28526991E22874B"
+      },
+      {
+        "id": "barbarossa",
+        "name": "Barbarossa 0.8.0",
+        "ccrl": 2621,
+        "publishedError": 17,
+        "exe": "opponents\\barbarossa\\Barbarossa-0.8.0.exe",
+        "options": [],
+        "release": "https://github.com/nionita/Barbarossa/releases/download/0.8.0/Barbarossa-0.8.0.exe",
+        "binarySha": "A881B5D71833698332F7D24F541F63986088AEBF77B17F47F6428345ECE5108E"
+      },
+      {
+        "id": "blunder",
+        "name": "Blunder 8.5.5",
+        "ccrl": 2662,
+        "publishedError": 11,
+        "exe": "opponents\\blunder\\blunder-8.5.5\\windows\\blunder-8.5.5-avx2.exe",
+        "options": [],
+        "release": "https://github.com/deanmchris/blunder/releases/download/v8.5.5/blunder-8.5.5.zip",
+        "binarySha": "436B6731AEC282A6186B15862595E59A46EF476DC06F219C47CAC30FC5D1B9EC"
+      },
+      {
+        "id": "tofiks",
+        "name": "Tofiks 1.6.0",
+        "ccrl": 2774,
+        "publishedError": 16,
+        "exe": "opponents\\tofiks\\tofiks-v1.6.0-windows-avx2.exe",
+        "options": [],
+        "release": "https://github.com/likeawizard/tofiks/releases/download/v1.6.0/tofiks-v1.6.0-windows-avx2.exe",
+        "binarySha": "CA7F9ED2D300DC7BEF3E80A32CFBC252EC0A3FCBAEBE4D9FDA1FFDB5027D1253"
+      },
+      {
+        "id": "puffin",
+        "name": "Puffin 5.0",
+        "ccrl": 2978,
+        "publishedError": 11,
+        "exe": "opponents\\puffin\\Puffin-5.0.exe",
+        "options": [
+          "Threads=1"
+        ],
+        "release": "https://github.com/kurt1288/Puffin/releases/download/5.0/Puffin-5.0.exe",
+        "binarySha": "5EC2C26116A9C61EEBD553F60120914FAE5A053D9E3BAD637F85DF8D61DB7CD1"
+      },
+      {
+        "id": "stockfish-limited",
+        "name": "Stockfish 19 (2650 nominal)",
+        "ccrl": null,
+        "exe": "..\\Stockfish\\stockfish\\stockfish-windows-x86-64-universal.exe",
+        "options": [
+          "Threads=1",
+          "Hash=16",
+          "UCI_LimitStrength=true",
+          "UCI_Elo=2650"
+        ],
+        "release": "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+        "binarySha": "45BC8E4969147DB9C2EB533810637994619BFF0EACC81CCFD9854394901BCBD0"
+      }
+    ]
+  },
+  "Inputs": [
+    {
+      "Path": "C:\\Users\\green\\Documents\\Kieran Chess Match\\Gauntlet\\Candidate-afe81d7\\kieran-chess.exe",
+      "Hash": "7C64E5D96205A01052A481E41DA079E2F7FA9A25288B42DCCC8D49EDDADB49CC"
+    },
+    {
+      "Path": "C:\\Users\\green\\Documents\\Kieran Chess Match\\Gauntlet\\Candidate-afe81d7\\match-book-on.json",
+      "Hash": "D10936875103BF8535914EB2E9462DE8FB4DE8C4DECA11C3A4935521B4DC4F69"
+    },
+    {
+      "Path": "C:\\Users\\green\\Documents\\Kieran Chess Match\\Gauntlet\\Openings-100.pgn",
+      "Hash": "FD021EE9DBDE08D9CEDE5C8DEB4109C79BBF54792B1AC2BFE42C96D02E6E4C99"
+    },
+    {
+      "Path": "C:\\Users\\green\\Documents\\Kieran Chess Match\\Cute Chess\\cutechess-1.5.1-win64\\cutechess-cli.exe",
+      "Hash": "8889F9582DC688C567704CF083F6025BAF77F791CDE903698C70B3420CAF5D7E"
+    },
+    {
+      "Path": "C:\\Users\\green\\Documents\\Kieran Chess Match\\Gauntlet\\tools\\Ordo\\ordo-1.0-win\\ordo-win64.exe",
+      "Hash": "F10E4D8D8BC0FB8A740AFE1F051FD42D898AB9B80ABA1CD3C17BBBCD35284225"
+    },
+    {
+      "Path": "C:\\Users\\green\\Documents\\Kieran Chess Match\\Gauntlet\\Candidate-afe81d7\\opening\\book-gauntlet-extensions.json",
+      "Hash": "1103CA608AEE67FD14B978C1F5C345BBA051F2128F1036508CFC9D7202EEF98F"
+    }
+  ]
+}

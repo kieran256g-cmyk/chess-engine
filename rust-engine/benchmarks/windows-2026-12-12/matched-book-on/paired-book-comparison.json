@@ -1,0 +1,120 @@
+{
+  "method": "Fixed-anchor logistic score fit with draws as half points; percentile interval resamples same-opening colour pairs within each opponent. Stockfish is not an anchor. Not Ordo.",
+  "off": 2010.5,
+  "on": 2083.2,
+  "delta": 72.7,
+  "bootstrap_boundary_samples": 20,
+  "bootstrap_ci": {
+    "off": [
+      1766.3,
+      2135.5
+    ],
+    "on": [
+      1959.4,
+      2167.1
+    ],
+    "delta": [
+      -68.0,
+      298.2
+    ]
+  },
+  "opponents": {
+    "wyldchess": {
+      "off": {
+        "W": 0,
+        "D": 0,
+        "L": 40,
+        "points": 0.0
+      },
+      "on": {
+        "W": 1,
+        "D": 3,
+        "L": 36,
+        "points": 2.5
+      },
+      "games_using_book": 33
+    },
+    "barbarossa": {
+      "off": {
+        "W": 0,
+        "D": 1,
+        "L": 39,
+        "points": 0.5
+      },
+      "on": {
+        "W": 0,
+        "D": 3,
+        "L": 37,
+        "points": 1.5
+      },
+      "games_using_book": 35
+    },
+    "blunder": {
+      "off": {
+        "W": 1,
+        "D": 1,
+        "L": 38,
+        "points": 1.5
+      },
+      "on": {
+        "W": 0,
+        "D": 2,
+        "L": 38,
+        "points": 1.0
+      },
+      "games_using_book": 38
+    },
+    "tofiks": {
+      "off": {
+        "W": 2,
+        "D": 0,
+        "L": 38,
+        "points": 2.0
+      },
+      "on": {
+        "W": 0,
+        "D": 1,
+        "L": 39,
+        "points": 0.5
+      },
+      "games_using_book": 37
+    },
+    "puffin": {
+      "off": {
+        "W": 0,
+        "D": 0,
+        "L": 40,
+        "points": 0.0
+      },
+      "on": {
+        "W": 0,
+        "D": 1,
+        "L": 39,
+        "points": 0.5
+      },
+      "games_using_book": 37
+    },
+    "stockfish-limited": {
+      "off": {
+        "W": 2,
+        "D": 5,
+        "L": 33,
+        "points": 4.5
+      },
+      "on": {
+        "W": 4,
+        "D": 4,
+        "L": 32,
+        "points": 6.0
+      },
+      "games_using_book": 35
+    }
+  },
+  "book_move_counts": {
+    "0": 25,
+    "1": 71,
+    "2": 69,
+    "3": 37,
+    "4": 38
+  }
+}

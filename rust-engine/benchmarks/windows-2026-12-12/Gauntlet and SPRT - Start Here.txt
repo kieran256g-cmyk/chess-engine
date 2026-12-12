@@ -1,0 +1,37 @@
+WINDOWS CHESS GAUNTLET
+
+Run Gauntlet.cmd: 200 games against each of 6 opponents, with up to 6 games
+in parallel. The time control is 10 seconds per side + 0.1 seconds per move,
+with no fixed depth. Each opponent plays the same 100 eight-move starts in
+both colours, with the Rust opening book disabled. No score-based
+adjudication or move cap is enabled. Keep the PC awake while playing.
+
+Results go in a unique folder inside runs. Latest Full Run.txt points to the
+most recent full run. state.json tracks status, match.log shows finished games,
+and games.pgn and each opponent PGN retain replays. At the end Ordo generates
+ratings.txt, ratings.csv and head-to-head.txt, with 95% simulation error bars.
+Do not start a second gauntlet if one is already running.
+
+Five fixed CCRL Blitz anchors (Dec 12, 2026, single CPU / 64-bit):
+WyldChess 1.51 2602; Barbarossa 0.8.0 2621; Blunder 8.5.5 2662;
+Tofiks 1.6.0 2774; Puffin 5.0 2978.
+Stockfish 19 at nominal UCI_Elo 2650 is included but not fixed to that number.
+CCRL Blitz uses 2 minutes + 1 second on normalized hardware. This faster
+gauntlet produces a CCRL-anchored local benchmark, not an official rating.
+Ordo's intervals measure sampling error, not clock or hardware bias.
+
+Compare Builds SPRT.cmd: compares afe81d7 (candidate) to f6cd6c4 (baseline).
+Both run at 10+0.1 with their own model config and no book beyond the common
+starts. The built-in Cute Chess test uses elo0=0, elo1=5, alpha=0.05, beta=0.05.
+A decision needs the LLR to cross a boundary; reaching the game cap is
+inconclusive. Detecting 5 Elo can take many thousands of games. The test
+launcher defaults to a 30,000-game cap; don't run it alongside the gauntlet.
+For other builds, use Compare-Builds.ps1 -CandidateExe PATH -CandidateConfig PATH
+-BaselineExe PATH -BaselineConfig PATH with the matching model/book assets.
+The two-game setup check is not an Elo verdict.
+
+Sources:
+https://computerchess.org.uk/404/rating_list_all.html
+https://github.com/official-stockfish/books/tree/2ec69181c0b1367c5c58bcf5304a79c7b198b655
+https://github.com/michiguel/Ordo/releases/tag/1.0
+https://github.com/cutechess/cutechess/releases/tag/v1.5.1

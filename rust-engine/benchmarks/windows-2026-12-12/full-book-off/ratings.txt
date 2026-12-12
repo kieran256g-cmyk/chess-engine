@@ -1,0 +1,13 @@
+
+   # PLAYER                         : RATING  ERROR   POINTS  PLAYED    (%)
+   1 Puffin 5.0                     : 2978.0   61.0    199.5     200   99.8%
+   2 Tofiks 1.6.0                   : 2774.0   ----    194.5     200   97.3%
+   3 Blunder 8.5.5                  : 2662.0   ----    191.5     200   95.8%
+   4 Barbarossa 0.8.0               : 2621.0   ----    190.0     200   95.0%
+   5 WyldChess 1.51                 : 2602.0   ----    189.5     200   94.8%
+   6 Stockfish 19 (2650 nominal)    : 2410.1   74.5    170.0     200   85.0%
+   7 Kieran Rust afe81d7            : 2106.1   48.6     65.0    1200    5.4%
+
+White advantage = -5.95 +/- 18.95
+Draw rate (equal opponents) = 20.47 % +/- 2.71
+

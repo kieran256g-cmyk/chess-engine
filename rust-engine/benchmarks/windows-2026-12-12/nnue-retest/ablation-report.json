@@ -1,0 +1,2093 @@
+{
+  "n": 36,
+  "build": "48dcc7d (previous afe81d7)",
+  "teacher": "Stockfish 19 depth 16 to identify a reference move, depth 15 after each move",
+  "report": {
+    "previous": {
+      "median_depth7_ms": 42.9,
+      "median_depth7_nodes": 54187,
+      "median_120ms_depth": 8.0,
+      "median_regret_cp": 0.0,
+      "mean_regret_cp": 29.1,
+      "mistakes_100cp": 4,
+      "moves_changed_vs_current": 6,
+      "fewer_cp_vs_current": 3,
+      "more_cp_vs_current": 3
+    },
+    "latest_nnue_off": {
+      "median_depth7_ms": 63.4,
+      "median_depth7_nodes": 53015,
+      "median_120ms_depth": 8.0,
+      "median_regret_cp": 0.0,
+      "mean_regret_cp": 59.6,
+      "mistakes_100cp": 5,
+      "moves_changed_vs_current": 0,
+      "fewer_cp_vs_current": 0,
+      "more_cp_vs_current": 0
+    },
+    "latest_nnue_on": {
+      "median_depth7_ms": 51.7,
+      "median_depth7_nodes": 48079,
+      "median_120ms_depth": 8.0,
+      "median_regret_cp": 6.5,
+      "mean_regret_cp": 46.6,
+      "mistakes_100cp": 4,
+      "moves_changed_vs_current": 19,
+      "fewer_cp_vs_current": 8,
+      "more_cp_vs_current": 11
+    }
+  },
+  "positions": [
+    {
+      "opponent": "wyldchess",
+      "move_number": 12,
+      "fen": "r1b1kb1r/1p1n1p1p/pqn1p3/1B1pP3/3N1p2/P1P2N2/1P4PP/R1BQK2R w KQkq - 0 12",
+      "reference": "b5a4",
+      "scores": {
+        "b5a4": 59,
+        "b5c6": 39
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "b5c6",
+            "wall_ms": 49.36669999733567,
+            "nodes": 52816,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b5c6",
+            "wall_ms": 120.7576999986486,
+            "nodes": 96419,
+            "depth": 8,
+            "regret_cp": 20
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "b5c6",
+            "wall_ms": 104.95289999744273,
+            "nodes": 44418,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b5c6",
+            "wall_ms": 120.58949999845936,
+            "nodes": 86499,
+            "depth": 8,
+            "regret_cp": 20
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "b5c6",
+            "wall_ms": 45.380200001091,
+            "nodes": 36854,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b5c6",
+            "wall_ms": 120.79479999738396,
+            "nodes": 64523,
+            "depth": 8,
+            "regret_cp": 20
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 20,
+      "fen": "r4r1k/ppp1n3/2np2p1/2P1p1Bp/6qP/1Q1P1PP1/PP2NK2/R6R w - - 1 20",
+      "reference": "d3d4",
+      "scores": {
+        "d3d4": -24,
+        "e2f4": -245
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "e2f4",
+            "wall_ms": 45.971799998369534,
+            "nodes": 75211,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e2f4",
+            "wall_ms": 120.7031999983883,
+            "nodes": 121019,
+            "depth": 8,
+            "regret_cp": 221
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "e2f4",
+            "wall_ms": 186.55260000014096,
+            "nodes": 76299,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e2f4",
+            "wall_ms": 120.89469999773428,
+            "nodes": 119322,
+            "depth": 8,
+            "regret_cp": 221
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d3d4",
+            "wall_ms": 159.98810000019148,
+            "nodes": 105119,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3d4",
+            "wall_ms": 121.29570000251988,
+            "nodes": 105119,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 28,
+      "fen": "4r1k1/1bp1qp2/6pp/1p1Pp3/1b6/rB2PN2/1QR2PPP/5RK1 w - - 0 28",
+      "reference": "f1b1",
+      "scores": {
+        "c2c1": -262,
+        "e3e4": -258,
+        "f1b1": -183,
+        "f1c1": -205
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "e3e4",
+            "wall_ms": 126.66770000214456,
+            "nodes": 192335,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e3e4",
+            "wall_ms": 120.50730000191834,
+            "nodes": 192335,
+            "depth": 7,
+            "regret_cp": 75
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "e3e4",
+            "wall_ms": 150.7330999993428,
+            "nodes": 190388,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f1c1",
+            "wall_ms": 120.9220999990066,
+            "nodes": 61820,
+            "depth": 6,
+            "regret_cp": 22
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "f1c1",
+            "wall_ms": 163.73580000072252,
+            "nodes": 166516,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c2c1",
+            "wall_ms": 120.82210000153282,
+            "nodes": 27280,
+            "depth": 6,
+            "regret_cp": 79
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 12,
+      "fen": "r2q1rk1/ppp2ppb/2n2n1p/3p4/1b6/P1NP1NP1/1PP2PBP/R1BQR1K1 b - - 0 12",
+      "reference": "b4d6",
+      "scores": {
+        "b4c3": -28,
+        "b4d6": -30
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "b4c3",
+            "wall_ms": 15.28840000173659,
+            "nodes": 24156,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b4c3",
+            "wall_ms": 120.60279999786871,
+            "nodes": 195111,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "b4c3",
+            "wall_ms": 23.146399998950073,
+            "nodes": 24159,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b4c3",
+            "wall_ms": 120.66140000024461,
+            "nodes": 51580,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "b4c3",
+            "wall_ms": 19.59790000182693,
+            "nodes": 15832,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b4c3",
+            "wall_ms": 120.92770000163,
+            "nodes": 105266,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 20,
+      "fen": "1r3rk1/1q2bppp/b1p1p3/3pP3/p2N1P2/P1PnBN2/1P4PP/1R1QR2K w - - 10 20",
+      "reference": "d1a4",
+      "scores": {
+        "b2b4": -420,
+        "d1a4": -371
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d1a4",
+            "wall_ms": 21.701699999539414,
+            "nodes": 34925,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d1a4",
+            "wall_ms": 120.58249999972759,
+            "nodes": 176092,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d1a4",
+            "wall_ms": 35.93439999895054,
+            "nodes": 34988,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d1a4",
+            "wall_ms": 120.82399999781046,
+            "nodes": 67615,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "b2b4",
+            "wall_ms": 81.72969999941415,
+            "nodes": 87521,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b2b4",
+            "wall_ms": 120.67080000269925,
+            "nodes": 126836,
+            "depth": 8,
+            "regret_cp": 49
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 28,
+      "fen": "3qr1k1/p5p1/5b2/1r3QN1/8/4B3/PP3PPP/R4bK1 w - - 3 28",
+      "reference": "f5h7",
+      "scores": {
+        "f5h7": -271
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "f5h7",
+            "wall_ms": 15.586699999403208,
+            "nodes": 28996,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f5h7",
+            "wall_ms": 120.54599999828497,
+            "nodes": 125248,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "f5h7",
+            "wall_ms": 25.788300001295283,
+            "nodes": 29116,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f5h7",
+            "wall_ms": 120.54790000183857,
+            "nodes": 134669,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "f5h7",
+            "wall_ms": 22.4406999986968,
+            "nodes": 26744,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f5h7",
+            "wall_ms": 120.79449999873759,
+            "nodes": 104131,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 12,
+      "fen": "2rqkb1r/1p1bnp2/p1n1p2p/2PpP3/6p1/2PBBN2/PP3PPP/RN1Q1R1K w k - 0 12",
+      "reference": "f3d4",
+      "scores": {
+        "f3d4": 57,
+        "f3g1": -14
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "f3d4",
+            "wall_ms": 31.381799999508075,
+            "nodes": 51783,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f3d4",
+            "wall_ms": 120.75550000008661,
+            "nodes": 189449,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "f3d4",
+            "wall_ms": 54.77890000111074,
+            "nodes": 51903,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f3d4",
+            "wall_ms": 120.71360000118148,
+            "nodes": 93050,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "f3g1",
+            "wall_ms": 45.51700000229175,
+            "nodes": 46019,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f3g1",
+            "wall_ms": 120.63259999922593,
+            "nodes": 95731,
+            "depth": 8,
+            "regret_cp": 71
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 20,
+      "fen": "r4rk1/1p3ppp/p4n2/P4b2/2Pbp3/P1N1P1P1/1B3PBP/R3K2R b KQ - 0 20",
+      "reference": "d4e5",
+      "scores": {
+        "d4e5": -14
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d4e5",
+            "wall_ms": 23.845600000640843,
+            "nodes": 35877,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d4e5",
+            "wall_ms": 120.56530000336352,
+            "nodes": 199285,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d4e5",
+            "wall_ms": 62.53619999915827,
+            "nodes": 35954,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d4e5",
+            "wall_ms": 120.8450999984052,
+            "nodes": 60013,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d4e5",
+            "wall_ms": 30.322499998874264,
+            "nodes": 30650,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d4e5",
+            "wall_ms": 120.79639999865321,
+            "nodes": 101788,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 28,
+      "fen": "r1br4/1p3pp1/p2pk3/3Nn2p/P2Q4/1R3P1P/2PKB3/7q b - - 8 28",
+      "reference": "f7f6",
+      "scores": {
+        "a8b8": 401,
+        "d8d7": 164,
+        "f7f6": 460
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "a8b8",
+            "wall_ms": 127.95199999891338,
+            "nodes": 182975,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a8b8",
+            "wall_ms": 120.8537000020442,
+            "nodes": 182975,
+            "depth": 7,
+            "regret_cp": 59
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "a8b8",
+            "wall_ms": 132.7765999994881,
+            "nodes": 104786,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a8b8",
+            "wall_ms": 120.62090000108583,
+            "nodes": 104786,
+            "depth": 7,
+            "regret_cp": 59
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d8d7",
+            "wall_ms": 151.61760000046343,
+            "nodes": 182535,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d8d7",
+            "wall_ms": 120.98260000129812,
+            "nodes": 60132,
+            "depth": 6,
+            "regret_cp": 296
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 20,
+      "fen": "rr4k1/p1p1bp2/2p2npp/4p1N1/1P2P2q/N1P1B2P/P1Q2PP1/5RK1 w - - 1 20",
+      "reference": "g5f3",
+      "scores": {
+        "g5f3": -383
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "g5f3",
+            "wall_ms": 49.603299998125294,
+            "nodes": 71855,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "g5f3",
+            "wall_ms": 120.57869999989634,
+            "nodes": 105326,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "g5f3",
+            "wall_ms": 79.67790000111563,
+            "nodes": 72013,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "g5f3",
+            "wall_ms": 120.57259999710368,
+            "nodes": 105490,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "g5f3",
+            "wall_ms": 67.57469999865862,
+            "nodes": 52305,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "g5f3",
+            "wall_ms": 120.71740000101272,
+            "nodes": 17958,
+            "depth": 6,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 28,
+      "fen": "6k1/1r1nbppp/4p3/4P3/2Np1P2/3r2P1/PB3R1P/R6K b - - 1 28",
+      "reference": "d7c5",
+      "scores": {
+        "b7c7": 1,
+        "d7c5": 44,
+        "e7c5": 12
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "b7c7",
+            "wall_ms": 50.45480000262614,
+            "nodes": 82441,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d7c5",
+            "wall_ms": 120.53549999836832,
+            "nodes": 187547,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "b7c7",
+            "wall_ms": 89.26310000242665,
+            "nodes": 82562,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b7c7",
+            "wall_ms": 120.81039999975474,
+            "nodes": 82562,
+            "depth": 7,
+            "regret_cp": 43
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "e7c5",
+            "wall_ms": 208.38430000003427,
+            "nodes": 92746,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e7c5",
+            "wall_ms": 120.96430000019609,
+            "nodes": 92746,
+            "depth": 7,
+            "regret_cp": 32
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 12,
+      "fen": "rn1qk2r/pb2bppp/1p2pn2/3p4/3P4/2N2NP1/PP1BPPBP/R2Q1RK1 w kq - 6 12",
+      "reference": "d1a4",
+      "scores": {
+        "d1a4": 22,
+        "d2f4": 2
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d1a4",
+            "wall_ms": 89.67019999909098,
+            "nodes": 156350,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d1a4",
+            "wall_ms": 120.52760000005946,
+            "nodes": 156350,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d1a4",
+            "wall_ms": 137.22030000280938,
+            "nodes": 156354,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d1a4",
+            "wall_ms": 120.59190000218223,
+            "nodes": 53757,
+            "depth": 6,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d2f4",
+            "wall_ms": 88.63930000006803,
+            "nodes": 58673,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d2f4",
+            "wall_ms": 120.59550000049057,
+            "nodes": 58673,
+            "depth": 7,
+            "regret_cp": 20
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 20,
+      "fen": "r4b1r/pq3kpp/2n5/1p6/2pp4/2N2QP1/1P3PBP/R1B3K1 b - - 1 20",
+      "reference": "f7e8",
+      "scores": {
+        "f7e6": -1865,
+        "f7e7": -954,
+        "f7e8": -693,
+        "f7g8": -710
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "f7e6",
+            "wall_ms": 15.051399997901171,
+            "nodes": 27683,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f7g8",
+            "wall_ms": 121.27940000209492,
+            "nodes": 205791,
+            "depth": 9,
+            "regret_cp": 17
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "f7e6",
+            "wall_ms": 27.641099997708807,
+            "nodes": 27764,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f7e6",
+            "wall_ms": 120.5526000012469,
+            "nodes": 27764,
+            "depth": 7,
+            "regret_cp": 1172
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "f7e7",
+            "wall_ms": 38.00030000275001,
+            "nodes": 41452,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f7e7",
+            "wall_ms": 120.73919999966165,
+            "nodes": 126980,
+            "depth": 8,
+            "regret_cp": 261
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 28,
+      "fen": "4R1kr/6p1/4pp1p/p3N3/bp2P3/1N6/1P1B1PPP/2R3K1 b - - 0 28",
+      "reference": "a4e8",
+      "scores": {
+        "a4e8": -833
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "a4e8",
+            "wall_ms": 6.8322000006446615,
+            "nodes": 10437,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a4e8",
+            "wall_ms": 120.61320000066189,
+            "nodes": 132766,
+            "depth": 11,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "a4e8",
+            "wall_ms": 11.802999997598818,
+            "nodes": 10441,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a4e8",
+            "wall_ms": 120.64539999846602,
+            "nodes": 134858,
+            "depth": 11,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "a4e8",
+            "wall_ms": 17.815299997891998,
+            "nodes": 11629,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a4e8",
+            "wall_ms": 120.69070000143256,
+            "nodes": 77643,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 12,
+      "fen": "r1bq1rk1/2p2pp1/p2p1n1p/np2p3/4P3/1B1PQN1P/PPP2PP1/RN3RK1 w - - 1 12",
+      "reference": "b1c3",
+      "scores": {
+        "b1c3": -8,
+        "b1d2": -27,
+        "e3e2": -74
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "b1d2",
+            "wall_ms": 42.240499999024905,
+            "nodes": 60495,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b1d2",
+            "wall_ms": 120.60420000125305,
+            "nodes": 102523,
+            "depth": 8,
+            "regret_cp": 19
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "b1d2",
+            "wall_ms": 43.25060000337544,
+            "nodes": 62533,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b1d2",
+            "wall_ms": 120.5368000009912,
+            "nodes": 106698,
+            "depth": 8,
+            "regret_cp": 19
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "e3e2",
+            "wall_ms": 21.257199998217402,
+            "nodes": 30508,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e3e2",
+            "wall_ms": 120.56139999913285,
+            "nodes": 98132,
+            "depth": 8,
+            "regret_cp": 66
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 20,
+      "fen": "5rk1/qpp1n1b1/r2p2p1/3Pp2n/8/p1NP2P1/Q4PBP/1RB1R1K1 b - - 5 20",
+      "reference": "h5f6",
+      "scores": {
+        "a6a5": -98,
+        "a7d4": -140,
+        "h5f6": -95
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "a6a5",
+            "wall_ms": 145.3207000013208,
+            "nodes": 212808,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a7d4",
+            "wall_ms": 120.74580000262358,
+            "nodes": 85485,
+            "depth": 6,
+            "regret_cp": 45
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "a6a5",
+            "wall_ms": 137.76080000025104,
+            "nodes": 163390,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a6a5",
+            "wall_ms": 120.72990000160644,
+            "nodes": 95763,
+            "depth": 6,
+            "regret_cp": 3
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "e7f5",
+            "wall_ms": 131.06589999733842,
+            "nodes": 160646,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a6a5",
+            "wall_ms": 120.59269999735989,
+            "nodes": 70233,
+            "depth": 6,
+            "regret_cp": 3
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 28,
+      "fen": "2r2rk1/1p2npp1/4p2p/1P6/3P4/P4N2/5PPP/R3R1K1 w - - 0 28",
+      "reference": "a3a4",
+      "scores": {
+        "a3a4": 84
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "a3a4",
+            "wall_ms": 43.58370000045397,
+            "nodes": 53606,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a3a4",
+            "wall_ms": 120.6707000019378,
+            "nodes": 151400,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "a3a4",
+            "wall_ms": 34.353200000623474,
+            "nodes": 53606,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a3a4",
+            "wall_ms": 120.7445000000007,
+            "nodes": 151427,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "a3a4",
+            "wall_ms": 101.42199999972945,
+            "nodes": 66956,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a3a4",
+            "wall_ms": 120.69640000117943,
+            "nodes": 141447,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 12,
+      "fen": "r3k2r/pp3pp1/2np1n1p/q3p3/2P1P3/2N2N2/PPPQ1PPP/2KR3R b kq - 2 12",
+      "reference": "a8d8",
+      "scores": {
+        "a8d8": -259,
+        "e8c8": -316
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "e8c8",
+            "wall_ms": 96.2175999993633,
+            "nodes": 124422,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e8c8",
+            "wall_ms": 124.75120000090101,
+            "nodes": 124422,
+            "depth": 7,
+            "regret_cp": 57
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "e8c8",
+            "wall_ms": 158.05019999970682,
+            "nodes": 125499,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a8d8",
+            "wall_ms": 123.0115999969712,
+            "nodes": 45318,
+            "depth": 6,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "e8c8",
+            "wall_ms": 114.66500000096858,
+            "nodes": 109933,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e8c8",
+            "wall_ms": 120.799000000261,
+            "nodes": 109933,
+            "depth": 7,
+            "regret_cp": 57
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 28,
+      "fen": "3r2k1/2p2ppp/N3b3/3n4/1pRP4/5PBP/PP4P1/6K1 b - - 1 28",
+      "reference": "d8a8",
+      "scores": {
+        "d5c3": -235,
+        "d5f4": -308,
+        "d8a8": -124
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d5c3",
+            "wall_ms": 24.124100000335602,
+            "nodes": 31278,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d5c3",
+            "wall_ms": 120.80679999780841,
+            "nodes": 110059,
+            "depth": 9,
+            "regret_cp": 111
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d5c3",
+            "wall_ms": 52.80019999918295,
+            "nodes": 31278,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d5c3",
+            "wall_ms": 120.72500000067521,
+            "nodes": 110081,
+            "depth": 9,
+            "regret_cp": 111
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d5f4",
+            "wall_ms": 39.090300000680145,
+            "nodes": 33600,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d5f4",
+            "wall_ms": 120.6199000007473,
+            "nodes": 69743,
+            "depth": 8,
+            "regret_cp": 184
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 12,
+      "fen": "r1bq1rk1/ppp1p1b1/2np2pp/5p2/2NPP3/3Q1NB1/PPP2PPP/R4RK1 w - - 0 12",
+      "reference": "d4d5",
+      "scores": {
+        "d3b3": -113,
+        "d4d5": 2
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d3b3",
+            "wall_ms": 104.35509999661008,
+            "nodes": 146481,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3b3",
+            "wall_ms": 121.13390000013169,
+            "nodes": 146481,
+            "depth": 7,
+            "regret_cp": 115
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d3b3",
+            "wall_ms": 157.7276999996684,
+            "nodes": 131674,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3b3",
+            "wall_ms": 120.60860000201501,
+            "nodes": 48093,
+            "depth": 6,
+            "regret_cp": 115
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d4d5",
+            "wall_ms": 140.3759999993781,
+            "nodes": 56739,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d4d5",
+            "wall_ms": 120.89209999976447,
+            "nodes": 56739,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 20,
+      "fen": "R2b3r/3bkp2/4pn1p/1p1pB1p1/2pP4/4PN2/1PP1BPPP/6K1 b - - 7 20",
+      "reference": "d7c6",
+      "scores": {
+        "d7c6": -252,
+        "h8g8": -597
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d7c6",
+            "wall_ms": 27.616799998213537,
+            "nodes": 44962,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d7c6",
+            "wall_ms": 120.58820000311243,
+            "nodes": 144641,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d7c6",
+            "wall_ms": 64.18659999690135,
+            "nodes": 44874,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d7c6",
+            "wall_ms": 120.69189999965602,
+            "nodes": 95497,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "h8g8",
+            "wall_ms": 105.19909999857191,
+            "nodes": 70616,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "h8g8",
+            "wall_ms": 120.67989999923157,
+            "nodes": 70616,
+            "depth": 7,
+            "regret_cp": 345
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 28,
+      "fen": "2r3k1/bp1b1rp1/p5p1/7q/3ppB2/PQ3n2/1PP1NPNP/R4RK1 w - - 4 28",
+      "reference": "g1h1",
+      "scores": {
+        "g1h1": -934
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "g1h1",
+            "wall_ms": 6.624499997997191,
+            "nodes": 8458,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "g1h1",
+            "wall_ms": 120.54830000124639,
+            "nodes": 76728,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "g1h1",
+            "wall_ms": 10.56819999939762,
+            "nodes": 8505,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "g1h1",
+            "wall_ms": 120.77119999958086,
+            "nodes": 76842,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "g1h1",
+            "wall_ms": 32.38509999937378,
+            "nodes": 29158,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "g1h1",
+            "wall_ms": 120.58360000082757,
+            "nodes": 87859,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 12,
+      "fen": "rn1qr1k1/pp4p1/2pbpn1p/3p4/3P4/2NB1N1P/PPP1QPP1/R1B3K1 w - - 2 12",
+      "reference": "f3e5",
+      "scores": {
+        "d3g6": -182,
+        "f3e5": -150
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d3g6",
+            "wall_ms": 76.99030000003404,
+            "nodes": 123667,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3g6",
+            "wall_ms": 120.54130000251462,
+            "nodes": 123667,
+            "depth": 7,
+            "regret_cp": 32
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d3g6",
+            "wall_ms": 201.350100000127,
+            "nodes": 133800,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3g6",
+            "wall_ms": 120.64819999795873,
+            "nodes": 133800,
+            "depth": 7,
+            "regret_cp": 32
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d3g6",
+            "wall_ms": 48.36099999738508,
+            "nodes": 46276,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3g6",
+            "wall_ms": 120.76670000169543,
+            "nodes": 90800,
+            "depth": 8,
+            "regret_cp": 32
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 20,
+      "fen": "r2q1r2/p2p1p2/4p1nk/2R2p1p/2P2P1P/P1Q1P3/1P2BP2/2K3R1 b - - 1 20",
+      "reference": "f7f6",
+      "scores": {
+        "d7d6": -516,
+        "f7f6": -427
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "f7f6",
+            "wall_ms": 89.81979999953182,
+            "nodes": 109772,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f7f6",
+            "wall_ms": 120.60990000099991,
+            "nodes": 109772,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "f7f6",
+            "wall_ms": 72.27179999972577,
+            "nodes": 106946,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "f7f6",
+            "wall_ms": 120.63860000125715,
+            "nodes": 106946,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d7d6",
+            "wall_ms": 88.14500000153203,
+            "nodes": 106898,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d7d6",
+            "wall_ms": 120.8057000003464,
+            "nodes": 106898,
+            "depth": 7,
+            "regret_cp": 89
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 28,
+      "fen": "4rrk1/pb3q1p/1p1pP1p1/2p2n2/P2b1P1P/5QP1/1P1N2BK/R1B1R3 b - - 0 28",
+      "reference": "e8e6",
+      "scores": {
+        "e8e6": 539
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "e8e6",
+            "wall_ms": 14.457900000707014,
+            "nodes": 23218,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e8e6",
+            "wall_ms": 120.64659999668947,
+            "nodes": 170952,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "e8e6",
+            "wall_ms": 18.888499998865882,
+            "nodes": 23449,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e8e6",
+            "wall_ms": 120.5340000014985,
+            "nodes": 82082,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "e8e6",
+            "wall_ms": 13.031099999352591,
+            "nodes": 16319,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e8e6",
+            "wall_ms": 120.58740000065882,
+            "nodes": 137420,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 12,
+      "fen": "rnbq1rk1/6pp/2p1pp2/pp1n4/PbpP4/5NP1/1PQNPPBP/R1B2RK1 w - - 2 12",
+      "reference": "e2e4",
+      "scores": {
+        "d2b1": -104,
+        "e2e4": -61
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d2b1",
+            "wall_ms": 99.57229999781703,
+            "nodes": 143167,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d2b1",
+            "wall_ms": 120.71219999779714,
+            "nodes": 143167,
+            "depth": 7,
+            "regret_cp": 43
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d2b1",
+            "wall_ms": 110.19589999705204,
+            "nodes": 149367,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d2b1",
+            "wall_ms": 120.71329999889713,
+            "nodes": 95383,
+            "depth": 6,
+            "regret_cp": 43
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "e2e4",
+            "wall_ms": 42.804300002899254,
+            "nodes": 46904,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "e2e4",
+            "wall_ms": 120.76520000118762,
+            "nodes": 87429,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 20,
+      "fen": "6kr/ppqb1ppp/1P3n2/3prP2/8/P1N4P/1PBQ1PP1/2KR3R b - - 0 20",
+      "reference": "c7b6",
+      "scores": {
+        "c7b6": -312
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "c7b6",
+            "wall_ms": 18.638499997905456,
+            "nodes": 33562,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c7b6",
+            "wall_ms": 120.71120000109659,
+            "nodes": 153865,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "c7b6",
+            "wall_ms": 34.14139999949839,
+            "nodes": 33636,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c7b6",
+            "wall_ms": 120.76039999737986,
+            "nodes": 97741,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "c7b6",
+            "wall_ms": 55.102700000134064,
+            "nodes": 35584,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c7b6",
+            "wall_ms": 123.00709999908577,
+            "nodes": 62394,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 12,
+      "fen": "r1bq1rk1/2p2pp1/p2p1n1p/1pb5/3pP3/1B1P1N1P/PPP1QPP1/RN3RK1 w - - 0 12",
+      "reference": "c2c3",
+      "scores": {
+        "c2c3": 13
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "c2c3",
+            "wall_ms": 91.2953999977617,
+            "nodes": 113403,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c2c3",
+            "wall_ms": 120.83060000077239,
+            "nodes": 113403,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "c2c3",
+            "wall_ms": 120.84080000204267,
+            "nodes": 113580,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c2c3",
+            "wall_ms": 120.83820000043488,
+            "nodes": 113580,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "c2c3",
+            "wall_ms": 95.3719999997702,
+            "nodes": 58347,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c2c3",
+            "wall_ms": 122.51529999775812,
+            "nodes": 113327,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 20,
+      "fen": "2rq1rk1/p4pbp/1p2p1p1/3pP3/3P1P2/3Q4/PP1B2PP/2R2RK1 b - - 0 20",
+      "reference": "d8d7",
+      "scores": {
+        "c8c1": -89,
+        "d8d7": -13,
+        "d8e7": -26
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "c8c1",
+            "wall_ms": 28.20359999896027,
+            "nodes": 43717,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c8c1",
+            "wall_ms": 120.57669999921927,
+            "nodes": 110330,
+            "depth": 8,
+            "regret_cp": 76
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "c8c1",
+            "wall_ms": 42.24410000097123,
+            "nodes": 43705,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c8c1",
+            "wall_ms": 120.62709999736398,
+            "nodes": 2113,
+            "depth": 4,
+            "regret_cp": 76
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d8e7",
+            "wall_ms": 148.87889999954496,
+            "nodes": 31805,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d8e7",
+            "wall_ms": 120.61270000049262,
+            "nodes": 13930,
+            "depth": 6,
+            "regret_cp": 13
+          }
+        }
+      }
+    },
+    {
+      "opponent": "wyldchess",
+      "move_number": 28,
+      "fen": "4r1k1/1R3Npp/p1rp4/2p1p3/2n1P3/2P5/5PPP/1R4K1 b - - 9 28",
+      "reference": "c4d2",
+      "scores": {
+        "c4d2": 89
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "c4d2",
+            "wall_ms": 22.285299997747643,
+            "nodes": 37324,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c4d2",
+            "wall_ms": 120.6754999984696,
+            "nodes": 109905,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "c4d2",
+            "wall_ms": 35.38990000015474,
+            "nodes": 37356,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c4d2",
+            "wall_ms": 120.70820000008098,
+            "nodes": 109901,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "c4d2",
+            "wall_ms": 77.8479000000516,
+            "nodes": 49254,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c4d2",
+            "wall_ms": 120.76910000178032,
+            "nodes": 49254,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 12,
+      "fen": "1r1q1rk1/pb1pnp1p/1pn1pBp1/2p5/2P1P3/2PP1NP1/P4PBP/R2QR1K1 b - - 4 12",
+      "reference": "d7d6",
+      "scores": {
+        "b8c8": -632,
+        "d7d6": -622,
+        "d8c7": -761
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d7d6",
+            "wall_ms": 178.99219999890192,
+            "nodes": 325252,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d8c7",
+            "wall_ms": 120.79129999983707,
+            "nodes": 77641,
+            "depth": 6,
+            "regret_cp": 139
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d7d6",
+            "wall_ms": 251.4152000003378,
+            "nodes": 324313,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d8c7",
+            "wall_ms": 120.76800000068033,
+            "nodes": 77637,
+            "depth": 6,
+            "regret_cp": 139
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "b8c8",
+            "wall_ms": 45.52809999950114,
+            "nodes": 71075,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b8c8",
+            "wall_ms": 121.03879999995115,
+            "nodes": 117027,
+            "depth": 8,
+            "regret_cp": 10
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 20,
+      "fen": "r5k1/pbp2ppp/2p2r2/2R1N3/2BP4/4P3/PP3PPP/4K3 w - - 9 20",
+      "reference": "g2g4",
+      "scores": {
+        "b2b4": 313,
+        "g2g4": 330,
+        "h2h3": 260
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "b2b4",
+            "wall_ms": 62.70740000036312,
+            "nodes": 118619,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b2b4",
+            "wall_ms": 120.61850000100094,
+            "nodes": 199198,
+            "depth": 8,
+            "regret_cp": 17
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "h2h3",
+            "wall_ms": 79.92450000165263,
+            "nodes": 70076,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "h2h3",
+            "wall_ms": 120.73650000093039,
+            "nodes": 163311,
+            "depth": 8,
+            "regret_cp": 70
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "b2b4",
+            "wall_ms": 38.577600000280654,
+            "nodes": 49690,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "b2b4",
+            "wall_ms": 120.52530000073602,
+            "nodes": 104257,
+            "depth": 8,
+            "regret_cp": 17
+          }
+        }
+      }
+    },
+    {
+      "opponent": "blunder",
+      "move_number": 28,
+      "fen": "2r3k1/1b1n1p1p/p3p1p1/1q1pP2P/3P1PQ1/Bn2R3/2N3P1/1R4K1 b - - 1 28",
+      "reference": "c8c2",
+      "scores": {
+        "c8c2": -746
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "c8c2",
+            "wall_ms": 27.90850000019418,
+            "nodes": 44833,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c8c2",
+            "wall_ms": 120.71449999712058,
+            "nodes": 94048,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "c8c2",
+            "wall_ms": 35.8102999998664,
+            "nodes": 44986,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c8c2",
+            "wall_ms": 120.71490000016638,
+            "nodes": 92158,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "c8c2",
+            "wall_ms": 57.92769999970915,
+            "nodes": 54091,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c8c2",
+            "wall_ms": 120.86400000043795,
+            "nodes": 104366,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 12,
+      "fen": "rnbq1rk1/pp2ppbp/6p1/2p1P3/2pP4/3B1N2/P1P1QPPP/R1B2RK1 w - - 0 12",
+      "reference": "d3c4",
+      "scores": {
+        "d3c4": 23
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "d3c4",
+            "wall_ms": 30.336100000567967,
+            "nodes": 54768,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3c4",
+            "wall_ms": 120.60329999803798,
+            "nodes": 110997,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "d3c4",
+            "wall_ms": 49.48520000107237,
+            "nodes": 52424,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3c4",
+            "wall_ms": 120.58890000116662,
+            "nodes": 115502,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "d3c4",
+            "wall_ms": 33.49250000246684,
+            "nodes": 42067,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "d3c4",
+            "wall_ms": 120.67019999813056,
+            "nodes": 79809,
+            "depth": 8,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 20,
+      "fen": "4rk1r/pp3p2/2n2p1p/1B1p3N/3P1qb1/P7/1P3PPP/R4RK1 w - - 0 20",
+      "reference": "h5f4",
+      "scores": {
+        "h5f4": 148
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "h5f4",
+            "wall_ms": 11.452400001871865,
+            "nodes": 18566,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "h5f4",
+            "wall_ms": 120.78449999899021,
+            "nodes": 90537,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "h5f4",
+            "wall_ms": 20.489399998041335,
+            "nodes": 18615,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "h5f4",
+            "wall_ms": 120.72690000059083,
+            "nodes": 90327,
+            "depth": 9,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "h5f4",
+            "wall_ms": 25.016400002641603,
+            "nodes": 10596,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "h5f4",
+            "wall_ms": 120.70669999957317,
+            "nodes": 68752,
+            "depth": 10,
+            "regret_cp": 0
+          }
+        }
+      }
+    },
+    {
+      "opponent": "stockfish-limited",
+      "move_number": 28,
+      "fen": "r2qr2k/5pp1/4b2p/3pn3/p2R4/P1N1P1P1/1P2QP1P/R5K1 w - - 0 28",
+      "reference": "c3a4",
+      "scores": {
+        "a1c1": -642,
+        "c3a4": -608
+      },
+      "profiles": {
+        "previous": {
+          "depth7": {
+            "move": "c3a4",
+            "wall_ms": 49.1063999979815,
+            "nodes": 90549,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c3a4",
+            "wall_ms": 120.73510000118404,
+            "nodes": 90549,
+            "depth": 7,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_off": {
+          "depth7": {
+            "move": "c3a4",
+            "wall_ms": 85.04419999735546,
+            "nodes": 90454,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "c3a4",
+            "wall_ms": 120.69699999847217,
+            "nodes": 38559,
+            "depth": 6,
+            "regret_cp": 0
+          }
+        },
+        "latest_nnue_on": {
+          "depth7": {
+            "move": "a1c1",
+            "wall_ms": 40.19559999869671,
+            "nodes": 45694,
+            "depth": 7
+          },
+          "120ms": {
+            "move": "a1c1",
+            "wall_ms": 120.787100000598,
+            "nodes": 74627,
+            "depth": 8,
+            "regret_cp": 34
+          }
+        }
+      }
+    }
+  ]
+}

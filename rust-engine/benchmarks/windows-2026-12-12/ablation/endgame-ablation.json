@@ -1,0 +1,126 @@
+{
+  "conditions": "16 deterministic legal KQK/KRK positions, both colours; candidate 20 ms/move, Stockfish 19 depth 8 defense; stopped after 40 moves per side",
+  "summary": {
+    "current": {
+      "mate": 16
+    },
+    "no_endgame": {
+      "draw": 12,
+      "mate": 4
+    }
+  },
+  "positions": [
+    {
+      "fen": "2k5/6R1/8/8/8/8/8/K7 w - - 0 1",
+      "current": "mate",
+      "current_plies": 23,
+      "no_endgame": "draw",
+      "no_endgame_plies": 42
+    },
+    {
+      "fen": "8/k6K/6R1/8/8/8/8/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 17,
+      "no_endgame": "draw",
+      "no_endgame_plies": 36
+    },
+    {
+      "fen": "8/8/8/5K2/3Q4/8/7k/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 7,
+      "no_endgame": "draw",
+      "no_endgame_plies": 42
+    },
+    {
+      "fen": "8/1k6/8/4Q3/8/7K/8/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 17,
+      "no_endgame": "draw",
+      "no_endgame_plies": 22
+    },
+    {
+      "fen": "2r5/8/8/8/8/8/8/K6k b - - 0 1",
+      "current": "mate",
+      "current_plies": 17,
+      "no_endgame": "mate",
+      "no_endgame_plies": 41
+    },
+    {
+      "fen": "1r6/4K3/8/8/8/1k6/8/8 b - - 0 1",
+      "current": "mate",
+      "current_plies": 17,
+      "no_endgame": "draw",
+      "no_endgame_plies": 20
+    },
+    {
+      "fen": "8/8/8/6k1/1K6/8/8/6q1 b - - 0 1",
+      "current": "mate",
+      "current_plies": 13,
+      "no_endgame": "draw",
+      "no_endgame_plies": 18
+    },
+    {
+      "fen": "6q1/8/8/8/8/4k3/1K6/8 b - - 0 1",
+      "current": "mate",
+      "current_plies": 7,
+      "no_endgame": "draw",
+      "no_endgame_plies": 36
+    },
+    {
+      "fen": "8/6R1/4K3/8/8/5k2/8/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 17,
+      "no_endgame": "draw",
+      "no_endgame_plies": 12
+    },
+    {
+      "fen": "4R3/8/7k/8/5K2/8/8/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 9,
+      "no_endgame": "draw",
+      "no_endgame_plies": 24
+    },
+    {
+      "fen": "8/8/8/2K5/8/2Q5/k7/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 9,
+      "no_endgame": "draw",
+      "no_endgame_plies": 32
+    },
+    {
+      "fen": "8/8/8/8/5k2/8/2QK4/8 w - - 0 1",
+      "current": "mate",
+      "current_plies": 9,
+      "no_endgame": "draw",
+      "no_endgame_plies": 16
+    },
+    {
+      "fen": "6r1/k7/8/8/8/8/2K5/8 b - - 0 1",
+      "current": "mate",
+      "current_plies": 23,
+      "no_endgame": "mate",
+      "no_endgame_plies": 39
+    },
+    {
+      "fen": "2K5/8/8/8/7r/8/5k2/8 b - - 0 1",
+      "current": "mate",
+      "current_plies": 21,
+      "no_endgame": "mate",
+      "no_endgame_plies": 25
+    },
+    {
+      "fen": "8/5K2/2q5/8/1k6/8/8/8 b - - 0 1",
+      "current": "mate",
+      "current_plies": 11,
+      "no_endgame": "draw",
+      "no_endgame_plies": 72
+    },
+    {
+      "fen": "8/8/8/1k4q1/8/8/8/5K2 b - - 0 1",
+      "current": "mate",
+      "current_plies": 11,
+      "no_endgame": "mate",
+      "no_endgame_plies": 31
+    }
+  ]
+}
