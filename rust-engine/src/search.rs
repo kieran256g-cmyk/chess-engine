@@ -520,7 +520,7 @@ impl<'a> Search<'a> {
         }
         let mut best = prev;
         let mut alpha = -INF;
-        for (m, geometric_extension) in moves {
+        for (index, (m, geometric_extension)) in moves.into_iter().enumerate() {
             let child = b.make_move_new(m);
             let next = next_clock(b, m, clock);
             self.push_path(child.get_hash(), next);
@@ -533,7 +533,15 @@ impl<'a> Search<'a> {
                 {
                     // Establish cheaply whether this move can beat the incumbent.
                     // Anything that might improve it gets a full-width retry.
-                    let trial = -self.negamax(&child, next, depth - 1, 1, -alpha - 1, -alpha)?;
+                    // Keep forcing moves and sparse endings at full depth.
+                    let reduce = self.config.root_reduction
+                        && index >= 6
+                        && b.combined().popcnt() > 7
+                        && b.checkers().0 == 0
+                        && child.checkers().0 == 0
+                        && !is_tactical(b, m);
+                    let probe_depth = depth - 1 - u8::from(reduce);
+                    let trial = -self.negamax(&child, next, probe_depth, 1, -alpha - 1, -alpha)?;
                     if trial <= alpha {
                         return Ok(trial);
                     }
@@ -595,6 +603,18 @@ impl<'a> Search<'a> {
         mut alpha: i32,
         beta: i32,
     ) -> Score {
+        // No win can beat mate on our next move, or loss precede this ply.
+        let beta = if self.config.mate_distance_pruning && self.config.alpha_beta {
+            let limit = MATE - i32::from(ply);
+            alpha = alpha.max(-limit);
+            let upper = beta.min(limit - 1);
+            if alpha >= upper {
+                return Ok(alpha);
+            }
+            upper
+        } else {
+            beta
+        };
         if depth == 0 {
             let remaining = if self.config.quiescence {
                 self.config.qdepth
@@ -788,16 +808,27 @@ impl<'a> Search<'a> {
             .collect();
         // Look one non-capturing check farther only at the first quiet
         // frontier. Cap the added branching and leave the regular DFS intact.
-        if self.config.horizon_checks
-            && (!self.config.horizon_checks_probe_only || self.verifying)
-            && !checked
-            && remaining == self.config.qdepth
-            && remaining >= 2
-        {
-            let additional = MoveGen::new_legal(b)
-                .filter(|&m| !is_tactical(b, m) && b.make_move_new(m).checkers().popcnt() > 0)
-                .take(2);
-            moves.extend(additional);
+        let ending = self.config.endgame_mate_scan && b.combined().popcnt() <= 5;
+        let probe = self.config.horizon_checks
+            && (!self.config.horizon_checks_probe_only || self.verifying);
+        if (ending || probe) && !checked && remaining == self.config.qdepth && remaining >= 2 {
+            let mut added = 0;
+            for m in MoveGen::new_legal(b).filter(|&m| !is_tactical(b, m)) {
+                let child = b.make_move_new(m);
+                if child.checkers().0 == 0 {
+                    continue;
+                }
+                if ending && MoveGen::new_legal(&child).next().is_none() {
+                    return Ok(MATE - i32::from(ply) - 1);
+                }
+                if probe && added < 2 {
+                    moves.push(m);
+                    added += 1;
+                    if !ending && added == 2 {
+                        break;
+                    }
+                }
+            }
         }
         self.ordering(b, &mut moves, None, false);
         for m in moves {
@@ -847,6 +878,33 @@ mod tests {
             },
         );
         s.best_move(&Game::new(b, 0), |_, _, _, _| {})
+    }
+    #[test]
+    fn depth_four_sees_the_final_quiet_check() {
+        let models = Models::new(None, None, true).unwrap();
+        let stop = AtomicBool::new(false);
+        for fen in [
+            "8/8/8/8/8/2QK4/8/1k6 w - - 0 1",
+            "8/k7/2Q5/2K5/8/8/8/8 w - - 0 1",
+        ] {
+            for enabled in [false, true] {
+                let config = Config {
+                    endgame_mate_scan: enabled,
+                    mate_distance_pruning: true,
+                    ..Config::default()
+                };
+                let limits = Limits {
+                    depth: 4,
+                    deadline: None,
+                    nodes: None,
+                };
+                let mut search = Search::new(&models, &config, &stop, limits);
+                let game = Game::new(Board::from_str(fen).unwrap(), 0);
+                let mut score = 0;
+                search.best_move(&game, |_, value, _, _| score = value);
+                assert_eq!(score == MATE - 5, enabled, "{fen}: {score}");
+            }
+        }
     }
     #[test]
     fn mating_move() {

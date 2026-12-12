@@ -54,6 +54,9 @@ Each neural model can infer patterns from other inputs. To isolate a handcrafted
 | `null_move_pruning` | In a narrow search window, tests if the position still clears the cutoff after giving up a turn. Skips checks and positions with fewer than two non-pawn pieces besides the king. |
 | `selective_pruning` | Uses shallow score margins to skip unlikely improvements and reduces late quiet moves more deeply. A reduced move that beats the current score gets another search. |
 | `root_probe`, `pvs` | Try narrower search windows at the root or at deeper nodes |
+| `root_reduction` | At depth 4 or more, shorten the root probe by one ply from move seven onward. Retry promising moves at full depth. Excludes checks, evasions, captures, promotions and positions with seven or fewer pieces. Requires `root_probe`. |
+| `mate_distance_pruning` | Use the earliest possible mate for each side to tighten alpha-beta bounds. |
+| `endgame_mate_scan` | With five or fewer pieces, scan non-capturing checks for immediate mate on entry to quiescence when `qdepth` is at least 2. This works independently of `horizon_checks`. |
 | `use_opening_book`, `aggressive` | Choose book moves and favour active move ordering respectively |
 | `use_tactical_model`, `tactical_verify` | Rank root tactics and optionally extend dangerous lines. Enable both for quiet threat verification. |
 | `horizon_checks` | Adds selected checking moves at the tactical frontier. The probe-only setting requires tactical verification. |

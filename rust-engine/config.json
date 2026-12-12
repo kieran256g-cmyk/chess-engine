@@ -46,6 +46,9 @@
   "null_move_pruning": true,
   "selective_pruning": true,
   "root_probe": true,
+  "root_reduction": false,
+  "mate_distance_pruning": true,
+  "endgame_mate_scan": true,
   "pvs": true,
 
   "use_opening_book": true,
