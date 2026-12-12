@@ -48,7 +48,7 @@ Each neural model can infer patterns from other inputs. To isolate a handcrafted
 | --- | --- |
 | `iterative_deepening` | Searches increasing depths. Off goes directly to the selected depth. |
 | `quiescence` | Searches tactical moves and check evasions for `qdepth` extra half-moves, subject to the optional extension below. |
-| `check_evasions` | If quiescence ends in check, search legal replies and allow one further reply to a countercheck. Stops as soon as the check is resolved. Requires `quiescence`. |
+| `check_evasions` | When `qdepth` runs out in check, follow legal replies through any number of counterchecks. Each line stops when the side to move is safe, the game ends, or the search is interrupted. Requires `quiescence`. |
 | `alpha_beta` | Enables pruning. Turning it off also disables narrow-window probes and late move reduction. |
 | `transposition_table` | Controls move hints and the optional `score_cache`. The compact setting limits score storage. |
 | `move_ordering` | Master switch for move sorting, learned and tactical ranking, cutoff history and aggressive ordering |

@@ -621,7 +621,7 @@ impl<'a> Search<'a> {
             } else {
                 0
             };
-            return self.quiet(b, clock, i16::from(remaining), ply, alpha, beta);
+            return self.quiet(b, clock, remaining, ply, alpha, beta);
         }
         self.visit()?;
         let key = self.score_key(b, clock, depth, ply, false);
@@ -750,14 +750,14 @@ impl<'a> Search<'a> {
         &mut self,
         b: &Board,
         clock: u16,
-        remaining: i16,
+        remaining: u8,
         ply: u8,
         mut alpha: i32,
         beta: i32,
     ) -> Score {
         self.visit()?;
         // Extra evasions have no cache entry, just like the normal depth-zero leaf.
-        let key = self.score_key(b, clock, remaining.max(0) as u8, ply, true);
+        let key = self.score_key(b, clock, remaining, ply, true);
         let alpha_initial = alpha;
         if !self.config.compact_score_cache {
             if let Some(value) = self.probe_score(key, alpha, beta) {
@@ -772,11 +772,10 @@ impl<'a> Search<'a> {
         if drawn(b, clock, &self.history) {
             return Ok(0);
         }
-        // A final checking capture may simply lose the attacker. Allow a reply
-        // and one countercheck response, without restarting capture search.
-        let extend =
-            checked && self.config.quiescence && self.config.check_evasions && remaining > -2;
-        if remaining <= 0 && !extend {
+        // Follow counterchecks until the side to move is safe. The capture
+        // budget stays at zero throughout the extension.
+        let extend = checked && self.config.quiescence && self.config.check_evasions;
+        if remaining == 0 && !extend {
             return Ok(self.models.evaluate(b).clamp(-MATE + 100, MATE - 100));
         }
         // Static stand pat is illegal in check and the old result was discarded.
@@ -816,11 +815,7 @@ impl<'a> Search<'a> {
         let ending = self.config.endgame_mate_scan && b.combined().popcnt() <= 5;
         let probe = self.config.horizon_checks
             && (!self.config.horizon_checks_probe_only || self.verifying);
-        if (ending || probe)
-            && !checked
-            && remaining == i16::from(self.config.qdepth)
-            && remaining >= 2
-        {
+        if (ending || probe) && !checked && remaining == self.config.qdepth && remaining >= 2 {
             let mut added = 0;
             for m in MoveGen::new_legal(b).filter(|&m| !is_tactical(b, m)) {
                 let child = b.make_move_new(m);
@@ -844,7 +839,14 @@ impl<'a> Search<'a> {
             let child = b.make_move_new(m);
             let next = next_clock(b, m, clock);
             self.push_path(child.get_hash(), next);
-            let ret = self.quiet(&child, next, remaining - 1, ply + 1, -beta, -alpha);
+            let ret = self.quiet(
+                &child,
+                next,
+                remaining.saturating_sub(1),
+                ply.saturating_add(1),
+                -beta,
+                -alpha,
+            );
             self.pop_path();
             best = best.max(-ret?);
             if !self.config.alpha_beta {
@@ -880,6 +882,29 @@ mod tests {
             },
         );
         s.best_move(&Game::new(b, 0), |_, _, _, _| {})
+    }
+    #[test]
+    fn follows_counterchecks_until_safe() {
+        // Rxe4+ Rxe4+ leaves White in check again. All five replies,
+        // including Bxe4, must be searched even with no capture depth left.
+        let board = Board::from_str("4r3/8/8/8/k3r2R/8/6B1/4K3 w - - 0 1").unwrap();
+        let models = Models::new(None, None, true).unwrap();
+        let stop = AtomicBool::new(false);
+        let config = Config {
+            alpha_beta: false,
+            check_evasions: true,
+            qdepth: 0,
+            ..Config::default()
+        };
+        let limits = Limits {
+            depth: 1,
+            deadline: None,
+            nodes: None,
+        };
+        let mut search = Search::new(&models, &config, &stop, limits);
+        search.negamax(&board, 0, 0, 1, -INF, INF).unwrap();
+        assert_eq!(search.nodes, 1 + 6 + 5 + 5);
+        assert!(search.history.is_empty());
     }
     #[test]
     fn hanging_checking_queen_is_taken_at_the_horizon() {
