@@ -306,6 +306,9 @@ impl Models {
             let us = board.side_to_move();
             score += self.manual_bonus(board, us, p) - self.manual_bonus(board, !us, p);
         }
+        if self.options.endgame_conversion && self.options.material && p <= 10 {
+            score = conversion_score(board, score, self.options);
+        }
         score
     }
 
@@ -498,6 +501,78 @@ impl Models {
             flag(matches!(p, Piece::Knight | Piece::Bishop) && f.get_rank().to_index() == home),
             flag(p == Piece::Pawn && t.to_index().abs_diff(f.to_index()) == 16),
         ]
+    }
+}
+
+// When one army can force the other king back with a rook or queen,
+// make progress toward the edge worth more than shuffling the heavy piece.
+fn conversion_score(board: &Board, normal: i32, options: Evaluation) -> i32 {
+    let us = board.side_to_move();
+    let heavy = *board.pieces(Piece::Queen) | *board.pieces(Piece::Rook);
+    if heavy.0 == 0 {
+        return normal;
+    }
+    let material = |color| {
+        let ours = *board.color_combined(color);
+        ALL_PIECES
+            .iter()
+            .map(|&piece| (*board.pieces(piece) & ours).popcnt() as i32 * VALUES[piece.to_index()])
+            .sum::<i32>()
+    };
+    let margin = material(us) - material(!us);
+    let winner = if margin > 0 { us } else { !us };
+    let defending = *board.color_combined(!winner);
+    if margin.abs() < 350
+        || (heavy & *board.color_combined(winner)).0 == 0
+        || (defending & *board.pieces(Piece::Queen)).0 != 0
+    {
+        return normal;
+    }
+    let king = board.king_square(winner);
+    let target = board.king_square(!winner);
+    let ranks = king
+        .get_rank()
+        .to_index()
+        .abs_diff(target.get_rank().to_index());
+    let files = king
+        .get_file()
+        .to_index()
+        .abs_diff(target.get_file().to_index());
+    let distance = (ranks + files + ranks.max(files)) as i32;
+    let edge = 12 - center(target);
+    let mut bonus = 12 * edge + 8 * (21 - distance);
+    if defending.popcnt() == 1 && options.mobility {
+        let escapes = get_king_moves(target).0 & !attacks(board, winner).all;
+        bonus += 10 * (8 - escapes.count_ones() as i32);
+    }
+    if options.passed_pawns {
+        let own = *board.pieces(Piece::Pawn) & *board.color_combined(winner);
+        let enemy = *board.pieces(Piece::Pawn) & defending;
+        for (pawns, blockers, color, sign) in [(own, enemy, winner, 1), (enemy, own, !winner, -1)] {
+            for sq in pawns {
+                let rank = sq.get_rank().to_index() as i32;
+                let progress = if color == Color::White {
+                    rank
+                } else {
+                    7 - rank
+                };
+                let file = sq.get_file().to_index();
+                let ahead = if color == Color::White {
+                    u64::MAX.checked_shl(8 * (rank as u32 + 1)).unwrap_or(0)
+                } else {
+                    (1_u64 << (8 * rank)) - 1
+                };
+                if ahead & (adjacent(file) | (FILE << file)) & blockers.0 == 0 {
+                    bonus += sign * 4 * progress.pow(2);
+                }
+            }
+        }
+    }
+    let conversion = margin + margin.signum() * bonus;
+    if defending.popcnt() == 1 {
+        conversion
+    } else {
+        (normal + 3 * conversion) / 4
     }
 }
 
@@ -972,6 +1047,20 @@ fn reply_features(b: &Board, scan_quiet: bool) -> ([f64; 4], bool, bool) {
 mod tactic_tests {
     use super::*;
     use std::str::FromStr;
+    #[test]
+    fn conversion_rewards_king_approach_and_preserves_perspective() {
+        let far = Board::from_str("7k/8/8/8/8/8/8/K2R4 w - - 0 1").unwrap();
+        let near = Board::from_str("7k/8/5K2/8/8/8/8/3R4 w - - 0 1").unwrap();
+        let options = Evaluation::default();
+        let score = conversion_score(&near, 500, options);
+        assert!(score > conversion_score(&far, 500, options));
+        assert_eq!(
+            conversion_score(&near.null_move().unwrap(), -500, options),
+            -score
+        );
+        assert_eq!(conversion_score(&Board::default(), 12, options), 12);
+    }
+
     #[test]
     fn table_switches_separate_material_from_placement() {
         let mut row = [0; N];

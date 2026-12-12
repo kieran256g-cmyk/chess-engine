@@ -11,6 +11,7 @@ pub struct Evaluation {
     pub center_control: bool,
     pub piece_square_tables: bool,
     pub tapered_evaluation: bool,
+    pub endgame_conversion: bool,
     pub bishop_pair: bool,
     pub mobility: bool,
     pub doubled_pawns: bool,
@@ -34,6 +35,7 @@ impl Default for Evaluation {
             center_control: false,
             piece_square_tables: true,
             tapered_evaluation: true,
+            endgame_conversion: false,
             bishop_pair: true,
             mobility: true,
             doubled_pawns: true,
@@ -71,6 +73,8 @@ pub struct Config {
     pub qdepth: u8,
     pub learned_ordering: bool,
     pub late_move_reduction: bool,
+    pub null_move_pruning: bool,
+    pub selective_pruning: bool,
     pub pvs: bool,
     pub deep_ordering: bool,
     pub root_probe: bool,
@@ -113,6 +117,8 @@ impl Default for Config {
             qdepth: 5,
             learned_ordering: true,
             late_move_reduction: true,
+            null_move_pruning: false,
+            selective_pruning: false,
             pvs: false,
             deep_ordering: false,
             root_probe: false,
@@ -177,6 +183,8 @@ impl Config {
         }
         if !c.alpha_beta {
             c.late_move_reduction = false;
+            c.null_move_pruning = false;
+            c.selective_pruning = false;
             c.root_probe = false;
             c.pvs = false;
         }

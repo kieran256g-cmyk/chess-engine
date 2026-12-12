@@ -4,6 +4,7 @@
     "center_control": false,
     "piece_square_tables": true,
     "tapered_evaluation": true,
+    "endgame_conversion": true,
     "bishop_pair": true,
     "mobility": true,
     "doubled_pawns": true,
@@ -20,7 +21,7 @@
     "nnue": false
   },
 
-  "position_model": "model/teacher-quiet.json",
+  "position_model": "model/balanced-placement.json",
   "use_value_head": true,
   "value_head": "model/neural-value-sound.json",
   "use_threat_eval": false,
@@ -34,7 +35,7 @@
   "quiescence": true,
   "qdepth": 5,
   "transposition_table": true,
-  "transposition_entries": 131072,
+  "transposition_entries": 32768,
   "score_cache": true,
   "compact_score_cache": true,
 
@@ -42,8 +43,10 @@
   "learned_ordering": true,
   "deep_ordering": true,
   "late_move_reduction": true,
+  "null_move_pruning": true,
+  "selective_pruning": true,
   "root_probe": true,
-  "pvs": false,
+  "pvs": true,
 
   "use_opening_book": true,
   "opening_book": "opening/book-expanded.json",

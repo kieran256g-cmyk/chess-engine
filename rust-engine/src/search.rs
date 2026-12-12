@@ -197,6 +197,7 @@ pub struct Search<'a> {
     limits: Limits,
     nodes: u64,
     verifying: bool,
+    null_active: bool,
     history: Vec<u64>,
     table: Vec<Entry>,
     score_table: Vec<ScoreEntry>,
@@ -220,6 +221,7 @@ impl<'a> Search<'a> {
             limits,
             nodes: 0,
             verifying: false,
+            null_active: false,
             history: Vec::new(),
             table: if config.transposition_table && config.move_ordering {
                 vec![Entry::default(); config.transposition_entries]
@@ -323,7 +325,11 @@ impl<'a> Search<'a> {
         ply: u8,
         quiet: bool,
     ) -> Option<ScoreKey> {
-        if self.score_table.is_empty() || depth == 0 {
+        if self.score_table.is_empty() || depth == 0 || self.null_active {
+            return None;
+        }
+        // Selective cutoffs may depend on the window and move ordering.
+        if !quiet && (self.config.selective_pruning || self.config.null_move_pruning) {
             return None;
         }
         // Skip cheap quiet nodes and contexts unlikely to share a score
@@ -567,6 +573,19 @@ impl<'a> Search<'a> {
         Ok((alpha, best))
     }
 
+    fn null_probe(&mut self, b: &Board, depth: u8, ply: u8, beta: i32) -> Score {
+        // No game history crosses a synthetic pass. Never try two passes in
+        // the same probe or store a score from its artificial position.
+        let passed = b.null_move().expect("null probes exclude check");
+        self.null_active = true;
+        self.push_path(passed.get_hash(), 0);
+        let reduced = depth.saturating_sub(3 + depth / 5);
+        let result = self.negamax(&passed, 0, reduced, ply + 1, -beta, 1 - beta);
+        self.pop_path();
+        self.null_active = false;
+        result.map(|score| -score)
+    }
+
     fn negamax(
         &mut self,
         b: &Board,
@@ -598,6 +617,31 @@ impl<'a> Search<'a> {
         if drawn(b, clock, &self.history) {
             return Ok(0);
         }
+        let narrow = beta == alpha + 1 && beta.abs() < MATE - 100;
+        let selective = narrow
+            && !checked
+            && !self.verifying
+            && self.config.alpha_beta
+            && clock < 90
+            && moves.len() > 1;
+        let can_pass = self.config.null_move_pruning && !self.null_active && depth >= 3;
+        let shallow = self.config.selective_pruning && depth <= 3;
+        let mut skip_late_quiets = false;
+        if selective && (can_pass || shallow) {
+            let ours = b.color_combined(b.side_to_move()).0;
+            let pieces = ours & !(b.pieces(Piece::King).0 | b.pieces(Piece::Pawn).0);
+            // A forced move can lose a pawn ending even when the static score is high.
+            if pieces.count_ones() >= 2 {
+                let stand = self.models.evaluate(b);
+                if shallow && stand >= beta + 100 * i32::from(depth) {
+                    return Ok(beta);
+                }
+                if can_pass && stand >= beta && self.null_probe(b, depth, ply, beta)? >= beta {
+                    return Ok(beta);
+                }
+                skip_late_quiets = shallow && depth <= 2 && stand + 100 * i32::from(depth) <= alpha;
+            }
+        }
         let hint = self
             .cached_move(b)
             .and_then(|m| moves.iter().position(|&candidate| candidate == m));
@@ -616,6 +660,15 @@ impl<'a> Search<'a> {
             }
             let m = moves[i];
             let child = b.make_move_new(m);
+            let quiet = !is_tactical(b, m) && child.checkers().0 == 0;
+            if skip_late_quiets
+                && i >= 4
+                && quiet
+                && best_score > -MATE + 100
+                && b.piece_on(m.get_source()) != Some(Piece::Pawn)
+            {
+                continue;
+            }
             let next = next_clock(b, m, clock);
             self.push_path(child.get_hash(), next);
             let reduce = self.config.late_move_reduction
@@ -623,13 +676,20 @@ impl<'a> Search<'a> {
                 && depth >= 3
                 && i >= 5
                 && !checked
-                && !is_tactical(b, m)
-                && child.checkers().popcnt() == 0
+                && quiet
                 && alpha.abs() < MATE - 100;
             let result = (|| {
                 if reduce {
-                    let trial =
-                        -self.negamax(&child, next, depth - 2, ply + 1, -alpha - 1, -alpha)?;
+                    let extra =
+                        u8::from(self.config.selective_pruning && narrow && depth >= 4 && i >= 10);
+                    let trial = -self.negamax(
+                        &child,
+                        next,
+                        depth - 2 - extra,
+                        ply + 1,
+                        -alpha - 1,
+                        -alpha,
+                    )?;
                     if trial <= alpha {
                         return Ok(trial);
                     }
@@ -856,6 +916,55 @@ mod tests {
         assert_eq!(search.probe_score(changed, 0, 100), None);
         assert!(search.score_key(&b, 5, 3, 3, false).is_none());
     }
+    #[test]
+    fn interrupted_null_probe_restores_search_history() {
+        let models = Models::new(None, None, true).unwrap();
+        let config = Config {
+            null_move_pruning: true,
+            score_cache: true,
+            ..Config::default()
+        };
+        let stop = AtomicBool::new(true);
+        let limits = Limits {
+            depth: 4,
+            deadline: None,
+            nodes: None,
+        };
+        let mut search = Search::new(&models, &config, &stop, limits);
+        let board = Board::default();
+        search.push_path(board.get_hash(), 0);
+        let original = search.reversible.clone();
+        assert!(search.null_probe(&board, 4, 1, 0).is_err());
+        assert_eq!(search.history, vec![board.get_hash()]);
+        assert_eq!(search.reversible, original);
+        assert!(!search.null_active);
+    }
+
+    #[test]
+    fn selective_search_preserves_terminal_scores_at_narrow_windows() {
+        let models = Models::new(None, None, true).unwrap();
+        let config = Config {
+            selective_pruning: true,
+            null_move_pruning: true,
+            ..Config::default()
+        };
+        let stop = AtomicBool::new(false);
+        let limits = Limits {
+            depth: 4,
+            deadline: None,
+            nodes: None,
+        };
+        let mut search = Search::new(&models, &config, &stop, limits);
+        let mate = Board::from_str("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1").unwrap();
+        let stalemate = Board::from_str("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").unwrap();
+        assert_eq!(search.negamax(&mate, 0, 3, 1, -501, -500), Ok(-MATE + 1));
+        assert_eq!(search.negamax(&stalemate, 0, 3, 1, -501, -500), Ok(0));
+        assert_eq!(
+            search.negamax(&Board::default(), 100, 3, 1, -501, -500),
+            Ok(0)
+        );
+    }
+
     #[test]
     fn repeated_position_claim() {
         let mut g = Game::new(Board::default(), 0);

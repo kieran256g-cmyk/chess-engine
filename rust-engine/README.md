@@ -8,11 +8,22 @@ From this directory, with a recent stable Rust toolchain:
 
 ```text
 cargo build --release --locked
-cargo run --release --locked -- --play
+cargo run --release --locked -- --config config.json --play
 cargo test --release --locked
 ```
 
-In a UCI GUI, point at `target/release/kieran-chess` (Windows: `target/release/kieran-chess.exe`). To use a custom configuration, add `--config config.json`. Paths in the config are relative to the config's location. Omitting model paths uses the bundled first model.
+In a UCI GUI, point at `target/release/kieran-chess` (Windows: `target/release/kieran-chess.exe`). Add `--config` and the full path to [config.json](config.json) to use the tested profile. Model paths are relative to the config file. Launching without a profile uses the original bundled evaluator.
+
+## Measured playing strength
+
+The main profile uses [balanced-placement.json](model/balanced-placement.json). Each square combines 40% of the fitted teacher-quiet value with 60% of a material and placement estimate. This reduces the incentive to give up material for a preferred square. It also encourages passed pawns to advance and the king to become active in endings. The existing neural value head adds its correction. Search uses narrower probes, selective pruning and a 32,768-entry table.
+
+Both release builds played each starting position with both colours against the previous profile at commit `f6cd6c4`. Each draw counts for half a point. All 224 games finished within the 300-ply limit. The Elo estimates describe **relative strength against that version** at these time controls. The intervals resample opening pairs. [Results by starting position](next-results/balanced-placement.json)
+
+| Time per move | Starting positions | Wins / draws / losses | Score | Relative Elo (95% bootstrap interval) |
+| --- | --- | --- | --- | --- |
+| 25 ms | 80 near-equal positions, book off | 90 / 60 / 10 | 75.0% | +191 (+152 to +237) |
+| 55 ms | 32 opening lines, book on | 43 / 16 / 5 | 79.7% | +237 (+163 to +338) |
 
 ## Feature switches
 
@@ -23,6 +34,7 @@ The [evaluation terms](../README.md#evaluation) use switches in the `evaluation`
 | Model switch | Effect |
 | --- | --- |
 | `tuned_weights` | Uses the fitted position model. Off selects handcrafted material, placement and bishop-pair values. |
+| `endgame_conversion` | In favourable rook and queen endings, rewards bringing the king closer, restricting the enemy king and advancing passed pawns. Uses endgame phase and material. |
 | `use_value_head` | Adds the existing neural correction trained for the fitted tables. Threat and tempo inputs apply to models that use them. |
 | `nnue` | Adds the [incremental network](../README.md#learning). Self-play trains and stores a copy in the position model when enabled. This starts off. |
 | `use_threat_eval`, `use_activity_eval` | Enable the separate threat or activity model at its configured path |
@@ -39,6 +51,8 @@ Each neural model can infer patterns from other inputs. To isolate a handcrafted
 | `move_ordering` | Master switch for move sorting, learned and tactical ranking, cutoff history and aggressive ordering |
 | `learned_ordering`, `deep_ordering` | Use the move ranker and cutoff history respectively |
 | `late_move_reduction` | Reduces depth for late quiet moves when the ranker is active |
+| `null_move_pruning` | In a narrow search window, tests if the position still clears the cutoff after giving up a turn. Skips checks and positions with fewer than two non-pawn pieces besides the king. |
+| `selective_pruning` | Uses shallow score margins to skip unlikely improvements and reduces late quiet moves more deeply. A reduced move that beats the current score gets another search. |
 | `root_probe`, `pvs` | Try narrower search windows at the root or at deeper nodes |
 | `use_opening_book`, `aggressive` | Choose book moves and favour active move ordering respectively |
 | `use_tactical_model`, `tactical_verify` | Rank root tactics and optionally extend dangerous lines. Enable both for quiet threat verification. |
