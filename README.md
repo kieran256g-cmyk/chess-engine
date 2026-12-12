@@ -51,7 +51,9 @@ Try `python engine.py --original --play` for the original Python settings, or `-
 
 **Tuned Weights** applies the fitted multipliers in [tuned_weights.json](tuned_weights.json). **NNUE** adds a small neural correction from piece locations. Its 16 hidden units update incrementally as pieces change squares. Both switches start off and work independently. For the training setup, turn both on with the standard evaluation options enabled. The neural correction can still pick up patterns related to a disabled handcrafted term.
 
-To reproduce both files, install NumPy with `python -m pip install numpy` and run `python train_weights.py` from the repository root. It fits the model on 4,844 existing Stockfish-labelled positions and reports mean absolute error on 869 validation positions from separate games. Training overwrites the two weight files. Rebuild Rust to embed updated NNUE weights. Playing only requires the regular engine dependencies.
+To train both files, install Rust and run `python train_weights.py --output trained` from the repository root. Python decompresses the labels and launches the release build. Rust extracts the features, fits the eleven weights and trains the small neural network on 4,844 Stockfish-labelled positions. It reports mean absolute error on 869 validation positions from separate games. Omitting `--output` replaces the two root weight files. Rebuild Rust to embed a new default network.
+
+For training against the engine's own play, see [Rust self-play](rust-engine/SELFPLAY.md). That loop reads the Rust feature profile, runs challenger matches and saves a playable configuration for each run.
 
 | File | Where to start |
 | --- | --- |

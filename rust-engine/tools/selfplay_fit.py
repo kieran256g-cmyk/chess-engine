@@ -1,13 +1,18 @@
-"""Fit a tapered linear evaluator from the engine's own search and results."""
+"""Run the Rust self-play fitter on a compressed game archive."""
 import argparse
 import gzip
 import json
 from pathlib import Path
-import random
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
 import chess
-import numpy as np
 
+ROOT = Path(__file__).resolve().parents[1]
+BINARY = ROOT / "target/release" / ("kieran-chess.exe" if sys.platform == "win32" else "kieran-chess")
+
+# The separate teacher experiments still import these feature helpers.
 N, EXTRA = 385, 10
 PHASE = (0, 1, 1, 2, 4, 0)
 FEATURE_NAMES = ["isolated_pawns","doubled_pawns","passed_pawns","passed_progress_sq",
@@ -16,6 +21,8 @@ FEATURE_NAMES = ["isolated_pawns","doubled_pawns","passed_pawns","passed_progres
 
 
 def structure(board, color):
+    import numpy as np
+
     own = board.pawns & board.occupied_co[color]
     enemy = board.pawns & board.occupied_co[not color]
     x = np.zeros(EXTRA)
@@ -51,6 +58,8 @@ def structure(board, color):
 
 
 def features(board):
+    import numpy as np
+
     x=np.zeros(N+EXTRA)
     p = min(24,sum((len(board.pieces(piece,True))+len(board.pieces(piece,False)))*PHASE[piece-1]
                    for piece in chess.PIECE_TYPES))
@@ -64,102 +73,33 @@ def features(board):
     return p,x
 
 
-def model_weights(model):
-    return np.array([*(model["middle"]), *model.get("extra_middle", [0]*EXTRA),
-                     *(model["end"]), *model.get("extra_end", [0]*EXTRA)])
-
-
-def groups(games, seed):
-    random.Random(seed).shuffle(games)
-    a=len(games)*70//100
-    b=len(games)*85//100
-    return games[:a], games[a:b], games[b:]
-
-
-def build(games, exclude):
-    xx, labels, outcome, remaining = [],[],[],[]
-    included=set()
-    for g in games:
-        y=g["result"]
-        for fen, score, ply in g["samples"]:
-            key=" ".join(fen.split()[:4])
-            if key in exclude:
-                continue
-            included.add(key)
-            phase,x=features(chess.Board(fen))
-            p=phase/24
-            xx.append(np.r_[x*p,x*(1-p)])
-            labels.append(score)
-            outcome.append(np.nan if y is None else y)
-            remaining.append(g["plies"]-ply)
-    exclude.update(included)
-    return np.asarray(xx),np.asarray(labels),np.asarray(outcome),np.asarray(remaining)
-
-
-def metrics(calc,data):
-    x,search,result,_=data
-    pred=x@calc
-    valid=np.isfinite(result)
-    probability=1/(1+np.exp(np.clip(-pred[valid]/220,-40,40)))
-    return (float(np.mean(np.abs(np.clip(pred,-750,750)-search))),
-            float(np.mean((probability-(result[valid]+1)/2)**2)))
-
-
-def fit(data, parent, seed):
-    games=data["games"]
-    split=groups(list(games),seed)
-    seen=set()
-    train,validation,test=[build(g,seen) for g in split]
-    x,y,result,left=train
-    if min(len(v[0]) for v in (train,validation,test))<100:
-        raise ValueError("not enough disjoint positions to fit and test")
-    prior=model_weights(parent)
-    raw = x.T@x
-    combined=prior
-    base_mae,base_brier=metrics(prior,validation)
-    best=float("inf")
-    chosen=None
-    # Blend deeper self-search with the final result only for completed games.
-    # Unfinished games contribute search labels, not fabricated draws.
-    for result_mix in (.15,.35,.50):
-        mix=np.where(np.isfinite(result),result_mix*(.55+.45*np.exp(-left/45.)),0.)
-        target=(1-mix)*y+mix*np.nan_to_num(result)*530
-        for ridge in (24,64,144):
-            w=prior+np.linalg.solve(raw+ridge*np.eye(x.shape[1]),x.T@(target-x@prior))
-            mae,brier=metrics(w,validation)
-            loss=.62*mae/max(base_mae,1)+.38*brier/max(base_brier,.001)
-            if loss<best:
-                best=loss
-                chosen=[result_mix,ridge]
-                combined=w
-    w=combined
-    before=metrics(prior,test)
-    after=metrics(w,test)
-    metadata={
-        "method":"Self-play search and actual game outcomes; no Stockfish labels",
-        "generated_games":len(games), "finished_games":sum(g["result"] is not None for g in games),
-        "generated_positions":sum(len(g["samples"]) for g in games),
-        "train_positions": len(train[0]),"validation_positions":len(validation[0]),"test_positions":len(test[0]),
-        "parent_mae":round(before[0],3),"challenger_mae":round(after[0],3),
-        "parent_brier":round(before[1],5),"challenger_brier":round(after[1],5),
-        "result_mix":chosen[0],"ridge":chosen[1],"training_depth":data["depth"],"seed":data["seed"]}
-    return {"version":2,"middle":w[:N].round(4).tolist(),"end":w[N+EXTRA:2*N+EXTRA].round(4).tolist(),
-            "extra_middle":w[N:N+EXTRA].round(6).tolist(),
-            "extra_end":w[2*N+EXTRA:].round(6).tolist(),"feature_names":FEATURE_NAMES,
-            "training":metadata}
+def fit_archive(binary, games, config, model):
+    with gzip.open(games, "rb") as stream:
+        result = subprocess.run(
+            [binary, "--config", config, "--fit-selfplay"], input=stream.read(),
+            stdout=subprocess.PIPE, check=True,
+        )
+    candidate = json.loads(result.stdout)
+    with TemporaryDirectory(dir=model.parent) as tmp:
+        staged = Path(tmp) / model.name
+        staged.write_bytes(result.stdout)
+        staged.replace(model)
+    print(json.dumps(candidate["training"]), flush=True)
+    return candidate["training"]
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("games",type=Path)
-    p.add_argument("parent",type=Path)
-    p.add_argument("model",type=Path)
-    a=p.parse_args()
-    with gzip.open(a.games,"rt") as f:
-        model=fit(json.load(f),json.loads(a.parent.read_text()),7817)
-    a.model.write_text(json.dumps(model,indent=2)+"\n")
-    print(json.dumps(model["training"]),flush=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", type=Path)
+    parser.add_argument("parent", type=Path)
+    parser.add_argument("model", type=Path)
+    parser.add_argument("--binary", type=Path, default=BINARY)
+    args = parser.parse_args()
+    with TemporaryDirectory() as tmp:
+        config = Path(tmp) / "config.json"
+        config.write_text(json.dumps({"position_model": str(args.parent.resolve())}), encoding="utf-8")
+        fit_archive(args.binary, args.games, config, args.model)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

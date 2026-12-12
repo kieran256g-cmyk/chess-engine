@@ -1,6 +1,6 @@
 # Kieran Chess: Rust engine
 
-The engine plays standard chess via UCI or in a terminal. Training is offline in Python; the Rust executable does not need Python or Stockfish to play.
+The engine plays standard chess via UCI or in a terminal. Rust runs search, feature extraction, linear fitting and NNUE training. Python coordinates [self-play and challenger matches](SELFPLAY.md), manages compressed data and saves results. The Rust executable runs standalone for play.
 
 ## Build and play
 
@@ -24,7 +24,7 @@ The [evaluation terms](../README.md#evaluation) use switches in the `evaluation`
 | --- | --- |
 | `tuned_weights` | Uses the fitted position model. Off selects handcrafted material, placement and bishop-pair values. |
 | `use_value_head` | Adds the existing neural correction trained for the fitted tables. Threat and tempo inputs apply to models that use them. |
-| `nnue` | Adds the [optional incremental network](../README.md#learning) trained on Python scores. This experiment starts off. |
+| `nnue` | Adds the [incremental network](../README.md#learning). Self-play trains and stores a copy in the position model when enabled. This starts off. |
 | `use_threat_eval`, `use_activity_eval` | Enable the separate threat or activity model at its configured path |
 | `use_mate_detector` | Lets the detector trigger a proof search within the time budget |
 
@@ -54,6 +54,8 @@ Use the existing path fields to select model files. The `use_…` switches let y
 - **Play budget:** `depth` controls untimed searches. UCI `go depth`, `go nodes`, `go movetime`, clock parameters, and `stop` are supported. An interrupted search uses the best move from the last completed depth. The benchmark has no opening book.
 
 ## Train or reproduce the matches
+
+For self-play, see [Run the training loop](SELFPLAY.md#run-the-training-loop). The following commands cover the separate Stockfish teacher experiments.
 
 Install Python packages `chess==1.11.2` and `numpy`. Use a Stockfish executable, not a Python package or GUI wrapper.
 

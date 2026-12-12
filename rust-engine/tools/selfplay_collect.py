@@ -19,7 +19,8 @@ PREFIXES = (
 def collect(job):
     binary, group, seed, depth, cap, config = job
     out = []
-    cmd = [binary] + (["--config", config] if config else [])
+    # Use the engine's depth setting so normal play also honours the mate detector.
+    cmd = [binary, "--depth", str(depth)] + (["--config", config] if config else [])
     with chess.engine.SimpleEngine.popen_uci(cmd) as engine:
         for i in group:
             rng = random.Random(seed + i)
@@ -31,17 +32,21 @@ def collect(job):
             # Each game runs with its own UCI newgame boundary, with both colours
             # played by the same snapshot. Early random alternatives add diversity.
             token = object()
+            plies = 0
             for ply in range(cap):
                 outcome = b.outcome(claim_draw=True)
                 if outcome:
                     break
-                play = engine.play(b, chess.engine.Limit(depth=depth),
+                play = engine.play(b, chess.engine.Limit(),
                                    game=token, info=chess.engine.INFO_SCORE)
-                score = play.info["score"].white().score(mate_score=800)
-                if ply % 2 == (i // len(PREFIXES)) % 2:
+                # An opening-book reply is a move without a search target.
+                if "score" in play.info and ply % 2 == (i // len(PREFIXES)) % 2:
+                    score = play.info["score"].white().score(mate_score=800)
                     rows.append((b.fen(), max(-750, min(750, score)), ply))
                 chosen = play.move
-                if ply < 25 and rng.random() < 0.13:
+                if chosen not in b.legal_moves:
+                    raise RuntimeError(f"Illegal training move: {chosen}")
+                if "score" in play.info and ply < 25 and rng.random() < 0.13:
                     legal = list(b.legal_moves)
                     # Exclude underpromotions and cap opening exploration to plausible
                     # central/developing moves plus captures, if enough are available.
@@ -51,10 +56,11 @@ def collect(job):
                     if len(plausible)>2:
                         chosen = rng.choice(plausible)
                 b.push(chosen)
+                plies += 1
                 moves.append(chosen.uci())
             outcome = b.outcome(claim_draw=True)
             result = None if outcome is None else (0 if outcome.winner is None else 1 if outcome.winner else -1)
-            out.append({"id":i, "result":result, "opening":opening, "plies":ply+1,
+            out.append({"id":i, "result":result, "opening":opening, "plies":plies,
                         "moves":moves, "samples":rows})
     return out
 

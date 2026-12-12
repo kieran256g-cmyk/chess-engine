@@ -504,11 +504,14 @@ fn run() -> Result<(), String> {
     let mut path: Option<PathBuf> = None;
     let mut play = false;
     let mut selected_depth = None;
+    let mut fit_selfplay = false;
     let mut args = env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
             "--config" => path = Some(args.next().ok_or("expected a config path")?.into()),
             "--play" => play = true,
+            "--fit-selfplay" => fit_selfplay = true,
+            "--fit-weights" => return models::training::fit_weights(),
             "--depth" => {
                 selected_depth = Some(depth::parse(
                     &args.next().ok_or("expected a search depth")?,
@@ -516,6 +519,7 @@ fn run() -> Result<(), String> {
             }
             "-h" | "--help" => {
                 println!("kieran-chess [--config config.json] [--depth 1–32] [--play]");
+                println!("Training from JSON on stdin: --fit-selfplay --config config.json | --fit-weights");
                 return Ok(());
             }
             _ => return Err(format!("unknown argument: {a}")),
@@ -525,16 +529,11 @@ fn run() -> Result<(), String> {
     if let Some(n) = selected_depth {
         c.depth = n;
     }
-    let m = Models::new(
-        c.position_model.as_deref(),
-        c.move_model.as_deref(),
-        c.learned_ordering,
-    )?
-    .with_tactics(c.tactical_model.as_deref())?
-    .with_threat_eval(c.threat_eval.as_deref())?
-    .with_activity_eval(c.activity_eval.as_deref())?
-    .with_value_head(c.value_head.as_deref())?
-    .with_evaluation(c.evaluation);
+    let position = Models::position_source(&c)?;
+    let m = Models::configured(&c, &position)?;
+    if fit_selfplay {
+        return models::training::fit_selfplay(&c, &m, &position);
+    }
     let book = c
         .opening_book
         .as_deref()

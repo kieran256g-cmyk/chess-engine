@@ -145,7 +145,7 @@ impl Config {
         };
         let data = fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
         let mut c: Self = serde_json::from_str(&data).map_err(|e| e.to_string())?;
-        if c.evaluation.is_some_and(|e| !e.tuned_weights) {
+        if c.evaluation.is_some_and(|e| !e.tuned_weights && !e.nnue) {
             c.position_model = None;
         }
         if !c.use_opening_book {

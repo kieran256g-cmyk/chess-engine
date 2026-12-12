@@ -1,5 +1,6 @@
 use crate::activity_eval::ActivityHead;
-use crate::config::Evaluation;
+use crate::config::{Config, Evaluation};
+use crate::nnue::{self, Network};
 use crate::threat_eval::ThreatHead;
 use crate::value_head::{ValueHead, INPUTS};
 use chess::{
@@ -7,13 +8,16 @@ use chess::{
     Board, ChessMove, Color, MoveGen, Piece, Square, ALL_PIECES,
 };
 use serde::Deserialize;
-use std::{fs, path::Path};
+use std::{fs, path::Path, sync::Arc};
+
+pub mod training;
 
 pub const VALUES: [i32; 6] = [100, 320, 330, 500, 900, 0];
 const N: usize = 385;
 const EXTRA: usize = 10;
 const ATTACK: usize = 14;
 const KING_DISTANCE: usize = 10;
+const TERMS: usize = EXTRA + ATTACK + 3;
 type Table = [[i16; N]; 25];
 
 #[cfg(feature = "teacher-default")]
@@ -30,6 +34,10 @@ struct PositionFile {
     extra_middle: Vec<f64>,
     #[serde(default)]
     extra_end: Vec<f64>,
+    #[serde(default)]
+    selfplay_terms: Option<[[f64; TERMS]; 2]>,
+    #[serde(default)]
+    selfplay_nnue: Option<Network>,
 }
 #[derive(Deserialize)]
 struct MoveFile {
@@ -42,6 +50,8 @@ struct TacticFile {
     weights: [f64; 13],
 }
 pub struct Models {
+    network: Option<Arc<Network>>,
+    terms: Option<[[f64; TERMS]; 25]>,
     options: Evaluation,
     manual_structure: bool,
     manual_attacks: bool,
@@ -63,9 +73,45 @@ fn source(path: Option<&Path>, embedded: &str) -> Result<String, String> {
     }
 }
 impl Models {
+    pub fn configured(c: &Config, position: &str) -> Result<Self, String> {
+        Ok(
+            Self::from_json(position, c.move_model.as_deref(), c.learned_ordering)?
+                .with_tactics(c.tactical_model.as_deref())?
+                .with_threat_eval(c.threat_eval.as_deref())?
+                .with_activity_eval(c.activity_eval.as_deref())?
+                .with_value_head(c.value_head.as_deref())?
+                .with_evaluation(c.evaluation),
+        )
+    }
+
+    pub fn position_source(c: &Config) -> Result<String, String> {
+        source(c.position_model.as_deref(), DEFAULT_POSITION)
+    }
+
+    #[cfg(test)]
     pub fn new(position: Option<&Path>, moves: Option<&Path>, rank: bool) -> Result<Self, String> {
-        let pos: PositionFile = serde_json::from_str(&source(position, DEFAULT_POSITION)?)
-            .map_err(|e| e.to_string())?;
+        Self::from_json(&source(position, DEFAULT_POSITION)?, moves, rank)
+    }
+
+    fn from_json(text: &str, moves: Option<&Path>, rank: bool) -> Result<Self, String> {
+        let pos: PositionFile = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        if let Some(net) = &pos.selfplay_nnue {
+            net.validate()?;
+        }
+        if pos
+            .selfplay_terms
+            .iter()
+            .flatten()
+            .flatten()
+            .any(|w| !w.is_finite() || w.abs() > 400.)
+        {
+            return Err("invalid self-play feature weights".into());
+        }
+        let terms = pos.selfplay_terms.map(|[middle, end]| {
+            std::array::from_fn(|p| {
+                std::array::from_fn(|i| (middle[i] * p as f64 + end[i] * (24 - p) as f64) / 24.)
+            })
+        });
         if !matches!(pos.version, 1..=4)
             || pos.middle.len() != N
             || pos.end.len() != N
@@ -140,6 +186,8 @@ impl Models {
             manual_structure: false,
             manual_attacks: false,
             table: make_table(&pos),
+            network: pos.selfplay_nnue.map(Arc::new),
+            terms,
             rank_table: make_table(&v1),
             rank,
             extra,
@@ -176,6 +224,7 @@ impl Models {
             configure_table(row, phase, options);
         }
         if !options.tuned_weights {
+            self.terms = None;
             self.extra = None;
             self.attack = None;
             self.king_distance = None;
@@ -196,23 +245,24 @@ impl Models {
             24
         };
         let base = self.evaluate_base(board, p);
+        let us = board.side_to_move();
+        let inputs = (self.value_head.is_some() || self.terms.is_some()).then(|| {
+            position_terms(
+                board,
+                us,
+                self.options,
+                self.terms.is_some() || self.value_head.as_ref().is_some_and(|h| h.rich),
+                self.terms.is_some(),
+            )
+        });
         let residual = self.value_head.as_ref().map_or(0, |h| {
             let mut x = [0.; INPUTS];
             // Express every signed input relative to the side to move.
-            let us = board.side_to_move();
             x[0] = base as f32;
             x[1] = f32::from(self.options.tempo);
             x[2] = (p as f32 - 12.) / 12.;
-            let a = structure(board, us, self.options);
-            let b = structure(board, !us, self.options);
-            for i in 0..EXTRA {
-                x[3 + i] = (a[i] - b[i]) as f32;
-            }
-            if h.rich {
-                let (a, b) = relative_attacks(board, us, self.options);
-                for i in 0..ATTACK {
-                    x[13 + i] = (a[i] - b[i]) as f32;
-                }
+            for (slot, value) in x[3..27].iter_mut().zip(inputs.as_ref().unwrap()) {
+                *slot = *value as f32;
             }
             if self.options.material {
                 for piece in [
@@ -238,7 +288,15 @@ impl Models {
                 .as_ref()
                 .map_or(0, |a| a.adjustment(board, p));
         if self.options.nnue {
-            score += crate::nnue::score(board);
+            score += nnue::score(board, self.network.as_ref().unwrap_or_else(|| &nnue::MODEL));
+        }
+        if let (Some(weights), Some(values)) = (&self.terms, inputs) {
+            score += values
+                .into_iter()
+                .zip(weights[p])
+                .map(|(x, w)| x as f64 * w)
+                .sum::<f64>()
+                .round() as i32;
         }
         if self.manual_structure
             || self.manual_attacks
@@ -274,29 +332,7 @@ impl Models {
             }
         }
         if self.options.knight_outposts {
-            let ours = *b.color_combined(color);
-            let pawns = *b.pieces(Piece::Pawn);
-            for sq in *b.pieces(Piece::Knight) & ours {
-                let rank = sq.get_rank().to_index();
-                let relative_rank = if color == Color::White {
-                    rank
-                } else {
-                    7 - rank
-                };
-                if !(3..=5).contains(&relative_rank)
-                    || get_pawn_attacks(sq, !color, pawns & ours).0 == 0
-                {
-                    continue;
-                }
-                let ahead = if color == Color::White {
-                    u64::MAX << (8 * (rank + 1))
-                } else {
-                    (1 << (8 * rank)) - 1
-                };
-                if ahead & adjacent(sq.get_file().to_index()) & pawns.0 & !ours.0 == 0 {
-                    bonus += 25;
-                }
-            }
+            bonus += 25 * knight_outposts(b, color);
         }
         bonus
     }
@@ -336,7 +372,7 @@ impl Models {
             .round() as i32;
         }
         if let Some(attack) = &self.attack {
-            let (xs, ys) = relative_attacks(board, Color::White, self.options);
+            let (xs, ys, _) = relative_attacks(board, Color::White, self.options);
             positional += xs
                 .into_iter()
                 .zip(ys)
@@ -515,10 +551,15 @@ fn configure_table(row: &mut [i16; N], phase: usize, options: Evaluation) {
 }
 
 fn manual_placement(piece: Piece, square: i32, phase: i32) -> i32 {
+    let (middle, end) = placement_values(piece, square);
+    (middle * phase + end * (24 - phase)) / 24
+}
+
+fn placement_values(piece: Piece, square: i32) -> (i32, i32) {
     let (file, rank) = (square % 8, square / 8);
     let center = 8 - (2 * file - 7).abs() - (2 * rank - 7).abs();
     let home = i32::from(rank == 0);
-    let (middle, end) = match piece {
+    match piece {
         Piece::Pawn => (4 * (rank - 1) + center, 8 * (rank - 1)),
         Piece::Knight => (5 * center - 12 * home, 4 * center),
         Piece::Bishop => (3 * center - 10 * home, 2 * center),
@@ -528,8 +569,7 @@ fn manual_placement(piece: Piece, square: i32, phase: i32) -> i32 {
             18 * home * i32::from(matches!(file, 1 | 2 | 6)) - 8 * rank,
             6 * center,
         ),
-    };
-    (middle * phase + end * (24 - phase)) / 24
+    }
 }
 
 fn piece_score(board: &Board, t: &[i16; N]) -> i32 {
@@ -556,6 +596,65 @@ fn piece_score(board: &Board, t: &[i16; N]) -> i32 {
     }
 }
 
+fn knight_outposts(b: &Board, color: Color) -> i32 {
+    let mut count = 0;
+    let ours = *b.color_combined(color);
+    let pawns = *b.pieces(Piece::Pawn);
+    for sq in *b.pieces(Piece::Knight) & ours {
+        let rank = sq.get_rank().to_index();
+        let relative_rank = if color == Color::White {
+            rank
+        } else {
+            7 - rank
+        };
+        if !(3..=5).contains(&relative_rank) || get_pawn_attacks(sq, !color, pawns & ours).0 == 0 {
+            continue;
+        }
+        let ahead = if color == Color::White {
+            u64::MAX << (8 * (rank + 1))
+        } else {
+            (1 << (8 * rank)) - 1
+        };
+        if ahead & adjacent(sq.get_file().to_index()) & pawns.0 & !ours.0 == 0 {
+            count += 1;
+        }
+    }
+    count
+}
+
+// Signed structure, activity, centre, outpost and tempo inputs. The neural
+// value head and self-play fitter share the exact same switch masks.
+fn position_terms(
+    b: &Board,
+    us: Color,
+    options: Evaluation,
+    rich: bool,
+    extended: bool,
+) -> [i32; TERMS] {
+    let mut terms = [0; TERMS];
+    let a = structure(b, us, options);
+    let other = structure(b, !us, options);
+    for i in 0..EXTRA {
+        terms[i] = a[i] - other[i];
+    }
+    if rich {
+        let (a, other, center) = relative_attacks(b, us, options);
+        for i in 0..ATTACK {
+            terms[EXTRA + i] = a[i] - other[i];
+        }
+        if options.center_control {
+            terms[24] = center;
+        }
+    }
+    if extended && options.knight_outposts {
+        terms[25] = knight_outposts(b, us) - knight_outposts(b, !us);
+    }
+    if options.tempo {
+        terms[26] = if us == b.side_to_move() { 1 } else { -1 };
+    }
+    terms
+}
+
 struct AttackData {
     all: u64,
     ring: u64,
@@ -566,7 +665,7 @@ fn relative_attacks(
     board: &Board,
     us: Color,
     options: Evaluation,
-) -> ([i32; ATTACK], [i32; ATTACK]) {
+) -> ([i32; ATTACK], [i32; ATTACK], i32) {
     let a = attacks(board, us);
     let b = attacks(board, !us);
     let mut xs = a.features;
@@ -586,7 +685,9 @@ fn relative_attacks(
             features[6..].fill(0);
         }
     }
-    (xs, ys)
+    const CENTER: u64 = 0x0000_0018_1800_0000;
+    let center = (a.all & CENTER).count_ones() as i32 - (b.all & CENTER).count_ones() as i32;
+    (xs, ys, center)
 }
 
 fn attacks(b: &Board, color: Color) -> AttackData {
@@ -913,9 +1014,15 @@ mod tactic_tests {
             nnue: true,
             ..Evaluation::default()
         });
-        assert_eq!(neural.evaluate(&b), baseline + crate::nnue::score(&b));
-        assert_eq!(crate::nnue::score(&start), 0);
-        assert_eq!(neural.evaluate(&b), baseline + crate::nnue::score(&b));
+        assert_eq!(
+            neural.evaluate(&b),
+            baseline + nnue::score(&b, &nnue::MODEL)
+        );
+        assert_eq!(nnue::score(&start, &nnue::MODEL), 0);
+        assert_eq!(
+            neural.evaluate(&b),
+            baseline + nnue::score(&b, &nnue::MODEL)
+        );
     }
     #[test]
     fn detects_quiet_queen_pin_behind_knight() {
