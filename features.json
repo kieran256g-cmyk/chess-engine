@@ -1,0 +1,29 @@
+{
+  "evaluation": {
+    "material": true,
+    "center_control": true,
+    "piece_square_tables": true,
+    "tapered_evaluation": true,
+    "mobility": true,
+    "bishop_pair": true,
+    "doubled_pawns": true,
+    "isolated_pawns": true,
+    "passed_pawns": true,
+    "king_safety": true,
+    "open_file_rooks": true,
+    "knight_outposts": true
+  },
+  "search": {
+    "alpha_beta": true,
+    "capture_ordering": true,
+    "promotion_ordering": true,
+    "move_ordering": true,
+    "quiescence": true,
+    "transposition_table": true,
+    "iterative_deepening": true
+  },
+  "learning": {
+    "tuned_weights": false,
+    "nnue": false
+  }
+}

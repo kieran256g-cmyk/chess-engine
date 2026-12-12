@@ -204,6 +204,7 @@ pub struct Search<'a> {
     score_hits: u64,
     score_stores: u64,
     cutoff_order: Option<CutoffOrdering>,
+    partial_root: Option<ChessMove>,
 }
 impl<'a> Search<'a> {
     pub fn new(
@@ -220,8 +221,12 @@ impl<'a> Search<'a> {
             nodes: 0,
             verifying: false,
             history: Vec::new(),
-            table: vec![Entry::default(); config.transposition_entries],
-            score_table: if config.score_cache {
+            table: if config.transposition_table && config.move_ordering {
+                vec![Entry::default(); config.transposition_entries]
+            } else {
+                Vec::new()
+            },
+            score_table: if config.transposition_table && config.score_cache {
                 vec![
                     ScoreEntry::default();
                     if config.compact_score_cache {
@@ -237,6 +242,7 @@ impl<'a> Search<'a> {
             score_hits: 0,
             score_stores: 0,
             cutoff_order: config.deep_ordering.then(CutoffOrdering::new),
+            partial_root: None,
         }
     }
     pub fn best_move(
@@ -263,7 +269,12 @@ impl<'a> Search<'a> {
         let tactical = self
             .models
             .tactical_roots(b, self.config.quiet_threat_verify);
-        for d in 1..=self.limits.depth {
+        let first_depth = if self.config.iterative_deepening {
+            1
+        } else {
+            self.limits.depth
+        };
+        for d in first_depth..=self.limits.depth {
             match self.root(b, g.halfmove, d, best, tactical.as_deref()) {
                 Ok((s, m)) => {
                     best = m;
@@ -272,7 +283,12 @@ impl<'a> Search<'a> {
                         break;
                     }
                 }
-                Err(()) => break,
+                Err(()) => {
+                    if !self.config.iterative_deepening {
+                        best = self.partial_root.unwrap_or(best);
+                    }
+                    break;
+                }
             }
         }
         Some(best)
@@ -393,6 +409,9 @@ impl<'a> Search<'a> {
         }
     }
     fn ordering(&self, b: &Board, moves: &mut [ChessMove], best: Option<ChessMove>, learned: bool) {
+        if !self.config.move_ordering {
+            return;
+        }
         let use_model = learned && self.models.can_rank();
         let score = if use_model {
             self.models.ordering_eval(b)
@@ -457,11 +476,13 @@ impl<'a> Search<'a> {
         prev: ChessMove,
         tactical: Option<&[(ChessMove, u8)]>,
     ) -> Result<(i32, ChessMove), ()> {
+        self.partial_root = None;
         self.visit()?;
+        let has_previous = self.config.iterative_deepening && depth > 1;
         let mut moves: Vec<_> = match tactical {
             Some(ranked) => {
                 let mut ranked = ranked.to_vec();
-                if depth > 1 {
+                if has_previous {
                     if let Some(i) = ranked.iter().position(|&(m, _)| m == prev) {
                         ranked[..=i].rotate_right(1);
                     }
@@ -470,7 +491,7 @@ impl<'a> Search<'a> {
             }
             None => {
                 let mut legal: Vec<_> = MoveGen::new_legal(b).collect();
-                self.ordering(b, &mut legal, (depth > 1).then_some(prev), true);
+                self.ordering(b, &mut legal, has_previous.then_some(prev), true);
                 legal.into_iter().map(|m| (m, 0)).collect()
             }
         };
@@ -480,7 +501,7 @@ impl<'a> Search<'a> {
                 .into_iter()
                 .enumerate()
                 .map(|(i, (m, danger))| {
-                    let priority = if depth > 1 && m == prev {
+                    let priority = if has_previous && m == prev {
                         i32::MIN
                     } else {
                         i as i32 * 4 - initiative(b, m)
@@ -511,7 +532,8 @@ impl<'a> Search<'a> {
                         return Ok(trial);
                     }
                 }
-                let score = -self.negamax(&child, next, depth - 1, 1, -INF, -alpha)?;
+                let beta = if self.config.alpha_beta { -alpha } else { INF };
+                let score = -self.negamax(&child, next, depth - 1, 1, -INF, beta)?;
                 let mut extension = if self.config.tactical_verify {
                     geometric_extension
                 } else {
@@ -528,8 +550,7 @@ impl<'a> Search<'a> {
                 if extension > 0 && depth >= 3 && score > alpha && score.abs() < MATE - 100 {
                     let saved = self.verifying;
                     self.verifying = true;
-                    let checked =
-                        self.negamax(&child, next, depth + extension - 1, 1, -INF, -alpha);
+                    let checked = self.negamax(&child, next, depth + extension - 1, 1, -INF, beta);
                     self.verifying = saved;
                     return checked.map(|v| -v);
                 }
@@ -540,6 +561,7 @@ impl<'a> Search<'a> {
             if score > alpha {
                 alpha = score;
                 best = m;
+                self.partial_root = Some(m);
             }
         }
         Ok((alpha, best))
@@ -555,7 +577,12 @@ impl<'a> Search<'a> {
         beta: i32,
     ) -> Score {
         if depth == 0 {
-            return self.quiet(b, clock, self.config.qdepth, ply, alpha, beta);
+            let remaining = if self.config.quiescence {
+                self.config.qdepth
+            } else {
+                0
+            };
+            return self.quiet(b, clock, remaining, ply, alpha, beta);
         }
         self.visit()?;
         let key = self.score_key(b, clock, depth, ply, false);
@@ -624,6 +651,9 @@ impl<'a> Search<'a> {
                 best_score = score;
                 best = m;
             }
+            if !self.config.alpha_beta {
+                continue;
+            }
             alpha = alpha.max(score);
             if alpha >= beta {
                 if let Some(cutoff) = &mut self.cutoff_order {
@@ -681,7 +711,9 @@ impl<'a> Search<'a> {
                 return Ok(value);
             }
         }
-        alpha = alpha.max(best);
+        if self.config.alpha_beta {
+            alpha = alpha.max(best);
+        }
         // Avoid one piece lookup per legal quiet move. The en-passant square
         // in Board is the pawn's square, not the capture's landing square.
         let ep = b.en_passant().and_then(|sq| sq.forward(b.side_to_move()));
@@ -722,6 +754,9 @@ impl<'a> Search<'a> {
             );
             self.pop_path();
             best = best.max(-ret?);
+            if !self.config.alpha_beta {
+                continue;
+            }
             alpha = alpha.max(best);
             if alpha >= beta {
                 break;

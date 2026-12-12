@@ -15,6 +15,44 @@ You play White. Enter a move such as `e4` or `e2e4`, or type `quit` to exit.
 
 ## Change how it plays
 
+For the Python engine, edit [features.json](features.json) and restart. Each switch accepts `true` or `false`. During terminal play, type `features` to see the current settings and use commands like `off king safety`, `on nnue` and `eval`. These commands apply to the current game. The Rust engine has its own [configuration and switches](rust-engine/README.md#feature-switches).
+
+Try `python engine.py --original --play` for the original Python settings, or `--config my-settings.json` for a saved profile. Omitted keys and direct Python API calls use the original settings. Pass `options=Features.load()` to `evaluate` or `find_best_move` to use the file from Python.
+
+### Evaluation
+
+| Switch | What the score rewards or penalises |
+| --- | --- |
+| Material | Extra pieces at their usual values, with a pawn worth 100 centipawns |
+| Center Control | 12 points per attacked square on d4, e4, d5 and e5 |
+| Piece Square Tables | Placement based on piece type and square |
+| Tapered Evaluation | Blends placement, passed pawn and king safety weights as pieces leave the board. Off uses middlegame values. |
+| Mobility | Reachable squares for knights, bishops, rooks and queens, excluding friendly pieces |
+| Bishop Pair | Keeping both bishops |
+| Doubled Pawns | Each additional pawn on a file |
+| Isolated Pawns | Pawns with no friendly pawn on either adjacent file |
+| Passed Pawns | Progress of the leading pawn with no enemy pawn ahead on its own or adjacent files |
+| King Safety | Friendly pawn cover and enemy pressure around the king |
+| Open File Rooks | Rooks on files clear of pawns |
+| Knight Outposts | Advanced, pawn-supported knights safe from enemy pawn challenges |
+
+### Search
+
+| Switch | What it does |
+| --- | --- |
+| Alpha Beta | Skips branches that cannot improve the result |
+| Capture Ordering / Promotion Ordering | Each independently gives valuable captures or promotions priority |
+| Move Ordering | Adds attacker cost, checks and castling to move priority |
+| Quiescence | Extends up to four half-moves for captures, promotions and replies to check |
+| Transposition Table | Reuses static scores and best-move hints within one search. Checks for draws and mate still run first. |
+| Iterative Deepening | Searches each depth in turn and keeps the last complete result if interrupted |
+
+### Learning
+
+**Tuned Weights** applies the fitted multipliers in [tuned_weights.json](tuned_weights.json). **NNUE** adds a small neural correction from piece locations. Its 16 hidden units update incrementally as pieces change squares. Both switches start off and work independently. For the training setup, turn both on with the standard evaluation options enabled. The neural correction can still pick up patterns related to a disabled handcrafted term.
+
+To reproduce both files, install NumPy with `python -m pip install numpy` and run `python train_weights.py` from the repository root. It fits the model on 4,844 existing Stockfish-labelled positions and reports mean absolute error on 869 validation positions from separate games. Training overwrites the two weight files. Rebuild Rust to embed updated NNUE weights. Playing only requires the regular engine dependencies.
+
 | File | Where to start |
 | --- | --- |
 | [`evaluation.py`](evaluation.py) | Edit `PIECE_VALUES` to change material values. Edit `CENTER_BONUS` to change the reward for controlling the center. |
@@ -25,7 +63,7 @@ The evaluator scores the position for the side to move, in centipawns. A pawn is
 
 ## Connect a chess GUI
 
-Set the engine command to your Python executable with the full path to `engine.py` as its argument. The engine uses fixed-depth search. It defaults to depth 3 and accepts `go depth N` to set depth for a search.
+Set the engine command to your Python executable with the full path to `engine.py` as its argument. Each switch appears as a UCI checkbox. The engine defaults to depth 3 and accepts `go depth N` to set the search depth.
 
 You can also start `python engine.py` and enter these UCI commands by hand.
 
@@ -33,6 +71,9 @@ You can also start `python engine.py` and enter these UCI commands by hand.
 uci
 isready
 position startpos moves e2e4
+eval
+setoption name Center Control value false
+eval
 go depth 3
 ```
 

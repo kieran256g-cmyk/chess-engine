@@ -1,0 +1,13 @@
+{
+  "material": 0.72716,
+  "center_control": 0.05,
+  "piece_square_tables": 0.87807,
+  "bishop_pair": 1.85935,
+  "mobility": 1.059,
+  "doubled_pawns": 1.14088,
+  "isolated_pawns": 1.45041,
+  "passed_pawns": 1.28027,
+  "open_file_rooks": 0.88431,
+  "knight_outposts": 1.29257,
+  "king_safety": 1.32674
+}

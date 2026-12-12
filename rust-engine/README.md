@@ -14,6 +14,38 @@ cargo test --release --locked
 
 In a UCI GUI, point at `target/release/kieran-chess` (Windows: `target/release/kieran-chess.exe`). To use a custom configuration, add `--config config.json`. Paths in the config are relative to the config's location. Omitting model paths uses the bundled first model.
 
+## Feature switches
+
+Edit [config.json](config.json), save and restart with `cargo run --release --locked -- --config config.json --play`. Change any boolean to `true` or `false`. For a UCI GUI, add `--config` and the full file path to the engine command. Send `position startpos moves e2e4` followed by `eval` to read the static score in centipawns for Black.
+
+The [evaluation terms](../README.md#evaluation) use switches in the `evaluation` group. The fitted tables combine material and placement. The engine splits off each piece's average value so either term can be disabled. Disabling tapering selects the middlegame weights. Rust also controls pawn support, development, threats against pieces and tempo. The value head uses these switches to mask its corresponding inputs. If a profile supplies the evaluation group without a supporting learned model, handcrafted bonuses cover pawn structure, open files, development, mobility and king safety.
+
+| Model switch | Effect |
+| --- | --- |
+| `tuned_weights` | Uses the fitted position model. Off selects handcrafted material, placement and bishop-pair values. |
+| `use_value_head` | Adds the existing neural correction trained for the fitted tables. Threat and tempo inputs apply to models that use them. |
+| `nnue` | Adds the [optional incremental network](../README.md#learning) trained on Python scores. This experiment starts off. |
+| `use_threat_eval`, `use_activity_eval` | Enable the separate threat or activity model at its configured path |
+| `use_mate_detector` | Lets the detector trigger a proof search within the time budget |
+
+Each neural model can infer patterns from other inputs. To isolate a handcrafted term, turn off the neural models and fitted tables first.
+
+| Search switch | Effect |
+| --- | --- |
+| `iterative_deepening` | Searches increasing depths. Off goes directly to the selected depth. |
+| `quiescence` | Searches tactical moves and check evasions for up to `qdepth` extra half-moves |
+| `alpha_beta` | Enables pruning. Turning it off also disables narrow-window probes and late move reduction. |
+| `transposition_table` | Controls move hints and the optional `score_cache`. The compact setting limits score storage. |
+| `move_ordering` | Master switch for move sorting, learned and tactical ranking, cutoff history and aggressive ordering |
+| `learned_ordering`, `deep_ordering` | Use the move ranker and cutoff history respectively |
+| `late_move_reduction` | Reduces depth for late quiet moves when the ranker is active |
+| `root_probe`, `pvs` | Try narrower search windows at the root or at deeper nodes |
+| `use_opening_book`, `aggressive` | Choose book moves and favour active move ordering respectively |
+| `use_tactical_model`, `tactical_verify` | Rank root tactics and optionally extend dangerous lines. Enable both for quiet threat verification. |
+| `horizon_checks` | Adds selected checking moves at the tactical frontier. The probe-only setting requires tactical verification. |
+
+Use the existing path fields to select model files. The `use_…` switches let you keep those paths when turning a model off. Older presets without an `evaluation` group retain their original scoring.
+
 ## What to change
 
 - **Position scoring:** `model/position.json` is a fitted, two-phase linear piece-square evaluator. The material prior helps with rarely seen positions, but the learned weights score each nonterminal position. Board rules determine mates and draws.

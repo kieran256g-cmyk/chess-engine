@@ -1,4 +1,5 @@
 use crate::activity_eval::ActivityHead;
+use crate::config::Evaluation;
 use crate::threat_eval::ThreatHead;
 use crate::value_head::{ValueHead, INPUTS};
 use chess::{
@@ -41,6 +42,9 @@ struct TacticFile {
     weights: [f64; 13],
 }
 pub struct Models {
+    options: Evaluation,
+    manual_structure: bool,
+    manual_attacks: bool,
     table: Table,
     rank_table: Table,
     extra: Option<[[f64; EXTRA]; 25]>,
@@ -132,6 +136,9 @@ impl Models {
         let v1: PositionFile = serde_json::from_str(include_str!("../model/position.json"))
             .map_err(|e| e.to_string())?;
         Ok(Self {
+            options: Evaluation::default(),
+            manual_structure: false,
+            manual_attacks: false,
             table: make_table(&pos),
             rank_table: make_table(&v1),
             rank,
@@ -161,47 +168,137 @@ impl Models {
         Ok(self)
     }
 
+    pub fn with_evaluation(mut self, options: Option<Evaluation>) -> Self {
+        let Some(options) = options else { return self };
+        self.options = options;
+        // Keep the move ranker's separate training table intact.
+        for (phase, row) in self.table.iter_mut().enumerate() {
+            configure_table(row, phase, options);
+        }
+        if !options.tuned_weights {
+            self.extra = None;
+            self.attack = None;
+            self.king_distance = None;
+        }
+        if !options.king_safety {
+            self.king_distance = None;
+        }
+        self.manual_structure = self.extra.is_none() && self.value_head.is_none();
+        self.manual_attacks =
+            self.attack.is_none() && !self.value_head.as_ref().is_some_and(|h| h.rich);
+        self
+    }
+
     pub fn evaluate(&self, board: &Board) -> i32 {
-        let p = phase(board);
+        let p = if self.options.tapered_evaluation {
+            phase(board)
+        } else {
+            24
+        };
         let base = self.evaluate_base(board, p);
         let residual = self.value_head.as_ref().map_or(0, |h| {
             let mut x = [0.; INPUTS];
             // Express every signed input relative to the side to move.
             let us = board.side_to_move();
             x[0] = base as f32;
-            x[1] = 1.;
+            x[1] = f32::from(self.options.tempo);
             x[2] = (p as f32 - 12.) / 12.;
-            let a = structure(board, us);
-            let b = structure(board, !us);
+            let a = structure(board, us, self.options);
+            let b = structure(board, !us, self.options);
             for i in 0..EXTRA {
                 x[3 + i] = (a[i] - b[i]) as f32;
             }
             if h.rich {
-                let (a, b) = relative_attacks(board, us);
+                let (a, b) = relative_attacks(board, us, self.options);
                 for i in 0..ATTACK {
                     x[13 + i] = (a[i] - b[i]) as f32;
                 }
             }
-            for piece in [
-                Piece::Pawn,
-                Piece::Knight,
-                Piece::Bishop,
-                Piece::Rook,
-                Piece::Queen,
-            ] {
-                let mask = *board.pieces(piece);
-                x[27 + piece.to_index()] = ((mask & *board.color_combined(us)).popcnt() as i32
-                    - (mask & *board.color_combined(!us)).popcnt() as i32)
-                    as f32;
+            if self.options.material {
+                for piece in [
+                    Piece::Pawn,
+                    Piece::Knight,
+                    Piece::Bishop,
+                    Piece::Rook,
+                    Piece::Queen,
+                ] {
+                    let mask = *board.pieces(piece);
+                    x[27 + piece.to_index()] = ((mask & *board.color_combined(us)).popcnt() as i32
+                        - (mask & *board.color_combined(!us)).popcnt() as i32)
+                        as f32;
+                }
             }
             h.score(x)
         });
-        base + residual
+        let mut score = base
+            + residual
             + self.threat_score(board, p)
             + self
                 .activity_head
                 .as_ref()
-                .map_or(0, |a| a.adjustment(board, p))
+                .map_or(0, |a| a.adjustment(board, p));
+        if self.options.nnue {
+            score += crate::nnue::score(board);
+        }
+        if self.manual_structure
+            || self.manual_attacks
+            || self.options.center_control
+            || self.options.knight_outposts
+        {
+            let us = board.side_to_move();
+            score += self.manual_bonus(board, us, p) - self.manual_bonus(board, !us, p);
+        }
+        score
+    }
+
+    fn manual_bonus(&self, b: &Board, color: Color, phase: usize) -> i32 {
+        let mut bonus = 0;
+        if self.manual_structure {
+            let [isolated, doubled, passed, advancement, supported, semi, open, shield, exposed, undeveloped] =
+                structure(b, color, self.options);
+            bonus += -12 * isolated - 15 * doubled + 10 * passed + 5 * advancement;
+            bonus += 6 * supported + 8 * semi + 12 * open;
+            bonus += (12 * shield - 10 * exposed - 8 * undeveloped) * phase as i32 / 24;
+        }
+        if self.manual_attacks || self.options.center_control {
+            let data = attacks(b, color);
+            if self.options.center_control {
+                const CENTER: u64 = 0x0000_0018_1800_0000;
+                bonus += 12 * (data.all & CENTER).count_ones() as i32;
+            }
+            if self.manual_attacks && self.options.mobility {
+                bonus += 3 * (data.features[4] + data.features[5]);
+            }
+            if self.manual_attacks && self.options.king_safety {
+                bonus += 10 * data.features[6] * phase as i32 / 24;
+            }
+        }
+        if self.options.knight_outposts {
+            let ours = *b.color_combined(color);
+            let pawns = *b.pieces(Piece::Pawn);
+            for sq in *b.pieces(Piece::Knight) & ours {
+                let rank = sq.get_rank().to_index();
+                let relative_rank = if color == Color::White {
+                    rank
+                } else {
+                    7 - rank
+                };
+                if !(3..=5).contains(&relative_rank)
+                    || get_pawn_attacks(sq, !color, pawns & ours).0 == 0
+                {
+                    continue;
+                }
+                let ahead = if color == Color::White {
+                    u64::MAX << (8 * (rank + 1))
+                } else {
+                    (1 << (8 * rank)) - 1
+                };
+                if ahead & adjacent(sq.get_file().to_index()) & pawns.0 & !ours.0 == 0 {
+                    bonus += 25;
+                }
+            }
+        }
+        bonus
     }
     fn threat_score(&self, board: &Board, p: usize) -> i32 {
         self.threat_head
@@ -217,8 +314,8 @@ impl Models {
         let Some(weights) = &self.extra else {
             return basic;
         };
-        let white = structure(board, Color::White);
-        let black = structure(board, Color::Black);
+        let white = structure(board, Color::White, self.options);
+        let black = structure(board, Color::Black, self.options);
         let structure_score = white
             .into_iter()
             .zip(black)
@@ -239,7 +336,7 @@ impl Models {
             .round() as i32;
         }
         if let Some(attack) = &self.attack {
-            let (xs, ys) = relative_attacks(board, Color::White);
+            let (xs, ys) = relative_attacks(board, Color::White, self.options);
             positional += xs
                 .into_iter()
                 .zip(ys)
@@ -381,6 +478,60 @@ fn make_table(pos: &PositionFile) -> Table {
         })
     })
 }
+fn configure_table(row: &mut [i16; N], phase: usize, options: Evaluation) {
+    for piece in ALL_PIECES {
+        let start = piece.to_index() * 64;
+        let squares = &mut row[start..start + 64];
+        // The fitted file combines material and placement. Split off the
+        // piece's mean over playable squares so both switches are independent.
+        let playable = if piece == Piece::Pawn {
+            &squares[8..56]
+        } else {
+            &squares[..]
+        };
+        let material = if !options.tuned_weights {
+            VALUES[piece.to_index()]
+        } else if piece == Piece::King {
+            0
+        } else {
+            playable.iter().map(|&v| i32::from(v)).sum::<i32>() / playable.len() as i32
+        };
+        for (square, value) in squares.iter_mut().enumerate() {
+            let placement = if !options.piece_square_tables {
+                0
+            } else if options.tuned_weights {
+                i32::from(*value) - material
+            } else {
+                manual_placement(piece, square as i32, phase as i32)
+            };
+            *value = (placement + if options.material { material } else { 0 }) as i16;
+        }
+    }
+    if !options.bishop_pair {
+        row[N - 1] = 0;
+    } else if !options.tuned_weights {
+        row[N - 1] = 30;
+    }
+}
+
+fn manual_placement(piece: Piece, square: i32, phase: i32) -> i32 {
+    let (file, rank) = (square % 8, square / 8);
+    let center = 8 - (2 * file - 7).abs() - (2 * rank - 7).abs();
+    let home = i32::from(rank == 0);
+    let (middle, end) = match piece {
+        Piece::Pawn => (4 * (rank - 1) + center, 8 * (rank - 1)),
+        Piece::Knight => (5 * center - 12 * home, 4 * center),
+        Piece::Bishop => (3 * center - 10 * home, 2 * center),
+        Piece::Rook => (15 * i32::from(rank == 6), 10 * i32::from(rank == 6)),
+        Piece::Queen => (center, center),
+        Piece::King => (
+            18 * home * i32::from(matches!(file, 1 | 2 | 6)) - 8 * rank,
+            6 * center,
+        ),
+    };
+    (middle * phase + end * (24 - phase)) / 24
+}
+
 fn piece_score(board: &Board, t: &[i16; N]) -> i32 {
     let mut score = 0;
     for color in [Color::White, Color::Black] {
@@ -411,7 +562,11 @@ struct AttackData {
     features: [i32; ATTACK],
 }
 
-fn relative_attacks(board: &Board, us: Color) -> ([i32; ATTACK], [i32; ATTACK]) {
+fn relative_attacks(
+    board: &Board,
+    us: Color,
+    options: Evaluation,
+) -> ([i32; ATTACK], [i32; ATTACK]) {
     let a = attacks(board, us);
     let b = attacks(board, !us);
     let mut xs = a.features;
@@ -420,6 +575,17 @@ fn relative_attacks(board: &Board, us: Color) -> ([i32; ATTACK], [i32; ATTACK]) 
     hanging(board, us, b.all, a.all, &mut ys);
     xs[7] = (a.all & !b.all & a.ring).count_ones() as i32;
     ys[7] = (b.all & !a.all & b.ring).count_ones() as i32;
+    for features in [&mut xs, &mut ys] {
+        if !options.threats {
+            features[..4].fill(0);
+        }
+        if !options.mobility {
+            features[4..6].fill(0);
+        }
+        if !options.king_safety {
+            features[6..].fill(0);
+        }
+    }
     (xs, ys)
 }
 
@@ -494,7 +660,7 @@ const FILE: u64 = 0x0101_0101_0101_0101;
 fn adjacent(f: usize) -> u64 {
     (if f > 0 { FILE << (f - 1) } else { 0 }) | (if f < 7 { FILE << (f + 1) } else { 0 })
 }
-fn structure(b: &Board, color: Color) -> [i32; EXTRA] {
+fn structure(b: &Board, color: Color, options: Evaluation) -> [i32; EXTRA] {
     let white = color == Color::White;
     let ours = *b.color_combined(color);
     let pawns = *b.pieces(Piece::Pawn) & ours;
@@ -549,6 +715,27 @@ fn structure(b: &Board, color: Color) -> [i32; EXTRA] {
     x[8] = i32::from(r == home && matches!(f, 3 | 4));
     let minors = (*b.pieces(Piece::Knight) | *b.pieces(Piece::Bishop)) & ours;
     x[9] = (minors.0 & (0xff_u64 << (8 * home))).count_ones() as i32;
+    if !options.isolated_pawns {
+        x[0] = 0;
+    }
+    if !options.doubled_pawns {
+        x[1] = 0;
+    }
+    if !options.passed_pawns {
+        x[2..4].fill(0);
+    }
+    if !options.supported_pawns {
+        x[4] = 0;
+    }
+    if !options.open_file_rooks {
+        x[5..7].fill(0);
+    }
+    if !options.king_safety {
+        x[7..9].fill(0);
+    }
+    if !options.development {
+        x[9] = 0;
+    }
     x
 }
 
@@ -684,6 +871,52 @@ fn reply_features(b: &Board, scan_quiet: bool) -> ([f64; 4], bool, bool) {
 mod tactic_tests {
     use super::*;
     use std::str::FromStr;
+    #[test]
+    fn table_switches_separate_material_from_placement() {
+        let mut row = [0; N];
+        let options = Evaluation {
+            tuned_weights: false,
+            piece_square_tables: false,
+            bishop_pair: false,
+            ..Evaluation::default()
+        };
+        configure_table(&mut row, 24, options);
+        let b = Board::from_str("4k3/8/8/3N4/8/8/8/4K3 w - - 0 1").unwrap();
+        assert_eq!(piece_score(&b, &row), 320);
+        configure_table(
+            &mut row,
+            24,
+            Evaluation {
+                material: false,
+                ..options
+            },
+        );
+        assert_eq!(piece_score(&b, &row), 0);
+    }
+
+    #[test]
+    fn independent_center_and_neural_corrections() {
+        let start = Board::default();
+        let b = start.make_move_new("e2e4".parse().unwrap());
+        let make = |options| {
+            Models::new(None, None, false)
+                .unwrap()
+                .with_evaluation(Some(options))
+        };
+        let baseline = make(Evaluation::default()).evaluate(&b);
+        let center = make(Evaluation {
+            center_control: true,
+            ..Evaluation::default()
+        });
+        assert_eq!(center.evaluate(&b), baseline - 12);
+        let neural = make(Evaluation {
+            nnue: true,
+            ..Evaluation::default()
+        });
+        assert_eq!(neural.evaluate(&b), baseline + crate::nnue::score(&b));
+        assert_eq!(crate::nnue::score(&start), 0);
+        assert_eq!(neural.evaluate(&b), baseline + crate::nnue::score(&b));
+    }
     #[test]
     fn detects_quiet_queen_pin_behind_knight() {
         let b = Board::from_str("4k3/8/8/q7/8/2N5/3Q4/4K3 w - - 0 1").unwrap();

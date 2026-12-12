@@ -4,9 +4,69 @@ use std::{
     path::{Path, PathBuf},
 };
 
+#[derive(Clone, Copy, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Evaluation {
+    pub material: bool,
+    pub center_control: bool,
+    pub piece_square_tables: bool,
+    pub tapered_evaluation: bool,
+    pub bishop_pair: bool,
+    pub mobility: bool,
+    pub doubled_pawns: bool,
+    pub isolated_pawns: bool,
+    pub passed_pawns: bool,
+    pub supported_pawns: bool,
+    pub king_safety: bool,
+    pub open_file_rooks: bool,
+    pub knight_outposts: bool,
+    pub development: bool,
+    pub threats: bool,
+    pub tempo: bool,
+    pub tuned_weights: bool,
+    pub nnue: bool,
+}
+
+impl Default for Evaluation {
+    fn default() -> Self {
+        Self {
+            material: true,
+            center_control: false,
+            piece_square_tables: true,
+            tapered_evaluation: true,
+            bishop_pair: true,
+            mobility: true,
+            doubled_pawns: true,
+            isolated_pawns: true,
+            passed_pawns: true,
+            supported_pawns: true,
+            king_safety: true,
+            open_file_rooks: true,
+            knight_outposts: false,
+            development: true,
+            threats: true,
+            tempo: true,
+            tuned_weights: true,
+            nnue: false,
+        }
+    }
+}
+
 #[derive(Clone, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
+    pub evaluation: Option<Evaluation>,
+    pub iterative_deepening: bool,
+    pub quiescence: bool,
+    pub transposition_table: bool,
+    pub alpha_beta: bool,
+    pub move_ordering: bool,
+    pub use_opening_book: bool,
+    pub use_value_head: bool,
+    pub use_tactical_model: bool,
+    pub use_threat_eval: bool,
+    pub use_activity_eval: bool,
+    pub use_mate_detector: bool,
     pub depth: u8,
     pub qdepth: u8,
     pub learned_ordering: bool,
@@ -37,6 +97,18 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
+            evaluation: None,
+            iterative_deepening: true,
+            quiescence: true,
+            transposition_table: true,
+            alpha_beta: true,
+            move_ordering: true,
+            use_opening_book: true,
+            use_value_head: true,
+            use_tactical_model: true,
+            use_threat_eval: true,
+            use_activity_eval: true,
+            use_mate_detector: true,
             depth: 6,
             qdepth: 5,
             learned_ordering: true,
@@ -73,6 +145,41 @@ impl Config {
         };
         let data = fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
         let mut c: Self = serde_json::from_str(&data).map_err(|e| e.to_string())?;
+        if c.evaluation.is_some_and(|e| !e.tuned_weights) {
+            c.position_model = None;
+        }
+        if !c.use_opening_book {
+            c.opening_book = None;
+        }
+        if !c.use_value_head {
+            c.value_head = None;
+        }
+        if !c.use_tactical_model || !c.move_ordering {
+            c.tactical_model = None;
+            c.tactical_verify = false;
+            c.quiet_threat_verify = 0;
+            c.horizon_checks_probe_only = false;
+        }
+        if !c.use_threat_eval {
+            c.threat_eval = None;
+            c.eval_probe_min_drop = 0;
+        }
+        if !c.use_activity_eval {
+            c.activity_eval = None;
+        }
+        if !c.use_mate_detector {
+            c.mate_detector = None;
+        }
+        if !c.move_ordering {
+            c.learned_ordering = false;
+            c.aggressive = false;
+            c.deep_ordering = false;
+        }
+        if !c.alpha_beta {
+            c.late_move_reduction = false;
+            c.root_probe = false;
+            c.pvs = false;
+        }
         if !(1..=32).contains(&c.depth) || c.qdepth > 16 || c.transposition_entries > 4_194_304 {
             return Err("depth must be 1–32, qdepth 0–16, transposition_entries 0–4194304".into());
         }

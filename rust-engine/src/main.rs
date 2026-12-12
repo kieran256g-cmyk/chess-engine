@@ -4,6 +4,7 @@ mod config;
 mod depth;
 mod mate;
 mod models;
+mod nnue;
 mod search;
 mod threat_eval;
 mod value_head;
@@ -101,7 +102,7 @@ fn limits(args: &[&str], c: &Config, side: Color, selected: Option<u8>) -> Resul
         32
     } else if let Some(depth) = selected {
         u64::from(depth)
-    } else if allocated.is_some() || nodes.is_some() {
+    } else if c.iterative_deepening && (allocated.is_some() || nodes.is_some()) {
         32
     } else {
         u64::from(c.depth)
@@ -532,7 +533,8 @@ fn run() -> Result<(), String> {
     .with_tactics(c.tactical_model.as_deref())?
     .with_threat_eval(c.threat_eval.as_deref())?
     .with_activity_eval(c.activity_eval.as_deref())?
-    .with_value_head(c.value_head.as_deref())?;
+    .with_value_head(c.value_head.as_deref())?
+    .with_evaluation(c.evaluation);
     let book = c
         .opening_book
         .as_deref()
